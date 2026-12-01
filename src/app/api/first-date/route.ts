@@ -1,6 +1,7 @@
-import prisma from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 
 export async function GET() {
+  const prisma = getPrisma();
   try {
     const firstDate = await prisma.daily.findUnique({
       where: {
@@ -9,6 +10,10 @@ export async function GET() {
     });
     return Response.json(firstDate);
   } catch (error) {
-    return Response.json({ error }, { status: 500 });
+    console.error("Failed to fetch first daily date:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return Response.json({ error: message }, { status: 500 });
+  } finally {
+    await prisma.$disconnect();
   }
 }

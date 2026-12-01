@@ -2,8 +2,10 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client"
-  output = "../src/app/generated/prisma"
+  provider      = "prisma-client"
+  output        = "../src/app/generated/prisma"
+  runtime       = "cloudflare"
+  compilerBuild = "small"
 }
 
 datasource db {

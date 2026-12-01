@@ -12,7 +12,7 @@ export default function Providers({ children }: ProviderProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <JotaiProvider>
-        <DevTools />
+        {process.env.NODE_ENV === "development" && <DevTools />}
         {children}
       </JotaiProvider>
     </ThemeProvider>

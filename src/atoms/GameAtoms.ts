@@ -74,9 +74,7 @@ dateAtom.debugLabel = "dateAtom";
 export const dailyDataAtom = atomWithQuery((get) => ({
   queryKey: ["daily", get(dateAtom)],
   queryFn: async ({ queryKey: [, date] }) => {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_URL}/api/dailies?date=${date}`,
-    );
+    const response = await fetch(`/api/dailies?date=${date}`);
     if (!response.ok) {
       throw new Error("Network response was not OK");
     }
@@ -89,9 +87,7 @@ dailyDataAtom.debugLabel = "dailyDataAtom";
 export const firstDateAtom = atomWithQuery(() => ({
   queryKey: ["firstDate"],
   queryFn: async () => {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_URL}/api/first-date`,
-    );
+    const response = await fetch(`/api/first-date`);
     if (!response.ok) {
       throw new Error("Network response was not OK");
     }
