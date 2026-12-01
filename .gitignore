@@ -41,3 +41,11 @@ next-env.d.ts
 .vscode
 # Sentry Config File
 .sentryclirc
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example

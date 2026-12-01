@@ -43,3 +43,5 @@ export default withSentryConfig(nextConfig, {
     disable: true,
   },
 });
+
+import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
