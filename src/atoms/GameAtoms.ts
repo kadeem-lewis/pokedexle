@@ -78,7 +78,7 @@ export const dailyDataAtom = atomWithQuery((get) => ({
     if (!response.ok) {
       throw new Error("Network response was not OK");
     }
-    const data: Daily = await response.json();
+    const data: Daily | null = await response.json();
     return data;
   },
 }));
@@ -91,8 +91,8 @@ export const firstDateAtom = atomWithQuery(() => ({
     if (!response.ok) {
       throw new Error("Network response was not OK");
     }
-    const data: Daily = await response.json();
-    return data.date;
+    const data: Daily | null = await response.json();
+    return data?.date ?? null;
   },
 }));
 

@@ -9,12 +9,12 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 model Daily {
-  day Int @id
-  date DateTime @db.Date @unique
-  classicId Int @unique
-  whosThatPokemonId Int @unique
+  day               Int    @id
+  date              String @unique
+  classicId         Int    @unique
+  whosThatPokemonId Int    @unique
 }

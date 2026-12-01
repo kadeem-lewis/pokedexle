@@ -30,6 +30,15 @@
 			"bucket_name": "pokedexle-opennext-cache"
 		}
 	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "pokedexle-db",
+			"database_id": "9c375fea-8639-4d02-b6aa-dab9ebeef51e",
+			"migrations_dir": "prisma/migrations",
+			"migrations_pattern": "prisma/migrations/*/migration.sql"
+		}
+	],
 	"images": {
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image

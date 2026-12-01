@@ -40,14 +40,14 @@ export type DailySumAggregateOutputType = {
 
 export type DailyMinAggregateOutputType = {
   day: number | null
-  date: Date | null
+  date: string | null
   classicId: number | null
   whosThatPokemonId: number | null
 }
 
 export type DailyMaxAggregateOutputType = {
   day: number | null
-  date: Date | null
+  date: string | null
   classicId: number | null
   whosThatPokemonId: number | null
 }
@@ -183,7 +183,7 @@ export type DailyGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type DailyGroupByOutputType = {
   day: number
-  date: Date
+  date: string
   classicId: number
   whosThatPokemonId: number
   _count: DailyCountAggregateOutputType | null
@@ -213,7 +213,7 @@ export type DailyWhereInput = {
   OR?: Prisma.DailyWhereInput[]
   NOT?: Prisma.DailyWhereInput | Prisma.DailyWhereInput[]
   day?: Prisma.IntFilter<"Daily"> | number
-  date?: Prisma.DateTimeFilter<"Daily"> | Date | string
+  date?: Prisma.StringFilter<"Daily"> | string
   classicId?: Prisma.IntFilter<"Daily"> | number
   whosThatPokemonId?: Prisma.IntFilter<"Daily"> | number
 }
@@ -227,7 +227,7 @@ export type DailyOrderByWithRelationInput = {
 
 export type DailyWhereUniqueInput = Prisma.AtLeast<{
   day?: number
-  date?: Date | string
+  date?: string
   classicId?: number
   whosThatPokemonId?: number
   AND?: Prisma.DailyWhereInput | Prisma.DailyWhereInput[]
@@ -252,56 +252,56 @@ export type DailyScalarWhereWithAggregatesInput = {
   OR?: Prisma.DailyScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DailyScalarWhereWithAggregatesInput | Prisma.DailyScalarWhereWithAggregatesInput[]
   day?: Prisma.IntWithAggregatesFilter<"Daily"> | number
-  date?: Prisma.DateTimeWithAggregatesFilter<"Daily"> | Date | string
+  date?: Prisma.StringWithAggregatesFilter<"Daily"> | string
   classicId?: Prisma.IntWithAggregatesFilter<"Daily"> | number
   whosThatPokemonId?: Prisma.IntWithAggregatesFilter<"Daily"> | number
 }
 
 export type DailyCreateInput = {
   day: number
-  date: Date | string
+  date: string
   classicId: number
   whosThatPokemonId: number
 }
 
 export type DailyUncheckedCreateInput = {
   day: number
-  date: Date | string
+  date: string
   classicId: number
   whosThatPokemonId: number
 }
 
 export type DailyUpdateInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   classicId?: Prisma.IntFieldUpdateOperationsInput | number
   whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DailyUncheckedUpdateInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   classicId?: Prisma.IntFieldUpdateOperationsInput | number
   whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DailyCreateManyInput = {
   day: number
-  date: Date | string
+  date: string
   classicId: number
   whosThatPokemonId: number
 }
 
 export type DailyUpdateManyMutationInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   classicId?: Prisma.IntFieldUpdateOperationsInput | number
   whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DailyUncheckedUpdateManyInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   classicId?: Prisma.IntFieldUpdateOperationsInput | number
   whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -347,8 +347,8 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type StringFieldUpdateOperationsInput = {
+  set?: string
 }
 
 
@@ -388,7 +388,7 @@ export type $DailyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     day: number
-    date: Date
+    date: string
     classicId: number
     whosThatPokemonId: number
   }, ExtArgs["result"]["daily"]>
@@ -815,7 +815,7 @@ export interface Prisma__DailyClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface DailyFieldRefs {
   readonly day: Prisma.FieldRef<"Daily", 'Int'>
-  readonly date: Prisma.FieldRef<"Daily", 'DateTime'>
+  readonly date: Prisma.FieldRef<"Daily", 'String'>
   readonly classicId: Prisma.FieldRef<"Daily", 'Int'>
   readonly whosThatPokemonId: Prisma.FieldRef<"Daily", 'Int'>
 }
@@ -1028,7 +1028,6 @@ export type DailyCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * The data used to create many Dailies.
    */
   data: Prisma.DailyCreateManyInput | Prisma.DailyCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1047,7 +1046,6 @@ export type DailyCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many Dailies.
    */
   data: Prisma.DailyCreateManyInput | Prisma.DailyCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**

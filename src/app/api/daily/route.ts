@@ -4,6 +4,7 @@ import { getPrisma } from "@/lib/prisma";
 import { startOfTomorrow } from "date-fns";
 import allPokemon from "@/data/pokedex.json";
 import type { Daily } from "@/app/generated/prisma/client";
+import { toDateString } from "@/helpers/Date";
 
 type EnvWithCron = CloudflareEnv & {
   CRON_SECRET?: string;
@@ -80,7 +81,7 @@ export async function GET(request: NextRequest) {
     try {
       const newDaily = await prisma.daily.create({
         data: {
-          date: startOfTomorrow(),
+          date: toDateString(startOfTomorrow()),
           day: lastDaily?.day ? lastDaily.day + 1 : 1,
           classicId: classic.id,
           whosThatPokemonId: whosThatPokemon.id,

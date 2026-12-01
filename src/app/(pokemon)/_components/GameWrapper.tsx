@@ -17,6 +17,7 @@ import PokemonTypes from "./PokemonTypes";
 import PokemonSearch from "./PokemonSearch";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { useGameMode } from "@/hooks/useGameMode";
+import { tryToDateString } from "@/helpers/Date";
 
 type GameWrapperProps = {
   pokedex: Pokemon[];
@@ -38,8 +39,10 @@ export default function GameWrapper({ pokedex, children }: GameWrapperProps) {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (searchParams.has("date")) {
-      setAtomDate(String(searchParams.get("date")));
+    const paramDate = searchParams.get("date");
+    const normalizedDate = paramDate ? tryToDateString(paramDate) : null;
+    if (normalizedDate) {
+      setAtomDate(normalizedDate);
     } else {
       setAtomDate(today(getLocalTimeZone()).toString());
     }
