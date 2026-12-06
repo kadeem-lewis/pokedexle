@@ -81,8 +81,8 @@ export default function Share() {
   };
 
   const location = isUnlimited
-    ? `${window.location.href}&x=${encodeAnswer(correctAnswer)}`
-    : window.location.href;
+    ? `${window.location.origin}?x=${encodeAnswer(correctAnswer)}`
+    : window.location.origin;
 
   const handleShareClick = async (): Promise<void> => {
     const grid = createEmojiGrid();
