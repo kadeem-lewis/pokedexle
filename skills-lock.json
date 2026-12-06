@@ -1,47 +1,75 @@
 {
-  "version": 2,
   "skills": {
+    "fallow": {
+      "commit": "8b344064fdeab4bece50b6d1d93ca29ade83da44",
+      "computedHash": "6361f2dd1b2150b5617c498f0752e8c5dc6f147a939abf8b925fdef38b060250",
+      "skillPath": "fallow/skills/fallow/SKILL.md",
+      "source": "fallow-rs/fallow-skills",
+      "sourceType": "github"
+    },
+    "fallow-mutation": {
+      "commit": "8b344064fdeab4bece50b6d1d93ca29ade83da44",
+      "computedHash": "7f6232bd4bf09b62877b5fe07570b63623d30b20608520c0ead761ef79b9b6d4",
+      "skillPath": "fallow/skills/fallow-mutation/SKILL.md",
+      "source": "fallow-rs/fallow-skills",
+      "sourceType": "github"
+    },
+    "fallow-review": {
+      "commit": "8b344064fdeab4bece50b6d1d93ca29ade83da44",
+      "computedHash": "d7225ed4328b573e01d570a8bbee519a611e667d4833f300dcce45bc4eba8724",
+      "skillPath": "fallow/skills/fallow-review/SKILL.md",
+      "source": "fallow-rs/fallow-skills",
+      "sourceType": "github"
+    },
+    "fallow-setup": {
+      "commit": "8b344064fdeab4bece50b6d1d93ca29ade83da44",
+      "computedHash": "17fd4065c73853c72ac4fcb976109a3cccc147dba95257c2acb2dbc34ee52682",
+      "skillPath": "fallow/skills/fallow-setup/SKILL.md",
+      "source": "fallow-rs/fallow-skills",
+      "sourceType": "github"
+    },
     "nextjs-on-cloudflare": {
-      "source": "cloudflare/skills",
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "sourceType": "github",
+      "computedHash": "5da56bb44703eb542ee923ddf428a4c12c3d97cbeb50bd34b9d8aa3b68d33836",
       "skillPath": "skills/nextjs-on-cloudflare/SKILL.md",
-      "computedHash": "5da56bb44703eb542ee923ddf428a4c12c3d97cbeb50bd34b9d8aa3b68d33836"
+      "source": "cloudflare/skills",
+      "sourceType": "github"
     },
     "web-perf": {
-      "source": "cloudflare/skills",
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "sourceType": "github",
+      "computedHash": "2716bf9bfafe4d8407b55c5213a143aea248686c4af92f8b43fc35327eaae41d",
       "skillPath": "skills/web-perf/SKILL.md",
-      "computedHash": "2716bf9bfafe4d8407b55c5213a143aea248686c4af92f8b43fc35327eaae41d"
+      "source": "cloudflare/skills",
+      "sourceType": "github"
     },
     "workers-best-practices": {
-      "source": "cloudflare/skills",
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "sourceType": "github",
+      "computedHash": "7f941bbc549454872a4c7c261bf75a1ef7aaa69666bc85cec91e97cf40c11cc6",
       "skillPath": "skills/workers-best-practices/SKILL.md",
-      "computedHash": "7f941bbc549454872a4c7c261bf75a1ef7aaa69666bc85cec91e97cf40c11cc6"
+      "source": "cloudflare/skills",
+      "sourceType": "github"
     },
     "workers-development": {
-      "source": "cloudflare/skills",
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "sourceType": "github",
+      "computedHash": "a5b7dd748116d8b83db7d198867badcdde53c9eb13bf884c7557d40d0c965e38",
       "skillPath": "skills/workers-development/SKILL.md",
-      "computedHash": "a5b7dd748116d8b83db7d198867badcdde53c9eb13bf884c7557d40d0c965e38"
+      "source": "cloudflare/skills",
+      "sourceType": "github"
     },
     "workers-profiling": {
-      "source": "cloudflare/skills",
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "sourceType": "github",
+      "computedHash": "3a7b8b1c2cfa19b293a8f55967dab217481cc04eb0dffe4b99e90df879529850",
       "skillPath": "skills/workers-profiling/SKILL.md",
-      "computedHash": "3a7b8b1c2cfa19b293a8f55967dab217481cc04eb0dffe4b99e90df879529850"
+      "source": "cloudflare/skills",
+      "sourceType": "github"
     },
     "wrangler": {
-      "source": "cloudflare/skills",
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "sourceType": "github",
+      "computedHash": "182e370d8c26e6bcb896a57a63e6cab006b253b9278cc3515f7b9db2c4d07661",
       "skillPath": "skills/wrangler/SKILL.md",
-      "computedHash": "182e370d8c26e6bcb896a57a63e6cab006b253b9278cc3515f7b9db2c4d07661"
+      "source": "cloudflare/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
