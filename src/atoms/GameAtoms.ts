@@ -38,11 +38,6 @@ type GuessedItems = {
   whosthatpokemonUnlimited: Pokemon[];
 };
 
-type DailyAnswers = {
-  classic: Pokemon | null;
-  whosthatpokemon: Pokemon | null;
-};
-
 //the number of guesses a user has
 export const guessAtom = atom({
   classic: defaultGuesses,
@@ -118,13 +113,6 @@ export const pokemonToGuessAtom = atom<{
   whosthatpokemon: null,
   whosthatpokemonUnlimited: null,
 });
-
-//controls the daily classic Pokemon
-export const dailyPokemonAtom = atom<DailyAnswers>({
-  classic: null,
-  whosthatpokemon: null,
-});
-dailyPokemonAtom.debugLabel = "dailyPokemonAtom";
 
 export const classicAnswersAtom = atomWithStorage<DailyStorage>(
   "classic_answers",
