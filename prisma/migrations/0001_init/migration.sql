@@ -1,16 +1,10 @@
 -- CreateTable
 CREATE TABLE "Daily" (
-    "id" TEXT NOT NULL,
-    "day" INTEGER NOT NULL,
-    "date" DATE NOT NULL,
+    "day" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "date" TEXT NOT NULL,
     "classicId" INTEGER NOT NULL,
-    "whosThatPokemonId" INTEGER NOT NULL,
-
-    CONSTRAINT "Daily_pkey" PRIMARY KEY ("id")
+    "whosThatPokemonId" INTEGER NOT NULL
 );
-
--- CreateIndex
-CREATE UNIQUE INDEX "Daily_day_key" ON "Daily"("day");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Daily_date_key" ON "Daily"("date");

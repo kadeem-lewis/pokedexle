@@ -1,21 +1,21 @@
 import { PrismaClient } from "@/app/generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaD1 } from "@prisma/adapter-d1";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-const globalForPrisma = global as unknown as {
-  prisma: PrismaClient;
-};
+/**
+ * Create a request-scoped Prisma client bound to the Cloudflare D1 database
+ * for the active Worker request context.
+ */
+export function getPrisma(): PrismaClient {
+  const { env } = getCloudflareContext();
+  if (!env.DB) {
+    throw new Error("D1 database binding (DB) is not configured");
+  }
 
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
-});
+  const adapter = new PrismaD1(env.DB);
 
-const prisma =
-  globalForPrisma.prisma ||
-  new PrismaClient({
+  return new PrismaClient({
     adapter,
-    log: ["query"],
+    log: process.env.NODE_ENV === "development" ? ["query"] : ["error"],
   });
-
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
-
-export default prisma;
+}

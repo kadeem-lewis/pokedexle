@@ -2,17 +2,19 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client"
-  output = "../src/app/generated/prisma"
+  provider      = "prisma-client"
+  output        = "../src/app/generated/prisma"
+  runtime       = "cloudflare"
+  compilerBuild = "small"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 model Daily {
-  day Int @id
-  date DateTime @db.Date @unique
-  classicId Int @unique
-  whosThatPokemonId Int @unique
+  day               Int    @id
+  date              String @unique
+  classicId         Int    @unique
+  whosThatPokemonId Int    @unique
 }

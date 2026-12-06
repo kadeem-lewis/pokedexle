@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
 import PokemonFeedback from "./PokemonFeedback";
 import { useGameMode } from "@/hooks/useGameMode";
-import { format } from "date-fns";
+import { tryToDateString } from "@/helpers/Date";
 
 export default function DailyGame() {
   const pokemonToGuess = useAtomValue(pokemonToGuessAtom);
@@ -26,7 +26,8 @@ export default function DailyGame() {
   useEffect(() => {
     if (mode !== "classic") return;
     if (!data?.date) return;
-    const date = format(data.date, "yyyy-MM-dd");
+    const date = tryToDateString(data.date);
+    if (!date) return;
     if (date === classicAnswers?.date) {
       setGuessedItems((prev) => ({
         ...prev,

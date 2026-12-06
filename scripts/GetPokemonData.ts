@@ -29,7 +29,9 @@ async function fetchPokemonData() {
       body: JSON.stringify({ query }),
     });
 
-    const { data } = await res.json();
+    const { data } = (await res.json()) as {
+      data?: { pokemon?: Parameters<typeof updatePokemonData>[0] };
+    };
 
     if (data && data.pokemon) {
       const transformedData = updatePokemonData(data.pokemon);
