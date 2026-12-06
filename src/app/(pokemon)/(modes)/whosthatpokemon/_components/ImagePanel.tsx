@@ -70,7 +70,11 @@ export default function ImagePanel({ correctAnswer }: ImagePanelProps) {
           height={400}
           width={400}
           priority={true}
-          alt={`${correctAnswer.name} sprite`}
+          alt={
+            gameOver[mode]
+              ? `${correctAnswer.name} sprite`
+              : "Who's that pokemon sprite"
+          }
         />
       </div>
 
