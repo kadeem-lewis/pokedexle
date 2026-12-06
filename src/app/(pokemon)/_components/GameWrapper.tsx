@@ -5,12 +5,10 @@ import {
   dailyDataAtom,
   dateAtom,
   gameOverAtom,
-  pokedexAtom,
   pokemonToGuessAtom,
   whosthatpokemonPracticeSolutionAtom,
 } from "@/atoms/GameAtoms";
 import { useAtomValue, useAtom, useSetAtom } from "jotai";
-import { useHydrateAtoms } from "jotai/utils";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import PokemonTypes from "./PokemonTypes";
@@ -25,7 +23,6 @@ type GameWrapperProps = {
 };
 
 export default function GameWrapper({ pokedex, children }: GameWrapperProps) {
-  useHydrateAtoms([[pokedexAtom, pokedex]]);
   const { mode, isUnlimited } = useGameMode();
   const gameOver = useAtomValue(gameOverAtom);
   const [{ data }] = useAtom(dailyDataAtom);

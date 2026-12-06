@@ -1,34 +1,26 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ComboBox, ComboBoxItem } from "@/components/ui/Combobox";
 import PokemonCard from "@/components/ui/PokemonCard";
 import Fuse from "fuse.js";
-import {
-  addGuessedItemAtom,
-  pokedexAtom,
-  guessedItemsAtom,
-} from "@/atoms/GameAtoms";
+import { addGuessedItemAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
 import { Key } from "react-aria-components";
 import { useSetAtom, useAtomValue } from "jotai";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
+import { pokedex } from "@/constants";
 
 export default function PokemonSearch() {
   const [selected, setSelected] = useState<Key | null>(null);
   const [query, setQuery] = useState("");
-  const pokedex = useAtomValue(pokedexAtom);
   const { mode } = useGameMode();
   const guessedItems = useAtomValue(guessedItemsAtom)[mode];
   const addNewGuess = useSetAtom(addGuessedItemAtom);
 
-  const fuse = useMemo(
-    () =>
-      new Fuse(pokedex, {
-        keys: ["name", "types"],
-        threshold: 0.3,
-      }),
-    [pokedex],
-  );
+  const fuse = new Fuse(pokedex, {
+    keys: ["name", "types"],
+    threshold: 0.3,
+  });
 
   const filteredItems =
     query === ""

@@ -2,7 +2,7 @@ import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { atomWithQuery } from "jotai-tanstack-query";
 import type { Daily } from "@/app/generated/prisma/client";
-import { defaultGuesses } from "@/constants";
+import { defaultGuesses, pokedex } from "@/constants";
 import { GameMode } from "@/hooks/useGameMode";
 
 import { format } from "date-fns";
@@ -42,10 +42,6 @@ type DailyAnswers = {
   classic: Pokemon | null;
   whosthatpokemon: Pokemon | null;
 };
-
-//gets the array of pokemon from prisma
-export const pokedexAtom = atom<Pokemon[]>([]);
-pokedexAtom.debugLabel = "pokedexAtom";
 
 //the number of guesses a user has
 export const guessAtom = atom({
@@ -206,7 +202,7 @@ export const newGameAtom = atom(null, (get, set, mode: GameMode) => {
   if (mode === "classicUnlimited") {
     // Create a new Pokemon to guess.
     const newPokemonToGuess =
-      get(pokedexAtom)[Math.floor(Math.random() * get(pokedexAtom).length)];
+      pokedex[Math.floor(Math.random() * pokedex.length)];
 
     //resetting values
     set(guessedItemsAtom, (prev) => ({ ...prev, classicUnlimited: [] }));
@@ -217,7 +213,7 @@ export const newGameAtom = atom(null, (get, set, mode: GameMode) => {
   if (mode === "whosthatpokemonUnlimited") {
     // Create a new Pokemon to guess.
     const newPokemonToGuess =
-      get(pokedexAtom)[Math.floor(Math.random() * get(pokedexAtom).length)];
+      pokedex[Math.floor(Math.random() * pokedex.length)];
 
     //resetting values
     set(guessedItemsAtom, (prev) => ({
