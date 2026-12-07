@@ -5,6 +5,7 @@ import {
   whosthatpokemonAnswersAtom,
   pokemonToGuessAtom,
   dailyDataAtom,
+  dateAtom,
 } from "@/atoms/GameAtoms";
 import { defaultGuesses } from "@/constants";
 import { useAtomValue, useAtom, useSetAtom } from "jotai";
@@ -13,12 +14,13 @@ import ImagePanel from "./ImagePanel";
 import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useGameMode } from "@/hooks/useGameMode";
-import { tryToDateString } from "@/helpers/Date";
+import { getLocalDateString } from "@/helpers/Date";
 
 export default function DailyGame() {
   const { mode } = useGameMode();
   const pokemonToGuess = useAtomValue(pokemonToGuessAtom);
-  const [guessedItems, setGuessedItems] = useAtom(guessedItemsAtom);
+  const activeDate = useAtomValue(dateAtom);
+  const setGuessedItems = useSetAtom(guessedItemsAtom);
   const setGuesses = useSetAtom(guessAtom);
   const [{ data, isPending, isError }] = useAtom(dailyDataAtom);
   const [whosthatpokemonAnswers, setWhosthatpokemonAnswers] = useAtom(
@@ -27,32 +29,39 @@ export default function DailyGame() {
 
   useEffect(() => {
     if (mode !== "whosthatpokemon") return;
-    if (!data?.date) return;
-    const date = tryToDateString(data.date);
-    if (!date) return;
+    if (!data?.date || data.date !== activeDate) return;
+    if (data.date > getLocalDateString()) return;
 
-    if (date === whosthatpokemonAnswers?.date) {
+    if (data.date === whosthatpokemonAnswers.date) {
       setGuessedItems((prev) => ({
         ...prev,
-        whosthatpokemon: whosthatpokemonAnswers?.answers,
+        whosthatpokemon: whosthatpokemonAnswers.answers,
       }));
       setGuesses((prev) => ({
         ...prev,
         whosthatpokemon:
-          defaultGuesses - whosthatpokemonAnswers?.answers.length,
+          defaultGuesses - whosthatpokemonAnswers.answers.length,
       }));
     } else {
       setWhosthatpokemonAnswers((prev) => ({
         ...prev,
-        date,
+        date: data.date,
         answers: [],
+      }));
+      setGuessedItems((prev) => ({
+        ...prev,
+        whosthatpokemon: [],
+      }));
+      setGuesses((prev) => ({
+        ...prev,
+        whosthatpokemon: defaultGuesses,
       }));
     }
   }, [
-    guessedItems.whosthatpokemon?.length,
+    activeDate,
     mode,
-    whosthatpokemonAnswers?.date,
-    whosthatpokemonAnswers?.answers,
+    whosthatpokemonAnswers.date,
+    whosthatpokemonAnswers.answers,
     setGuessedItems,
     setGuesses,
     setWhosthatpokemonAnswers,
