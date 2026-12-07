@@ -1,102 +1,42 @@
 import { CalendarDate, parseDate } from "@internationalized/date";
 import { format, isValid, parse } from "date-fns";
 
-const DATE_STRING_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
-const ISO_MIDNIGHT_REGEX =
-  /^(\d{4}-\d{2}-\d{2})T00:00:00(?:\.\d+)?(?:Z|[+-]00:00)$/i;
+export const DATE_FORMAT = "yyyy-MM-dd";
+const DATE_STRING_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
- * Parse a `yyyy-MM-dd` string as a local calendar Date without UTC offset shifts.
+ * Format a Date into a local `yyyy-MM-dd` calendar date string.
  */
-function parseCalendarDateString(value: string): Date | null {
-  if (!DATE_STRING_REGEX.test(value)) return null;
-
-  const parsed = parse(value, "yyyy-MM-dd", new Date());
-  if (!isValid(parsed) || format(parsed, "yyyy-MM-dd") !== value) {
-    return null;
-  }
-
-  return parsed;
+export function getLocalDateString(date: Date = new Date()): string {
+  return format(date, DATE_FORMAT);
 }
 
 /**
- * Coerce a `Date` or date string (such as `yyyy-MM-dd` from D1/SQLite) into a `Date`,
- * returning `null` if the input cannot be parsed as a valid date.
+ * Return tomorrow's date in UTC as a `yyyy-MM-dd` string, independent of runtime timezone.
  */
-export function tryCoerceToDate(value: Date | string): Date | null {
-  if (value instanceof Date) {
-    return isValid(value) ? value : null;
-  }
-
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-
-  const calendarDate = parseCalendarDateString(trimmed);
-  if (calendarDate) return calendarDate;
-
-  const isoMidnightMatch = ISO_MIDNIGHT_REGEX.exec(trimmed);
-  if (isoMidnightMatch) {
-    return parseCalendarDateString(isoMidnightMatch[1]);
-  }
-
-  const parsed = new Date(trimmed);
-  return isValid(parsed) ? parsed : null;
+export function getUtcTomorrowDateString(now: Date = new Date()): string {
+  const utcTomorrow = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1),
+  );
+  return utcTomorrow.toISOString().slice(0, 10);
 }
 
 /**
- * Coerce a `Date` or date string into a valid `Date`, throwing on invalid input.
+ * Check whether a string is a valid `yyyy-MM-dd` calendar date.
  */
-export function coerceToDate(value: Date | string): Date {
-  const parsed = tryCoerceToDate(value);
-  if (!parsed) {
-    throw new Error(`Invalid date value: ${String(value)}`);
-  }
-  return parsed;
+export function isValidDateString(value: string): boolean {
+  if (!DATE_STRING_REGEX.test(value)) return false;
+
+  const parsed = parse(value, DATE_FORMAT, new Date());
+  return isValid(parsed) && format(parsed, DATE_FORMAT) === value;
 }
 
 /**
- * Coerce a `Date` or date string into a `yyyy-MM-dd` string for SQLite/D1 storage,
- * returning `null` if the input is invalid.
+ * Parse a `yyyy-MM-dd` string into a `@internationalized/date` `CalendarDate`.
+ * Temporary helper for the React Aria archive calendar until migrated to Base UI.
  */
-export function tryToDateString(value: Date | string): string | null {
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    if (!trimmed) return null;
+export function tryToCalendarDate(value: string): CalendarDate | null {
+  if (!isValidDateString(value)) return null;
 
-    if (DATE_STRING_REGEX.test(trimmed)) {
-      return parseCalendarDateString(trimmed) ? trimmed : null;
-    }
-
-    const isoMidnightMatch = ISO_MIDNIGHT_REGEX.exec(trimmed);
-    if (isoMidnightMatch) {
-      return parseCalendarDateString(isoMidnightMatch[1])
-        ? isoMidnightMatch[1]
-        : null;
-    }
-  }
-
-  const parsed = tryCoerceToDate(value);
-  return parsed ? format(parsed, "yyyy-MM-dd") : null;
-}
-
-/**
- * Coerce a `Date` or date string into a `yyyy-MM-dd` string, throwing on invalid input.
- */
-export function toDateString(value: Date | string): string {
-  const formatted = tryToDateString(value);
-  if (!formatted) {
-    throw new Error(`Invalid date value: ${String(value)}`);
-  }
-  return formatted;
-}
-
-/**
- * Coerce a `Date` or date string into a `@internationalized/date` `CalendarDate`,
- * returning `null` if the input is invalid.
- */
-export function tryToCalendarDate(value: Date | string): CalendarDate | null {
-  const dateString = tryToDateString(value);
-  if (!dateString) return null;
-
-  return parseDate(dateString);
+  return parseDate(value);
 }

@@ -1,25 +1,24 @@
+import { z } from "zod";
 import { getPrisma } from "@/lib/prisma";
-import { tryToDateString } from "@/helpers/Date";
+
+const dailiesQuerySchema = z.object({
+  date: z.iso.date(),
+});
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const dateString = url.searchParams.get("date");
+  const parsed = dailiesQuerySchema.safeParse({
+    date: url.searchParams.get("date"),
+  });
 
-  if (!dateString) {
+  if (!parsed.success) {
     return Response.json(
-      { error: "Missing date query parameter" },
+      { error: "Invalid or missing date query parameter" },
       { status: 400 },
     );
   }
 
-  const date = tryToDateString(dateString);
-  if (!date) {
-    return Response.json(
-      { error: "Invalid date query parameter" },
-      { status: 400 },
-    );
-  }
-
+  const { date } = parsed.data;
   const prisma = getPrisma();
   try {
     const dailies = await prisma.daily.findUnique({

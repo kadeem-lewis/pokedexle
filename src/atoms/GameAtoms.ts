@@ -5,8 +5,6 @@ import type { Daily } from "@/app/generated/prisma/client";
 import { defaultGuesses, pokedex } from "@/constants";
 import { GameMode } from "@/hooks/useGameMode";
 
-import { format } from "date-fns";
-
 export type Pokemon = {
   id: number;
   name: string;
@@ -58,21 +56,25 @@ export const guessedItemsAtom = atom<GuessedItems>({
 guessedItemsAtom.debugLabel = "guessedItemsAtom";
 
 //atom that gets the current Date and can be used to get dates of other days
-export const dateAtom = atom(format(new Date(), "yyyy-MM-dd"));
+export const dateAtom = atom<string | null>(null);
 dateAtom.debugLabel = "dateAtom";
 
 //function to fetch Daily entry from database
-export const dailyDataAtom = atomWithQuery((get) => ({
-  queryKey: ["daily", get(dateAtom)],
-  queryFn: async ({ queryKey: [, date] }) => {
-    const response = await fetch(`/api/dailies?date=${date}`);
-    if (!response.ok) {
-      throw new Error("Network response was not OK");
-    }
-    const data: Daily | null = await response.json();
-    return data;
-  },
-}));
+export const dailyDataAtom = atomWithQuery((get) => {
+  const date = get(dateAtom);
+  return {
+    queryKey: ["daily", date],
+    enabled: Boolean(date),
+    queryFn: async () => {
+      const response = await fetch(`/api/dailies?date=${date}`);
+      if (!response.ok) {
+        throw new Error("Network response was not OK");
+      }
+      const data: Daily | null = await response.json();
+      return data;
+    },
+  };
+});
 dailyDataAtom.debugLabel = "dailyDataAtom";
 
 export const firstDateAtom = atomWithQuery(() => ({
@@ -117,7 +119,7 @@ export const pokemonToGuessAtom = atom<{
 export const classicAnswersAtom = atomWithStorage<DailyStorage>(
   "classic_answers",
   {
-    date: format(new Date(), "yyyy-MM-dd"),
+    date: "",
     answers: [],
     stats: {
       plays: 0,
@@ -137,7 +139,7 @@ classicAnswersAtom.debugLabel = "classicAnswersAtom";
 export const whosthatpokemonAnswersAtom = atomWithStorage<DailyStorage>(
   "whosthatpokemon_answers",
   {
-    date: format(new Date(), "yyyy-MM-dd"),
+    date: "",
     answers: [],
     stats: {
       plays: 0,

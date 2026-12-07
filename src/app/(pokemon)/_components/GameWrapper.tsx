@@ -11,9 +11,8 @@ import {
 } from "@/atoms/GameAtoms";
 import PokemonTypes from "./PokemonTypes";
 import PokemonSearch from "./PokemonSearch";
-import { getLocalTimeZone, today } from "@internationalized/date";
 import { useGameMode } from "@/hooks/useGameMode";
-import { tryToDateString } from "@/helpers/Date";
+import { getLocalDateString, isValidDateString } from "@/helpers/Date";
 import { useGameState } from "@/hooks/useGameState";
 import { pokedex } from "@/constants";
 
@@ -33,16 +32,17 @@ export default function GameWrapper({ children }: GameWrapperProps) {
   );
 
   const searchParams = useSearchParams();
+  const paramDate = searchParams.get("date");
 
   useEffect(() => {
-    const paramDate = searchParams.get("date");
-    const normalizedDate = paramDate ? tryToDateString(paramDate) : null;
-    if (normalizedDate) {
-      setAtomDate(normalizedDate);
-    } else {
-      setAtomDate(today(getLocalTimeZone()).toString());
-    }
-  }, [searchParams, setAtomDate]);
+    const localToday = getLocalDateString();
+    const isAllowedDate =
+      paramDate !== null &&
+      isValidDateString(paramDate) &&
+      paramDate <= localToday;
+
+    setAtomDate(isAllowedDate ? paramDate : localToday);
+  }, [paramDate, setAtomDate]);
 
   useEffect(() => {
     // Setting daily values from fetched data

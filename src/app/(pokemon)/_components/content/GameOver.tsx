@@ -4,8 +4,6 @@ import { useSetAtom } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import { newGameAtom } from "@/atoms/GameAtoms";
 import Countdown from "../Countdown";
-import { startOfTomorrow } from "date-fns";
-//TODO: probably gonna have to create today and then add one to it
 import Share from "../Share";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
@@ -47,7 +45,7 @@ export default function GameOverContent({ children }: GameOverContentProps) {
       ) : (
         <>
           <p className="text-2xl">New Game in:</p>
-          <Countdown targetDate={startOfTomorrow()} />
+          <Countdown />
         </>
       )}
       <Share />

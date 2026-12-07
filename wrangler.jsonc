@@ -46,7 +46,7 @@
 	},
 	"triggers": {
 		"crons": [
-			"0 23 * * *"
+			"5 0 * * *"
 		]
 	},
 	"observability": {
