@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getPrisma } from "@/lib/prisma";
-import { startOfTomorrow } from "date-fns";
 import allPokemon from "@/data/pokedex.json";
 import type { Daily } from "@/app/generated/prisma/client";
-import { toDateString } from "@/helpers/Date";
+import { getUtcTomorrowDateString } from "@/helpers/Date";
 
 type EnvWithCron = CloudflareEnv & {
   CRON_SECRET?: string;
@@ -31,7 +30,32 @@ export async function GET(request: NextRequest) {
   }
 
   const prisma = getPrisma();
+  const targetDate = getUtcTomorrowDateString();
+
   try {
+    try {
+      const existingDaily = await prisma.daily.findUnique({
+        where: { date: targetDate },
+        select: { date: true, day: true },
+      });
+      if (existingDaily) {
+        return NextResponse.json(
+          { ok: true, daily: existingDaily },
+          {
+            status: 200,
+            headers: {
+              "Access-Control-Allow-Origin": "*",
+            },
+          },
+        );
+      }
+    } catch (error) {
+      return NextResponse.json(
+        { error: `Error checking existing daily entry: ${error}` },
+        { status: 500 },
+      );
+    }
+
     let usedIds: Daily[];
     try {
       usedIds = await prisma.daily.findMany();
@@ -81,7 +105,7 @@ export async function GET(request: NextRequest) {
     try {
       const newDaily = await prisma.daily.create({
         data: {
-          date: toDateString(startOfTomorrow()),
+          date: targetDate,
           day: lastDaily?.day ? lastDaily.day + 1 : 1,
           classicId: classic.id,
           whosThatPokemonId: whosThatPokemon.id,
