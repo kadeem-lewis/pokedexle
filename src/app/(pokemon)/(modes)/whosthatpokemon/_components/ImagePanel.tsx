@@ -25,17 +25,17 @@ type ImagePanelProps = {
 function blurIntensity(guesses: number) {
   switch (guesses) {
     case 1:
-      return "blur-sm grayscale";
+      return "blur-xs grayscale";
     case 2:
-      return "blur-2 grayscale";
+      return "blur-sm grayscale";
     case 3:
       return "blur grayscale";
     case 4:
       return "blur-md grayscale";
     case 5:
-      return "blur-5 grayscale";
-    case 6:
       return "blur-lg grayscale";
+    case 6:
+      return "blur-xl grayscale";
     default:
       return "";
   }
