@@ -1,28 +1,27 @@
 "use client";
+import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { useAtomValue, useAtom, useSetAtom } from "jotai";
 import {
-  Pokemon,
   classicPracticeSolutionAtom,
   dailyDataAtom,
   dateAtom,
   pokemonToGuessAtom,
   whosthatpokemonPracticeSolutionAtom,
 } from "@/atoms/GameAtoms";
-import { useAtomValue, useAtom, useSetAtom } from "jotai";
-import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 import PokemonTypes from "./PokemonTypes";
 import PokemonSearch from "./PokemonSearch";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { useGameMode } from "@/hooks/useGameMode";
 import { tryToDateString } from "@/helpers/Date";
 import { useGameState } from "@/hooks/useGameState";
+import { pokedex } from "@/constants";
 
 type GameWrapperProps = {
-  pokedex: Pokemon[];
   children: React.ReactNode;
 };
 
-export default function GameWrapper({ pokedex, children }: GameWrapperProps) {
+export default function GameWrapper({ children }: GameWrapperProps) {
   const { mode, isUnlimited } = useGameMode();
   const { isGameOver } = useGameState();
   const [{ data }] = useAtom(dailyDataAtom);
@@ -99,7 +98,6 @@ export default function GameWrapper({ pokedex, children }: GameWrapperProps) {
     }));
   }, [
     data,
-    pokedex,
     searchParams,
     mode,
     setPokemonToGuess,
