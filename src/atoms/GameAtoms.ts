@@ -173,15 +173,6 @@ export const whosthatpokemonPracticeAnswersAtom = atomWithStorage<Pokemon[]>(
   },
 );
 
-//atom that is responsible for saying if the game is over or not
-export const gameOverAtom = atom({
-  classic: false,
-  classicUnlimited: false,
-  whosthatpokemon: false,
-  whosthatpokemonUnlimited: false,
-});
-gameOverAtom.debugLabel = "gameOverAtom";
-
 //?maybe use enum for types or some other typescript feature
 //! the mode that is the default is unable to save localStorage stats on reset
 
@@ -250,10 +241,6 @@ export const addGuessedItemAtom = atom(
         [mode]: prev[mode] - 1,
       }));
     } else {
-      set(gameOverAtom, (prev) => ({
-        ...prev,
-        [mode]: true,
-      }));
       // updating stats and localstorage on win
       if (mode === "classic") {
         set(classicAnswersAtom, (prev) => {

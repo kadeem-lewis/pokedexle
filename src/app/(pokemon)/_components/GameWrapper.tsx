@@ -4,7 +4,6 @@ import {
   classicPracticeSolutionAtom,
   dailyDataAtom,
   dateAtom,
-  gameOverAtom,
   pokemonToGuessAtom,
   whosthatpokemonPracticeSolutionAtom,
 } from "@/atoms/GameAtoms";
@@ -16,6 +15,7 @@ import PokemonSearch from "./PokemonSearch";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { useGameMode } from "@/hooks/useGameMode";
 import { tryToDateString } from "@/helpers/Date";
+import { useGameState } from "@/hooks/useGameState";
 
 type GameWrapperProps = {
   pokedex: Pokemon[];
@@ -24,7 +24,7 @@ type GameWrapperProps = {
 
 export default function GameWrapper({ pokedex, children }: GameWrapperProps) {
   const { mode, isUnlimited } = useGameMode();
-  const gameOver = useAtomValue(gameOverAtom);
+  const { isGameOver } = useGameState();
   const [{ data }] = useAtom(dailyDataAtom);
   const [, setAtomDate] = useAtom(dateAtom);
   const setPokemonToGuess = useSetAtom(pokemonToGuessAtom);
@@ -110,7 +110,7 @@ export default function GameWrapper({ pokedex, children }: GameWrapperProps) {
   return (
     <>
       {children}
-      {!gameOver[mode] && (isUnlimited || data) ? (
+      {!isGameOver && (isUnlimited || data) ? (
         <>
           <PokemonTypes />
           <PokemonSearch />

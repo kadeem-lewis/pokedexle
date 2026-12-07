@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
+import { useGameState } from "@/hooks/useGameState";
 import {
   guessedItemsAtom,
   pokemonToGuessAtom,
-  gameOverAtom,
-  guessAtom,
   Pokemon,
   dailyDataAtom,
 } from "@/atoms/GameAtoms";
@@ -26,11 +25,10 @@ export default function Share() {
   const correctAnswer = useAtomValue(pokemonToGuessAtom)[
     mode
   ] as Pokemon | null;
-  const attempts = useAtomValue(guessAtom)[mode];
   const guesses = useAtomValue(guessedItemsAtom)[mode];
-  const gameOver = useAtomValue(gameOverAtom);
   const [{ data }] = useAtom(dailyDataAtom);
   const [isCopied, setIsCopied] = useState(false);
+  const { isGameOver, hasWon } = useGameState();
 
   const comparePokemonValue = (
     correctValue: number,
@@ -89,9 +87,7 @@ export default function Share() {
     //! Shows X/6 if answer is guessed on 6th try
     const textToCopy = `
 Pokedexle ${mode} ${data?.day} ${
-      attempts >= 0 && guesses.some((item) => item.name === correctAnswer?.name)
-        ? `${guesses.length}/${defaultGuesses}`
-        : `X/${defaultGuesses}`
+      hasWon ? `${guesses.length}/${defaultGuesses}` : `X/${defaultGuesses}`
     }
 ${grid}
 ${location}
@@ -109,7 +105,7 @@ ${location}
   };
 
   // If the game is not over or if correctAnswer is null, we won't render the Share button.
-  if (!gameOver || !correctAnswer) {
+  if (!isGameOver || !correctAnswer) {
     return null;
   }
 

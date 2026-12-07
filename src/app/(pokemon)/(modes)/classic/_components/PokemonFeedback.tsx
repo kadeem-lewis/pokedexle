@@ -1,10 +1,8 @@
 "use client";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtomValue } from "jotai";
 import {
-  gameOverAtom,
-  guessAtom,
   guessedItemsAtom,
   Pokemon,
   pokemonToGuessAtom,
@@ -13,6 +11,7 @@ import FeedbackRow from "./FeedbackRow";
 import GameOverContent from "@/app/(pokemon)/_components/content/GameOver";
 import { HEADINGS } from "@/constants";
 import { useGameMode } from "@/hooks/useGameMode";
+import { useGameState } from "@/hooks/useGameState";
 
 type PokemonFeedbackProps = {
   correctAnswer: Pokemon;
@@ -23,19 +22,8 @@ export default function PokemonFeedback({
 }: PokemonFeedbackProps) {
   const { mode } = useGameMode();
   const pokemonToGuess = useAtomValue(pokemonToGuessAtom)[mode];
-  const guesses = useAtomValue(guessAtom)[mode];
   const guessedItems = useAtomValue(guessedItemsAtom)[mode];
-  const [gameOver, setGameOver] = useAtom(gameOverAtom);
-
-  //TODO: Maybe this could become a custom hook
-  useEffect(() => {
-    if (
-      guesses <= 0 ||
-      guessedItems.some((item) => item.name === pokemonToGuess?.name)
-    ) {
-      setGameOver((prev) => ({ ...prev, [mode]: true }));
-    }
-  }, [guessedItems, guesses, mode, pokemonToGuess?.name, setGameOver]);
+  const { isGameOver } = useGameState();
 
   const feedbackStatements = useMemo(() => {
     return guessedItems.map((guessedItem) => (
@@ -48,7 +36,7 @@ export default function PokemonFeedback({
   }, [guessedItems, correctAnswer]);
   return (
     <>
-      {!gameOver[mode] && (
+      {!isGameOver && (
         <div className="overflow-x-auto md:overflow-x-visible">
           <div className="grid w-[140%] grid-cols-6 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[15%] md:w-[130%]">
             {guessedItems.length !== 0 &&
@@ -64,7 +52,7 @@ export default function PokemonFeedback({
           </div>
         </div>
       )}
-      {gameOver[mode] && pokemonToGuess && (
+      {isGameOver && pokemonToGuess && (
         <div autoFocus>
           <GameOverContent>
             <p>

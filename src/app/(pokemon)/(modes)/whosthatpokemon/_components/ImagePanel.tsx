@@ -1,14 +1,13 @@
 "use client";
 import { Pokemon } from "@/atoms/GameAtoms";
-import { useEffect } from "react";
+import { useGameState } from "@/hooks/useGameState";
 import Image from "next/image";
 import {
   pokemonToGuessAtom,
   guessAtom,
   guessedItemsAtom,
-  gameOverAtom,
 } from "@/atoms/GameAtoms";
-import { useAtomValue, useAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import GameOverContent from "@/app/(pokemon)/_components/content/GameOver";
 import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
@@ -47,22 +46,13 @@ export default function ImagePanel({ correctAnswer }: ImagePanelProps) {
   const pokemonToGuess = useAtomValue(pokemonToGuessAtom)[mode] as Pokemon;
   const guesses = useAtomValue(guessAtom)[mode];
   const guessedItems = useAtomValue(guessedItemsAtom)[mode] as Pokemon[];
-  const [gameOver, setGameOver] = useAtom(gameOverAtom);
-
-  useEffect(() => {
-    if (
-      guesses <= 0 ||
-      guessedItems.some((item) => item.name === pokemonToGuess?.name)
-    ) {
-      setGameOver((prev) => ({ ...prev, [mode]: true }));
-    }
-  }, [guessedItems, guesses, mode, pokemonToGuess?.name, setGameOver]);
+  const { isGameOver } = useGameState();
 
   return (
     <>
       <div
         className={`relative flex items-center justify-center ${
-          !gameOver[mode] ? blurIntensity(guesses) : ""
+          !isGameOver ? blurIntensity(guesses) : ""
         }`}
       >
         <Image
@@ -71,14 +61,14 @@ export default function ImagePanel({ correctAnswer }: ImagePanelProps) {
           width={400}
           priority={true}
           alt={
-            gameOver[mode]
+            isGameOver
               ? `${correctAnswer.name} sprite`
               : "Who's that pokemon sprite"
           }
         />
       </div>
 
-      {!gameOver[mode] && pokemonToGuess ? (
+      {!isGameOver && pokemonToGuess ? (
         <StatsRange
           key={pokemonToGuess.name}
           correctAnswer={pokemonToGuess}
