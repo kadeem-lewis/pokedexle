@@ -49,7 +49,7 @@ export default function DailyGame() {
       }));
     }
   }, [
-    guessedItems.classic.length,
+    guessedItems.whosthatpokemon?.length,
     mode,
     whosthatpokemonAnswers?.date,
     whosthatpokemonAnswers?.answers,

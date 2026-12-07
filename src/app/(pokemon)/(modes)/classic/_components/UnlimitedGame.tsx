@@ -54,7 +54,6 @@ export default function UnlimitedGame() {
     classicPracticeSolution,
     mode,
     pokemonToGuess.classicUnlimited,
-    pokemonToGuess.whosthatpokemonUnlimited,
     setClassicPracticeSolution,
   ]);
 
