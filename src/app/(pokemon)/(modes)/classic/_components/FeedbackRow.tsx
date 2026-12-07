@@ -45,7 +45,6 @@ export default function FeedbackRow({
                 <Image
                   src={guessedItem.sprite}
                   alt={`${guessedItem.name} sprite`}
-                  priority={true}
                   width={100}
                   height={100}
                 />
@@ -73,7 +72,6 @@ export default function FeedbackRow({
               <Image
                 src={guessedItem.sprite}
                 alt={`${guessedItem.name} sprite`}
-                priority={true}
                 width={100}
                 height={100}
               />

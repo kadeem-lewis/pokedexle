@@ -59,7 +59,6 @@ export default function ImagePanel({ correctAnswer }: ImagePanelProps) {
           src={correctAnswer.sprite}
           height={400}
           width={400}
-          priority={true}
           alt={
             isGameOver
               ? `${correctAnswer.name} sprite`

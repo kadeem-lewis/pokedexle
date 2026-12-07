@@ -48,7 +48,6 @@ export default function HowToPlayContent({ pokedex }: { pokedex: Pokemon[] }) {
           <Image
             src={pokedex[0].sprite}
             alt={`${pokedex[0].name} sprite`}
-            priority={true}
             width={100}
             height={100}
           />
@@ -66,7 +65,6 @@ export default function HowToPlayContent({ pokedex }: { pokedex: Pokemon[] }) {
           <Image
             src={pokedex[51].sprite}
             alt={`${pokedex[51].name} sprite`}
-            priority={true}
             width={100}
             height={100}
           />

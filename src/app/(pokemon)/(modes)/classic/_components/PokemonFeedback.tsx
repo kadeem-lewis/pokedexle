@@ -65,7 +65,6 @@ export default function PokemonFeedback({
               src={pokemonToGuess.sprite}
               height={400}
               width={400}
-              priority={true}
               alt={`${pokemonToGuess.name} sprite`}
             />
           </GameOverContent>
