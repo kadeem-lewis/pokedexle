@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { pokedex } from "@/constants/pokedex";
+import { pokemonIds } from "@/constants/pokedex";
 import { getUtcTodayDateString } from "@/helpers/Date";
 import { isAuthorizedCronRequest } from "@/lib/cronAuth";
 import { getPrisma } from "@/lib/prisma";
@@ -48,13 +48,12 @@ export async function POST(request: NextRequest) {
   }
 
   const prisma = getPrisma();
-  const sourceIds = pokedex.map((pokemon) => pokemon.id);
   const updatedAt = getUtcTodayDateString();
 
   try {
     const queues = [];
     for (const mode of DAILY_MODES) {
-      const synced = await syncQueue(prisma, mode, sourceIds);
+      const synced = await syncQueue(prisma, mode, pokemonIds);
       queues.push(summarizeQueue(mode, synced, updatedAt));
     }
 

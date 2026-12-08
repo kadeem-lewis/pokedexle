@@ -3,6 +3,8 @@ import pokedexData from "@/data/pokedex.json";
 
 export const pokedex: readonly Pokemon[] = pokedexData;
 
+export const pokemonIds: readonly number[] = pokedex.map((p) => p.id);
+
 export const pokemonMap: ReadonlyMap<number, Pokemon> = new Map(
   pokedex.map((p) => [p.id, p]),
 );

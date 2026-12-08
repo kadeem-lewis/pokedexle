@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, type Daily } from "@/app/generated/prisma/client";
-import { pokedex } from "@/constants/pokedex";
+import { pokemonIds } from "@/constants/pokedex";
 import {
   getUtcTodayDateString,
   getUtcTomorrowDateString,
@@ -18,7 +18,6 @@ export async function GET(request: NextRequest) {
 
   const prisma = getPrisma();
   const targetDate = getUtcTomorrowDateString();
-  const sourceIds = pokedex.map((pokemon) => pokemon.id);
 
   try {
     const existingDailies = await prisma.daily.findMany({
@@ -57,10 +56,10 @@ export async function GET(request: NextRequest) {
     const updatedAt = getUtcTodayDateString();
 
     for (const mode of missingModes) {
-      const syncedQueue = await syncQueue(prisma, mode, sourceIds);
+      const syncedQueue = await syncQueue(prisma, mode, pokemonIds);
       const { pokemonId, updatedQueue } = prepareNextFromQueue(
         syncedQueue,
-        sourceIds,
+        pokemonIds,
       );
       const nextDay = (lastDayMap.get(mode) ?? 0) + 1;
 
