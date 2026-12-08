@@ -28,70 +28,66 @@ export type AggregateDaily = {
 
 export type DailyAvgAggregateOutputType = {
   day: number | null
-  classicId: number | null
-  whosThatPokemonId: number | null
+  pokemonId: number | null
 }
 
 export type DailySumAggregateOutputType = {
   day: number | null
-  classicId: number | null
-  whosThatPokemonId: number | null
+  pokemonId: number | null
 }
 
 export type DailyMinAggregateOutputType = {
   day: number | null
   date: string | null
-  classicId: number | null
-  whosThatPokemonId: number | null
+  mode: $Enums.DailyMode | null
+  pokemonId: number | null
 }
 
 export type DailyMaxAggregateOutputType = {
   day: number | null
   date: string | null
-  classicId: number | null
-  whosThatPokemonId: number | null
+  mode: $Enums.DailyMode | null
+  pokemonId: number | null
 }
 
 export type DailyCountAggregateOutputType = {
   day: number
   date: number
-  classicId: number
-  whosThatPokemonId: number
+  mode: number
+  pokemonId: number
   _all: number
 }
 
 
 export type DailyAvgAggregateInputType = {
   day?: true
-  classicId?: true
-  whosThatPokemonId?: true
+  pokemonId?: true
 }
 
 export type DailySumAggregateInputType = {
   day?: true
-  classicId?: true
-  whosThatPokemonId?: true
+  pokemonId?: true
 }
 
 export type DailyMinAggregateInputType = {
   day?: true
   date?: true
-  classicId?: true
-  whosThatPokemonId?: true
+  mode?: true
+  pokemonId?: true
 }
 
 export type DailyMaxAggregateInputType = {
   day?: true
   date?: true
-  classicId?: true
-  whosThatPokemonId?: true
+  mode?: true
+  pokemonId?: true
 }
 
 export type DailyCountAggregateInputType = {
   day?: true
   date?: true
-  classicId?: true
-  whosThatPokemonId?: true
+  mode?: true
+  pokemonId?: true
   _all?: true
 }
 
@@ -184,8 +180,8 @@ export type DailyGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type DailyGroupByOutputType = {
   day: number
   date: string
-  classicId: number
-  whosThatPokemonId: number
+  mode: $Enums.DailyMode
+  pokemonId: number
   _count: DailyCountAggregateOutputType | null
   _avg: DailyAvgAggregateOutputType | null
   _sum: DailySumAggregateOutputType | null
@@ -214,32 +210,34 @@ export type DailyWhereInput = {
   NOT?: Prisma.DailyWhereInput | Prisma.DailyWhereInput[]
   day?: Prisma.IntFilter<"Daily"> | number
   date?: Prisma.StringFilter<"Daily"> | string
-  classicId?: Prisma.IntFilter<"Daily"> | number
-  whosThatPokemonId?: Prisma.IntFilter<"Daily"> | number
+  mode?: Prisma.EnumDailyModeFilter<"Daily"> | $Enums.DailyMode
+  pokemonId?: Prisma.IntFilter<"Daily"> | number
 }
 
 export type DailyOrderByWithRelationInput = {
   day?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
 }
 
 export type DailyWhereUniqueInput = Prisma.AtLeast<{
-  day?: number
-  date?: string
-  classicId?: number
-  whosThatPokemonId?: number
+  date_mode?: Prisma.DailyDateModeCompoundUniqueInput
+  day_mode?: Prisma.DailyDayModeCompoundUniqueInput
   AND?: Prisma.DailyWhereInput | Prisma.DailyWhereInput[]
   OR?: Prisma.DailyWhereInput[]
   NOT?: Prisma.DailyWhereInput | Prisma.DailyWhereInput[]
-}, "day" | "date" | "classicId" | "whosThatPokemonId">
+  day?: Prisma.IntFilter<"Daily"> | number
+  date?: Prisma.StringFilter<"Daily"> | string
+  mode?: Prisma.EnumDailyModeFilter<"Daily"> | $Enums.DailyMode
+  pokemonId?: Prisma.IntFilter<"Daily"> | number
+}, "day_mode" | "date_mode">
 
 export type DailyOrderByWithAggregationInput = {
   day?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
   _count?: Prisma.DailyCountOrderByAggregateInput
   _avg?: Prisma.DailyAvgOrderByAggregateInput
   _max?: Prisma.DailyMaxOrderByAggregateInput
@@ -253,90 +251,98 @@ export type DailyScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DailyScalarWhereWithAggregatesInput | Prisma.DailyScalarWhereWithAggregatesInput[]
   day?: Prisma.IntWithAggregatesFilter<"Daily"> | number
   date?: Prisma.StringWithAggregatesFilter<"Daily"> | string
-  classicId?: Prisma.IntWithAggregatesFilter<"Daily"> | number
-  whosThatPokemonId?: Prisma.IntWithAggregatesFilter<"Daily"> | number
+  mode?: Prisma.EnumDailyModeWithAggregatesFilter<"Daily"> | $Enums.DailyMode
+  pokemonId?: Prisma.IntWithAggregatesFilter<"Daily"> | number
 }
 
 export type DailyCreateInput = {
   day: number
   date: string
-  classicId: number
-  whosThatPokemonId: number
+  mode: $Enums.DailyMode
+  pokemonId: number
 }
 
 export type DailyUncheckedCreateInput = {
   day: number
   date: string
-  classicId: number
-  whosThatPokemonId: number
+  mode: $Enums.DailyMode
+  pokemonId: number
 }
 
 export type DailyUpdateInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.StringFieldUpdateOperationsInput | string
-  classicId?: Prisma.IntFieldUpdateOperationsInput | number
-  whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+  mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
+  pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DailyUncheckedUpdateInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.StringFieldUpdateOperationsInput | string
-  classicId?: Prisma.IntFieldUpdateOperationsInput | number
-  whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+  mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
+  pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DailyCreateManyInput = {
   day: number
   date: string
-  classicId: number
-  whosThatPokemonId: number
+  mode: $Enums.DailyMode
+  pokemonId: number
 }
 
 export type DailyUpdateManyMutationInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.StringFieldUpdateOperationsInput | string
-  classicId?: Prisma.IntFieldUpdateOperationsInput | number
-  whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+  mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
+  pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DailyUncheckedUpdateManyInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.StringFieldUpdateOperationsInput | string
-  classicId?: Prisma.IntFieldUpdateOperationsInput | number
-  whosThatPokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+  mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
+  pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type DailyDateModeCompoundUniqueInput = {
+  date: string
+  mode: $Enums.DailyMode
+}
+
+export type DailyDayModeCompoundUniqueInput = {
+  day: number
+  mode: $Enums.DailyMode
 }
 
 export type DailyCountOrderByAggregateInput = {
   day?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
 }
 
 export type DailyAvgOrderByAggregateInput = {
   day?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
 }
 
 export type DailyMaxOrderByAggregateInput = {
   day?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
 }
 
 export type DailyMinOrderByAggregateInput = {
   day?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
 }
 
 export type DailySumOrderByAggregateInput = {
   day?: Prisma.SortOrder
-  classicId?: Prisma.SortOrder
-  whosThatPokemonId?: Prisma.SortOrder
+  pokemonId?: Prisma.SortOrder
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -351,37 +357,41 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type EnumDailyModeFieldUpdateOperationsInput = {
+  set?: $Enums.DailyMode
+}
+
 
 
 export type DailySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   day?: boolean
   date?: boolean
-  classicId?: boolean
-  whosThatPokemonId?: boolean
+  mode?: boolean
+  pokemonId?: boolean
 }, ExtArgs["result"]["daily"]>
 
 export type DailySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   day?: boolean
   date?: boolean
-  classicId?: boolean
-  whosThatPokemonId?: boolean
+  mode?: boolean
+  pokemonId?: boolean
 }, ExtArgs["result"]["daily"]>
 
 export type DailySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   day?: boolean
   date?: boolean
-  classicId?: boolean
-  whosThatPokemonId?: boolean
+  mode?: boolean
+  pokemonId?: boolean
 }, ExtArgs["result"]["daily"]>
 
 export type DailySelectScalar = {
   day?: boolean
   date?: boolean
-  classicId?: boolean
-  whosThatPokemonId?: boolean
+  mode?: boolean
+  pokemonId?: boolean
 }
 
-export type DailyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"day" | "date" | "classicId" | "whosThatPokemonId", ExtArgs["result"]["daily"]>
+export type DailyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"day" | "date" | "mode" | "pokemonId", ExtArgs["result"]["daily"]>
 
 export type $DailyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Daily"
@@ -389,8 +399,8 @@ export type $DailyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     day: number
     date: string
-    classicId: number
-    whosThatPokemonId: number
+    mode: $Enums.DailyMode
+    pokemonId: number
   }, ExtArgs["result"]["daily"]>
   composites: {}
 }
@@ -816,8 +826,8 @@ export interface Prisma__DailyClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface DailyFieldRefs {
   readonly day: Prisma.FieldRef<"Daily", 'Int'>
   readonly date: Prisma.FieldRef<"Daily", 'String'>
-  readonly classicId: Prisma.FieldRef<"Daily", 'Int'>
-  readonly whosThatPokemonId: Prisma.FieldRef<"Daily", 'Int'>
+  readonly mode: Prisma.FieldRef<"Daily", 'DailyMode'>
+  readonly pokemonId: Prisma.FieldRef<"Daily", 'Int'>
 }
     
 

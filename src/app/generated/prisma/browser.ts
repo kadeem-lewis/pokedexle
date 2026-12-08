@@ -22,3 +22,8 @@ export * from './enums';
  * 
  */
 export type Daily = Prisma.DailyModel
+/**
+ * Model Queue
+ * 
+ */
+export type Queue = Prisma.QueueModel
