@@ -23,14 +23,15 @@ export default function DailyGame() {
   const setGuesses = useSetAtom(guessAtom);
   const { mode } = useGameMode();
   const [{ data, isPending, isError }] = useAtom(dailyDataAtom);
+  const classicDaily = data?.classic;
   const [classicAnswers, setClassicAnswers] = useAtom(classicAnswersAtom);
 
   useEffect(() => {
     if (mode !== "classic") return;
-    if (!data?.date || data.date !== activeDate) return;
-    if (data.date > getLocalDateString()) return;
+    if (!classicDaily?.date || classicDaily.date !== activeDate) return;
+    if (classicDaily.date > getLocalDateString()) return;
 
-    if (data.date === classicAnswers.date) {
+    if (classicDaily.date === classicAnswers.date) {
       setGuessedItems((prev) => ({
         ...prev,
         classic: classicAnswers.answers,
@@ -42,7 +43,7 @@ export default function DailyGame() {
     } else {
       setClassicAnswers((prev) => ({
         ...prev,
-        date: data.date,
+        date: classicDaily.date,
         answers: [],
       }));
       setGuessedItems((prev) => ({
@@ -62,7 +63,7 @@ export default function DailyGame() {
     setClassicAnswers,
     setGuessedItems,
     setGuesses,
-    data?.date,
+    classicDaily?.date,
   ]);
 
   if (isPending) return <Skeleton className="h-48" />;

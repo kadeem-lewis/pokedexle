@@ -23,16 +23,18 @@ export default function DailyGame() {
   const setGuessedItems = useSetAtom(guessedItemsAtom);
   const setGuesses = useSetAtom(guessAtom);
   const [{ data, isPending, isError }] = useAtom(dailyDataAtom);
+  const whosThatPokemonDaily = data?.whosthatpokemon;
   const [whosthatpokemonAnswers, setWhosthatpokemonAnswers] = useAtom(
     whosthatpokemonAnswersAtom,
   );
 
   useEffect(() => {
     if (mode !== "whosthatpokemon") return;
-    if (!data?.date || data.date !== activeDate) return;
-    if (data.date > getLocalDateString()) return;
+    if (!whosThatPokemonDaily?.date || whosThatPokemonDaily.date !== activeDate)
+      return;
+    if (whosThatPokemonDaily.date > getLocalDateString()) return;
 
-    if (data.date === whosthatpokemonAnswers.date) {
+    if (whosThatPokemonDaily.date === whosthatpokemonAnswers.date) {
       setGuessedItems((prev) => ({
         ...prev,
         whosthatpokemon: whosthatpokemonAnswers.answers,
@@ -45,7 +47,7 @@ export default function DailyGame() {
     } else {
       setWhosthatpokemonAnswers((prev) => ({
         ...prev,
-        date: data.date,
+        date: whosThatPokemonDaily.date,
         answers: [],
       }));
       setGuessedItems((prev) => ({
@@ -65,7 +67,7 @@ export default function DailyGame() {
     setGuessedItems,
     setGuesses,
     setWhosthatpokemonAnswers,
-    data?.date,
+    whosThatPokemonDaily?.date,
   ]);
 
   if (isPending) return <Skeleton className="h-48" />;

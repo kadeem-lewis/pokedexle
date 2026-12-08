@@ -1,10 +1,18 @@
 import { usePathname } from "next/navigation";
+import type { DailyMode } from "@/app/generated/prisma/enums";
 
 export type GameMode =
   | "classic"
   | "classicUnlimited"
   | "whosthatpokemon"
   | "whosthatpokemonUnlimited";
+
+export function toDailyMode(mode: GameMode | null): DailyMode | null {
+  if (mode === "classic" || mode === "whosthatpokemon") {
+    return mode;
+  }
+  return null;
+}
 
 const modeLookup: Record<string, Record<string, GameMode>> = {
   classic: {

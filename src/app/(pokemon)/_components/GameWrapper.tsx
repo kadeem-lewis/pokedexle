@@ -11,7 +11,7 @@ import {
 } from "@/atoms/GameAtoms";
 import PokemonTypes from "./PokemonTypes";
 import PokemonSearch from "./PokemonSearch";
-import { useGameMode } from "@/hooks/useGameMode";
+import { toDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { getLocalDateString, isValidDateString } from "@/helpers/Date";
 import { useGameState } from "@/hooks/useGameState";
 import { pokedex, pokemonMap } from "@/constants/pokedex";
@@ -47,12 +47,14 @@ export default function GameWrapper({ children }: GameWrapperProps) {
   useEffect(() => {
     // Setting daily values from fetched data
     const dailyClassicPokemon =
-      data?.classicId != null && pokemonMap.has(data.classicId)
-        ? data.classicId
+      data?.classic?.pokemonId != null &&
+      pokemonMap.has(data.classic.pokemonId)
+        ? data.classic.pokemonId
         : null;
     const dailyWhosThatPokemon =
-      data?.whosThatPokemonId != null && pokemonMap.has(data.whosThatPokemonId)
-        ? data.whosThatPokemonId
+      data?.whosthatpokemon?.pokemonId != null &&
+      pokemonMap.has(data.whosthatpokemon.pokemonId)
+        ? data.whosthatpokemon.pokemonId
         : null;
 
     // Setting up the initial states
@@ -111,10 +113,13 @@ export default function GameWrapper({ children }: GameWrapperProps) {
     whosthatpokemonPracticeSolution,
   ]);
 
+  const dailyMode = toDailyMode(mode);
+  const hasActiveDaily = dailyMode !== null && Boolean(data?.[dailyMode]);
+
   return (
     <>
       {children}
-      {!isGameOver && (isUnlimited || data) ? (
+      {!isGameOver && (isUnlimited || hasActiveDaily) ? (
         <>
           <PokemonTypes />
           <PokemonSearch />
