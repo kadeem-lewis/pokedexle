@@ -12,6 +12,13 @@ export function getLocalDateString(date: Date = new Date()): string {
 }
 
 /**
+ * Return today's date in UTC as a `yyyy-MM-dd` string, independent of runtime timezone.
+ */
+export function getUtcTodayDateString(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/**
  * Return tomorrow's date in UTC as a `yyyy-MM-dd` string, independent of runtime timezone.
  */
 export function getUtcTomorrowDateString(now: Date = new Date()): string {

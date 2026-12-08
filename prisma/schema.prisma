@@ -12,9 +12,23 @@ datasource db {
   provider = "sqlite"
 }
 
+enum DailyMode {
+  classic
+  whosthatpokemon
+}
+
 model Daily {
-  day               Int    @id
-  date              String @unique
-  classicId         Int    @unique
-  whosThatPokemonId Int    @unique
+  day       Int
+  date      String
+  mode      DailyMode
+  pokemonId Int
+
+  @@id([day, mode])
+  @@unique([date, mode])
+}
+
+model Queue {
+  mode      DailyMode @id
+  data      Json
+  updatedAt String
 }

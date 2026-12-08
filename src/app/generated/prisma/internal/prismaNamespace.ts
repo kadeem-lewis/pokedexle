@@ -384,7 +384,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  Daily: 'Daily'
+  Daily: 'Daily',
+  Queue: 'Queue'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -400,7 +401,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "daily"
+    modelProps: "daily" | "queue"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +479,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Queue: {
+      payload: Prisma.$QueuePayload<ExtArgs>
+      fields: Prisma.QueueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QueueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QueueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>
+        }
+        findFirst: {
+          args: Prisma.QueueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QueueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>
+        }
+        findMany: {
+          args: Prisma.QueueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>[]
+        }
+        create: {
+          args: Prisma.QueueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>
+        }
+        createMany: {
+          args: Prisma.QueueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QueueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>[]
+        }
+        delete: {
+          args: Prisma.QueueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>
+        }
+        update: {
+          args: Prisma.QueueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>
+        }
+        deleteMany: {
+          args: Prisma.QueueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QueueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QueueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>[]
+        }
+        upsert: {
+          args: Prisma.QueueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueuePayload>
+        }
+        aggregate: {
+          args: Prisma.QueueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQueue>
+        }
+        groupBy: {
+          args: Prisma.QueueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QueueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QueueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QueueCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -517,11 +592,20 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const DailyScalarFieldEnum = {
   day: 'day',
   date: 'date',
-  classicId: 'classicId',
-  whosThatPokemonId: 'whosThatPokemonId'
+  mode: 'mode',
+  pokemonId: 'pokemonId'
 } as const
 
 export type DailyScalarFieldEnum = (typeof DailyScalarFieldEnum)[keyof typeof DailyScalarFieldEnum]
+
+
+export const QueueScalarFieldEnum = {
+  mode: 'mode',
+  data: 'data',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QueueScalarFieldEnum = (typeof QueueScalarFieldEnum)[keyof typeof QueueScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -530,6 +614,30 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 
@@ -549,6 +657,27 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyMode'
+ */
+export type EnumDailyModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyMode'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -654,6 +783,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   daily?: Prisma.DailyOmit
+  queue?: Prisma.QueueOmit
 }
 
 /* Types for Logging */

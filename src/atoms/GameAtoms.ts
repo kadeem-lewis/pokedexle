@@ -1,10 +1,12 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { atomWithQuery } from "jotai-tanstack-query";
-import type { Daily } from "@/app/generated/prisma/client";
+import type { Daily, DailyMode } from "@/app/generated/prisma/browser";
 import { defaultGuesses } from "@/constants";
-import { pokedex } from "@/constants/pokedex";
+import { pokemonIds } from "@/constants/pokedex";
 import { GameMode } from "@/hooks/useGameMode";
+
+export type DailyByMode = Partial<Record<DailyMode, Daily>>;
 
 export type Pokemon = {
   id: number;
@@ -71,24 +73,16 @@ export const dailyDataAtom = atomWithQuery((get) => {
       if (!response.ok) {
         throw new Error("Network response was not OK");
       }
-      const data: Daily | null = await response.json();
-      return data;
+      const rows: Daily[] = await response.json();
+      const byMode: DailyByMode = {};
+      for (const entry of rows) {
+        byMode[entry.mode] = entry;
+      }
+      return byMode;
     },
   };
 });
 dailyDataAtom.debugLabel = "dailyDataAtom";
-
-export const firstDateAtom = atomWithQuery(() => ({
-  queryKey: ["firstDate"],
-  queryFn: async () => {
-    const response = await fetch(`/api/first-date`);
-    if (!response.ok) {
-      throw new Error("Network response was not OK");
-    }
-    const data: Daily | null = await response.json();
-    return data?.date ?? null;
-  },
-}));
 
 export const classicPracticeSolutionAtom = atomWithStorage<number | null>(
   "classic_unlimited_solution",
@@ -189,7 +183,7 @@ export const newGameAtom = atom(null, (get, set, mode: GameMode) => {
   if (mode === "classicUnlimited") {
     // Create a new Pokemon to guess.
     const newPokemonToGuess =
-      pokedex[Math.floor(Math.random() * pokedex.length)].id;
+      pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
 
     //resetting values
     set(guessedItemsAtom, (prev) => ({ ...prev, classicUnlimited: [] }));
@@ -200,7 +194,7 @@ export const newGameAtom = atom(null, (get, set, mode: GameMode) => {
   if (mode === "whosthatpokemonUnlimited") {
     // Create a new Pokemon to guess.
     const newPokemonToGuess =
-      pokedex[Math.floor(Math.random() * pokedex.length)].id;
+      pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
 
     //resetting values
     set(guessedItemsAtom, (prev) => ({

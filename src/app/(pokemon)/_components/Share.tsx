@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { defaultGuesses } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { Icon } from "@/components/Icon";
-import { useGameMode } from "@/hooks/useGameMode";
+import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 
 const emojis: { [key: string]: string } = {
   incorrect: "🟥",
@@ -84,9 +84,13 @@ export default function Share() {
 
   const handleShareClick = async (): Promise<void> => {
     const grid = createEmojiGrid();
+    const daySuffix =
+      isDailyMode(mode) && data?.[mode]?.day != null
+        ? ` ${data[mode].day}`
+        : "";
     //! Shows X/6 if answer is guessed on 6th try
     const textToCopy = `
-Pokedexle ${mode} ${data?.day} ${
+Pokedexle ${mode}${daySuffix} ${
       hasWon ? `${guesses.length}/${defaultGuesses}` : `X/${defaultGuesses}`
     }
 ${grid}

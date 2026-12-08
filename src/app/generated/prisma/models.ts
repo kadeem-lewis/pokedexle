@@ -9,4 +9,5 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Daily'
+export type * from './models/Queue'
 export type * from './commonInputTypes'

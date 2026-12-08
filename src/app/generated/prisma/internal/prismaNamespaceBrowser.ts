@@ -51,7 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Daily: 'Daily'
+  Daily: 'Daily',
+  Queue: 'Queue'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -70,11 +71,20 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const DailyScalarFieldEnum = {
   day: 'day',
   date: 'date',
-  classicId: 'classicId',
-  whosThatPokemonId: 'whosThatPokemonId'
+  mode: 'mode',
+  pokemonId: 'pokemonId'
 } as const
 
 export type DailyScalarFieldEnum = (typeof DailyScalarFieldEnum)[keyof typeof DailyScalarFieldEnum]
+
+
+export const QueueScalarFieldEnum = {
+  mode: 'mode',
+  data: 'data',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QueueScalarFieldEnum = (typeof QueueScalarFieldEnum)[keyof typeof QueueScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -83,4 +93,28 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 

@@ -11,10 +11,10 @@ import {
 } from "@/atoms/GameAtoms";
 import PokemonTypes from "./PokemonTypes";
 import PokemonSearch from "./PokemonSearch";
-import { useGameMode } from "@/hooks/useGameMode";
+import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { getLocalDateString, isValidDateString } from "@/helpers/Date";
 import { useGameState } from "@/hooks/useGameState";
-import { pokedex, pokemonMap } from "@/constants/pokedex";
+import { pokemonIds, pokemonMap } from "@/constants/pokedex";
 
 type GameWrapperProps = {
   children: React.ReactNode;
@@ -47,12 +47,14 @@ export default function GameWrapper({ children }: GameWrapperProps) {
   useEffect(() => {
     // Setting daily values from fetched data
     const dailyClassicPokemon =
-      data?.classicId != null && pokemonMap.has(data.classicId)
-        ? data.classicId
+      data?.classic?.pokemonId != null &&
+      pokemonMap.has(data.classic.pokemonId)
+        ? data.classic.pokemonId
         : null;
     const dailyWhosThatPokemon =
-      data?.whosThatPokemonId != null && pokemonMap.has(data.whosThatPokemonId)
-        ? data.whosThatPokemonId
+      data?.whosthatpokemon?.pokemonId != null &&
+      pokemonMap.has(data.whosthatpokemon.pokemonId)
+        ? data.whosthatpokemon.pokemonId
         : null;
 
     // Setting up the initial states
@@ -85,7 +87,7 @@ export default function GameWrapper({ children }: GameWrapperProps) {
     } else {
       // If no answer from URL or local storage, assign random pokemon
       const randomPokemonId =
-        pokedex[Math.floor(Math.random() * pokedex.length)].id;
+        pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
       if (mode === "classicUnlimited" && !initialStates.classicUnlimited) {
         initialStates.classicUnlimited = randomPokemonId;
       }
@@ -111,10 +113,12 @@ export default function GameWrapper({ children }: GameWrapperProps) {
     whosthatpokemonPracticeSolution,
   ]);
 
+  const hasActiveDaily = isDailyMode(mode) && Boolean(data?.[mode]);
+
   return (
     <>
       {children}
-      {!isGameOver && (isUnlimited || data) ? (
+      {!isGameOver && (isUnlimited || hasActiveDaily) ? (
         <>
           <PokemonTypes />
           <PokemonSearch />
