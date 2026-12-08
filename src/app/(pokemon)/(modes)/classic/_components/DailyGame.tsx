@@ -68,8 +68,8 @@ export default function DailyGame() {
   if (isPending) return <Skeleton className="h-48" />;
   if (isError) return <DailyUnavailable />;
 
-  return pokemonToGuess.classic ? (
-    <PokemonFeedback correctAnswer={pokemonToGuess.classic} />
+  return pokemonToGuess.classic !== null ? (
+    <PokemonFeedback correctAnswerId={pokemonToGuess.classic} />
   ) : (
     <DailyUnavailable />
   );

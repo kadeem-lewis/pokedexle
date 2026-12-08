@@ -5,11 +5,11 @@ import { useGameState } from "@/hooks/useGameState";
 import {
   guessedItemsAtom,
   pokemonToGuessAtom,
-  Pokemon,
   dailyDataAtom,
 } from "@/atoms/GameAtoms";
 import { Button } from "@/components/ui/Button";
 import { defaultGuesses } from "@/constants";
+import { getPokemon } from "@/constants/pokedex";
 import { Icon } from "@/components/Icon";
 import { useGameMode } from "@/hooks/useGameMode";
 
@@ -22,9 +22,7 @@ const emojis: { [key: string]: string } = {
 
 export default function Share() {
   const { mode, isUnlimited } = useGameMode();
-  const correctAnswer = useAtomValue(pokemonToGuessAtom)[
-    mode
-  ] as Pokemon | null;
+  const correctAnswerId = useAtomValue(pokemonToGuessAtom)[mode];
   const guesses = useAtomValue(guessedItemsAtom)[mode];
   const [{ data }] = useAtom(dailyDataAtom);
   const [isCopied, setIsCopied] = useState(false);
@@ -47,16 +45,18 @@ export default function Share() {
     );
   };
 
-  const encodeAnswer = (answer: Pokemon | null): string => {
-    if (!answer) return "";
-    return encodeURIComponent(btoa(String(answer.id)));
+  const encodeAnswer = (answerId: number | null): string => {
+    if (answerId === null) return "";
+    return encodeURIComponent(btoa(String(answerId)));
   };
 
   const createEmojiGrid = (): string => {
-    if (!correctAnswer) return ""; // Handle null value for correctAnswer
+    if (correctAnswerId === null) return ""; // Handle null value for correctAnswerId
+    const correctAnswer = getPokemon(correctAnswerId);
 
     return guesses
-      .map((guess) => {
+      .map((guessId) => {
+        const guess = getPokemon(guessId);
         const generationEmoji = comparePokemonValue(
           correctAnswer.generation,
           guess.generation,
@@ -79,7 +79,7 @@ export default function Share() {
   };
 
   const location = isUnlimited
-    ? `${window.location.origin}?x=${encodeAnswer(correctAnswer)}`
+    ? `${window.location.origin}?x=${encodeAnswer(correctAnswerId)}`
     : window.location.origin;
 
   const handleShareClick = async (): Promise<void> => {
@@ -104,8 +104,8 @@ ${location}
     }
   };
 
-  // If the game is not over or if correctAnswer is null, we won't render the Share button.
-  if (!isGameOver || !correctAnswer) {
+  // If the game is not over or if correctAnswerId is null, we won't render the Share button.
+  if (!isGameOver || correctAnswerId === null) {
     return null;
   }
 

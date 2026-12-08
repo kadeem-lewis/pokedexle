@@ -1,10 +1,10 @@
 "use client";
-import { Pokemon } from "@/atoms/GameAtoms";
+import { getPokemon } from "@/constants/pokedex";
 import {
   decimeterToImperial,
   hectogramToImperial,
 } from "@/helpers/Conversions";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 type StatRange = {
   min: number;
@@ -17,12 +17,14 @@ type RangeState = {
 };
 
 export default function StatsRange({
-  correctAnswer,
-  guessedItems,
+  correctAnswerId,
+  guessedIds,
 }: {
-  correctAnswer: Pokemon;
-  guessedItems: Pokemon[];
+  correctAnswerId: number;
+  guessedIds: number[];
 }) {
+  const correctAnswer = getPokemon(correctAnswerId);
+  const guessedItems = useMemo(() => guessedIds.map(getPokemon), [guessedIds]);
   const [generationRange, setGenerationRange] = useState({
     max: Infinity,
     min: -Infinity,
