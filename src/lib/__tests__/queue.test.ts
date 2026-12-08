@@ -1,9 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import type { PrismaClient } from "@/app/generated/prisma/client";
 import {
   createNewQueue,
   prepareNextFromQueue,
   reconcileExistingQueue,
   summarizeQueue,
+  syncQueue,
   type DailyQueue,
 } from "../queue";
 
@@ -146,5 +148,59 @@ describe("prepareNextFromQueue", () => {
       remainingCount: 3,
       updatedAt: "2026-01-05",
     });
+  });
+});
+
+describe("syncQueue", () => {
+  it("creates a new queue on first initialization without calling update", async () => {
+    const create = vi.fn().mockResolvedValue({});
+    const update = vi.fn();
+    const mockPrisma = {
+      queue: {
+        findUnique: vi.fn().mockResolvedValue(null),
+        create,
+        update,
+      },
+    } as unknown as PrismaClient;
+
+    const result = await syncQueue(mockPrisma, "classic", [1, 2, 3]);
+
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(update).not.toHaveBeenCalled();
+    expect(result.cycleNumber).toBe(1);
+    expect(result.length).toBe(3);
+  });
+
+  it("recovers from P2002 race on initialization without overwriting used items", async () => {
+    const winningQueue: DailyQueue = {
+      length: 3,
+      cycleNumber: 1,
+      queue: [
+        { id: 1, queuePosition: 0, used: true, usedAt: "2026-01-01T00:00:00Z" },
+        { id: 2, queuePosition: 1, used: false, usedAt: null },
+        { id: 3, queuePosition: 2, used: false, usedAt: null },
+      ],
+    };
+
+    const update = vi.fn();
+    const findUniqueOrThrow = vi.fn().mockResolvedValue({
+      mode: "classic",
+      data: winningQueue,
+      updatedAt: "2026-01-01",
+    });
+    const mockPrisma = {
+      queue: {
+        findUnique: vi.fn().mockResolvedValue(null),
+        create: vi.fn().mockRejectedValue({ code: "P2002" }),
+        findUniqueOrThrow,
+        update,
+      },
+    } as unknown as PrismaClient;
+
+    const result = await syncQueue(mockPrisma, "classic", [1, 2, 3]);
+
+    expect(findUniqueOrThrow).toHaveBeenCalledTimes(1);
+    expect(update).not.toHaveBeenCalled();
+    expect(result).toEqual(winningQueue);
   });
 });

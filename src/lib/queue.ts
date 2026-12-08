@@ -153,6 +153,41 @@ export function parseQueueData(data: Prisma.JsonValue): DailyQueue {
   return dailyQueueSchema.parse(data);
 }
 
+function isUniqueConstraintError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "P2002"
+  );
+}
+
+async function reconcileRecord(
+  prisma: PrismaClient,
+  mode: DailyMode,
+  rawData: Prisma.JsonValue,
+  sourceIds: readonly number[],
+  updatedAt: string,
+): Promise<DailyQueue> {
+  const existingQueue = parseQueueData(rawData);
+  const { queue: reconciledQueue, changed } = reconcileExistingQueue(
+    existingQueue,
+    sourceIds,
+  );
+
+  if (changed) {
+    await prisma.queue.update({
+      where: { mode },
+      data: {
+        data: reconciledQueue as Prisma.InputJsonValue,
+        updatedAt,
+      },
+    });
+  }
+
+  return reconciledQueue;
+}
+
 /**
  * Ensure the database queue for `mode` is initialized, up-to-date with `sourceIds`,
  * and rolled over if completed. Persists changes when initialized or modified.
@@ -180,39 +215,41 @@ export async function syncQueue(
       queue: newQueueItems,
     };
 
-    await prisma.queue.upsert({
-      where: { mode },
-      create: {
+    try {
+      await prisma.queue.create({
+        data: {
+          mode,
+          data: initialQueue as Prisma.InputJsonValue,
+          updatedAt,
+        },
+      });
+      return initialQueue;
+    } catch (error) {
+      if (!isUniqueConstraintError(error)) {
+        throw error;
+      }
+
+      // Another concurrent caller initialized the row first; reconcile against it instead of overwriting.
+      const concurrentRecord = await prisma.queue.findUniqueOrThrow({
+        where: { mode },
+      });
+      return reconcileRecord(
+        prisma,
         mode,
-        data: initialQueue as Prisma.InputJsonValue,
+        concurrentRecord.data,
+        sourceIds,
         updatedAt,
-      },
-      update: {
-        data: initialQueue as Prisma.InputJsonValue,
-        updatedAt,
-      },
-    });
-
-    return initialQueue;
+      );
+    }
   }
 
-  const existingQueue = parseQueueData(existingRecord.data);
-  const { queue: reconciledQueue, changed } = reconcileExistingQueue(
-    existingQueue,
+  return reconcileRecord(
+    prisma,
+    mode,
+    existingRecord.data,
     sourceIds,
+    updatedAt,
   );
-
-  if (changed) {
-    await prisma.queue.update({
-      where: { mode },
-      data: {
-        data: reconciledQueue as Prisma.InputJsonValue,
-        updatedAt,
-      },
-    });
-  }
-
-  return reconciledQueue;
 }
 
 /**
