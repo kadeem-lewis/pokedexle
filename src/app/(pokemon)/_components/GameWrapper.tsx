@@ -11,10 +11,10 @@ import {
 } from "@/atoms/GameAtoms";
 import PokemonTypes from "./PokemonTypes";
 import PokemonSearch from "./PokemonSearch";
-import { toDailyMode, useGameMode } from "@/hooks/useGameMode";
+import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { getLocalDateString, isValidDateString } from "@/helpers/Date";
 import { useGameState } from "@/hooks/useGameState";
-import { pokedex, pokemonMap } from "@/constants/pokedex";
+import { pokemonIds, pokemonMap } from "@/constants/pokedex";
 
 type GameWrapperProps = {
   children: React.ReactNode;
@@ -87,7 +87,7 @@ export default function GameWrapper({ children }: GameWrapperProps) {
     } else {
       // If no answer from URL or local storage, assign random pokemon
       const randomPokemonId =
-        pokedex[Math.floor(Math.random() * pokedex.length)].id;
+        pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
       if (mode === "classicUnlimited" && !initialStates.classicUnlimited) {
         initialStates.classicUnlimited = randomPokemonId;
       }
@@ -113,8 +113,7 @@ export default function GameWrapper({ children }: GameWrapperProps) {
     whosthatpokemonPracticeSolution,
   ]);
 
-  const dailyMode = toDailyMode(mode);
-  const hasActiveDaily = dailyMode !== null && Boolean(data?.[dailyMode]);
+  const hasActiveDaily = isDailyMode(mode) && Boolean(data?.[mode]);
 
   return (
     <>
