@@ -1,29 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { Prisma, type Daily } from "@/app/generated/prisma/client";
+import { pokedex } from "@/constants/pokedex";
+import {
+  getUtcTodayDateString,
+  getUtcTomorrowDateString,
+} from "@/helpers/Date";
+import { isAuthorizedCronRequest } from "@/lib/cronAuth";
 import { getPrisma } from "@/lib/prisma";
-import allPokemon from "@/data/pokedex.json";
-import type { Daily } from "@/app/generated/prisma/client";
-import { getUtcTomorrowDateString } from "@/helpers/Date";
-
-type EnvWithCron = CloudflareEnv & {
-  CRON_SECRET?: string;
-};
-
-function getCronSecret(): string | undefined {
-  try {
-    const { env } = getCloudflareContext();
-    const secret = (env as EnvWithCron).CRON_SECRET;
-    if (secret) return secret;
-  } catch {
-    // Outside Cloudflare request context.
-  }
-  return process.env.CRON_SECRET;
-}
+import { DAILY_MODES, prepareNextFromQueue, syncQueue } from "@/lib/queue";
 
 export async function GET(request: NextRequest) {
-  const cronSecret = getCronSecret();
-  const authHeader = request.headers.get("authorization");
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+  if (!isAuthorizedCronRequest(request)) {
     return NextResponse.json("Unauthorized", {
       status: 401,
     });
@@ -31,89 +18,21 @@ export async function GET(request: NextRequest) {
 
   const prisma = getPrisma();
   const targetDate = getUtcTomorrowDateString();
+  const sourceIds = pokedex.map((pokemon) => pokemon.id);
 
   try {
-    try {
-      const existingDaily = await prisma.daily.findUnique({
-        where: { date: targetDate },
-        select: { date: true, day: true },
-      });
-      if (existingDaily) {
-        return NextResponse.json(
-          { ok: true, daily: existingDaily },
-          {
-            status: 200,
-            headers: {
-              "Access-Control-Allow-Origin": "*",
-            },
-          },
-        );
-      }
-    } catch (error) {
-      return NextResponse.json(
-        { error: `Error checking existing daily entry: ${error}` },
-        { status: 500 },
-      );
-    }
+    const existingDailies = await prisma.daily.findMany({
+      where: { date: targetDate },
+    });
 
-    let usedIds: Daily[];
-    try {
-      usedIds = await prisma.daily.findMany();
-    } catch (error) {
-      return NextResponse.json(
-        { error: `Error fetching data from database: ${error}` },
-        { status: 500 },
-      );
-    }
-
-    const unusedClassicPokemon = allPokemon.filter(
-      (pokemon) => !usedIds.some((used) => used.classicId === pokemon.id),
-    );
-    const unusedWhosThatPokemon = allPokemon.filter(
-      (pokemon) =>
-        !usedIds.some((used) => used.whosThatPokemonId === pokemon.id),
+    const existingModes = new Set(existingDailies.map((entry) => entry.mode));
+    const missingModes = DAILY_MODES.filter(
+      (mode) => !existingModes.has(mode),
     );
 
-    // Random selection logic remains the same
-    const classic =
-      unusedClassicPokemon.length > 0
-        ? unusedClassicPokemon[
-            Math.floor(Math.random() * unusedClassicPokemon.length)
-          ]
-        : allPokemon[Math.floor(Math.random() * allPokemon.length)];
-
-    const whosThatPokemon =
-      unusedWhosThatPokemon.length > 0
-        ? unusedWhosThatPokemon[
-            Math.floor(Math.random() * unusedWhosThatPokemon.length)
-          ]
-        : allPokemon[Math.floor(Math.random() * allPokemon.length)];
-
-    let lastDaily: Partial<Daily> | null;
-    try {
-      lastDaily = await prisma.daily.findFirst({
-        orderBy: { date: "desc" },
-        select: { date: true, day: true },
-      });
-    } catch (error) {
+    if (missingModes.length === 0) {
       return NextResponse.json(
-        { error: `Error fetching first daily: ${error}` },
-        { status: 500 },
-      );
-    }
-
-    try {
-      const newDaily = await prisma.daily.create({
-        data: {
-          date: targetDate,
-          day: lastDaily?.day ? lastDaily.day + 1 : 1,
-          classicId: classic.id,
-          whosThatPokemonId: whosThatPokemon.id,
-        },
-      });
-      console.log("New daily entry added:", newDaily);
-      return NextResponse.json(
-        { ok: true },
+        { ok: true, dailies: existingDailies },
         {
           status: 200,
           headers: {
@@ -121,12 +40,81 @@ export async function GET(request: NextRequest) {
           },
         },
       );
-    } catch (error) {
-      return NextResponse.json(
-        { error: `Error adding new daily entry: ${error}` },
-        { status: 500 },
-      );
     }
+
+    const lastDayResults = await prisma.daily.groupBy({
+      by: ["mode"],
+      _max: { day: true },
+    });
+
+    const lastDayMap = new Map(
+      lastDayResults
+        .filter((row) => row._max.day !== null)
+        .map((row) => [row.mode, row._max.day as number]),
+    );
+
+    const created: Daily[] = [];
+    const updatedAt = getUtcTodayDateString();
+
+    for (const mode of missingModes) {
+      const syncedQueue = await syncQueue(prisma, mode, sourceIds);
+      const { pokemonId, updatedQueue } = prepareNextFromQueue(
+        syncedQueue,
+        sourceIds,
+      );
+      const nextDay = (lastDayMap.get(mode) ?? 0) + 1;
+
+      try {
+        // Insert Daily before committing `used = true` so a failed insert never drops a Pokémon from the queue.
+        const newDaily = await prisma.daily.create({
+          data: {
+            date: targetDate,
+            day: nextDay,
+            mode,
+            pokemonId,
+          },
+        });
+
+        await prisma.queue.update({
+          where: { mode },
+          data: {
+            data: updatedQueue as Prisma.InputJsonValue,
+            updatedAt,
+          },
+        });
+
+        created.push(newDaily);
+        console.log("New daily entry added:", newDaily);
+      } catch (error) {
+        if (
+          error instanceof Prisma.PrismaClientKnownRequestError &&
+          error.code === "P2002"
+        ) {
+          console.log(
+            `Daily entry for ${targetDate} (${mode}) already exists; skipping.`,
+          );
+          continue;
+        }
+        throw error;
+      }
+    }
+
+    return NextResponse.json(
+      { ok: true, dailies: [...existingDailies, ...created] },
+      {
+        status: 200,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+        },
+      },
+    );
+  } catch (error) {
+    console.error("Failed to create daily entries:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return NextResponse.json(
+      { error: `Error adding new daily entry: ${message}` },
+      { status: 500 },
+    );
   } finally {
     await prisma.$disconnect();
   }
