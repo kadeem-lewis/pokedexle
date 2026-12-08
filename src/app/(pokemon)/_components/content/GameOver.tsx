@@ -15,7 +15,7 @@ type GameOverContentProps = {
 export default function GameOverContent({ children }: GameOverContentProps) {
   const { mode, isUnlimited } = useGameMode();
   const setNewGame = useSetAtom(newGameAtom);
-  const { isGameOver } = useGameState();
+  const { hasWon } = useGameState();
 
   const handleNewGameClick = () => {
     setNewGame(mode);
@@ -24,11 +24,7 @@ export default function GameOverContent({ children }: GameOverContentProps) {
   return (
     <div className="mt-6 flex flex-col items-center justify-center">
       <div className="text-3xl">
-        {isGameOver ? (
-          <p>You won!!</p>
-        ) : (
-          <p>You Lost. Better luck Next Time!</p>
-        )}
+        {hasWon ? <p>You won!!</p> : <p>You Lost. Better luck Next Time!</p>}
       </div>
       <div className="text-center">{children}</div>
       {isUnlimited ? (
