@@ -6,6 +6,7 @@
   "scripts": {
     "build": "prisma generate && next build",
     "dev": "next dev -p 3001",
+    "test": "vitest",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
@@ -50,14 +51,18 @@
   "devDependencies": {
     "@swc-jotai/react-refresh": "^0.5.0",
     "@tailwindcss/postcss": "^4.2.2",
-    "@types/node": "^22.19.15",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.1",
     "eslint-config-prettier": "^10.1.8",
     "fallow": "^3.53.0",
+    "jsdom": "^31.0.1",
     "node-html-parser": "^7.1.0",
     "postcss": "^8.5.8",
     "prettier": "^3.8.1",
@@ -66,6 +71,8 @@
     "tailwindcss": "^4.2.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.169.1"
   }
 }
