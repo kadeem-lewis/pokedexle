@@ -1,7 +1,7 @@
 "use client";
 import { useGameState } from "@/hooks/useGameState";
 import Image from "next/image";
-import { guessAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
+import { attemptsAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
 import { useAtomValue } from "jotai";
 import GameOverContent from "@/app/(pokemon)/_components/content/GameOver";
 import StatsRange from "./StatsRange";
@@ -18,8 +18,8 @@ type ImagePanelProps = {
   correctAnswerId: number;
 };
 
-function blurIntensity(guesses: number) {
-  switch (guesses) {
+function blurIntensity(attempts: number) {
+  switch (attempts) {
     case 1:
       return "blur-xs grayscale";
     case 2:
@@ -40,7 +40,7 @@ function blurIntensity(guesses: number) {
 export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
   const { mode } = useGameMode();
   const correctAnswer = getPokemon(correctAnswerId);
-  const guesses = useAtomValue(guessAtom)[mode];
+  const attempts = useAtomValue(attemptsAtom)[mode];
   const guessedIds = useAtomValue(guessedItemsAtom)[mode];
   const { isGameOver } = useGameState();
 
@@ -48,7 +48,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
     <>
       <div
         className={`relative flex items-center justify-center ${
-          !isGameOver ? blurIntensity(guesses) : ""
+          !isGameOver ? blurIntensity(attempts) : ""
         }`}
       >
         <Image

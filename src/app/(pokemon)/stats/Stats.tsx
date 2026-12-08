@@ -1,15 +1,15 @@
 "use client";
 import {
-  classicAnswersAtom,
-  whosthatpokemonAnswersAtom,
+  classicDailyAtom,
+  whosthatpokemonDailyAtom,
 } from "@/atoms/GameAtoms";
 import { useAtomValue } from "jotai";
 import { usePathname } from "next/navigation";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis } from "recharts";
 
 export default function StatsContent() {
-  const classicAnswers = useAtomValue(classicAnswersAtom);
-  const whosthatpokemonAnswers = useAtomValue(whosthatpokemonAnswersAtom);
+  const classicAnswers = useAtomValue(classicDailyAtom);
+  const whosthatpokemonAnswers = useAtomValue(whosthatpokemonDailyAtom);
 
   const pathname = usePathname();
 

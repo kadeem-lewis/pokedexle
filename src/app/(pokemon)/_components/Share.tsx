@@ -4,11 +4,11 @@ import { useAtom, useAtomValue } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import {
   guessedItemsAtom,
-  pokemonToGuessAtom,
+  solutionsByModeAtom,
   dailyDataAtom,
 } from "@/atoms/GameAtoms";
 import { Button } from "@/components/ui/Button";
-import { defaultGuesses } from "@/constants";
+import { defaultAttempts } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { Icon } from "@/components/Icon";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
@@ -23,7 +23,7 @@ const emojis: { [key: string]: string } = {
 
 export default function Share() {
   const { mode, isUnlimited } = useGameMode();
-  const correctAnswerId = useAtomValue(pokemonToGuessAtom)[mode];
+  const correctAnswerId = useAtomValue(solutionsByModeAtom)[mode];
   const guesses = useAtomValue(guessedItemsAtom)[mode];
   const [{ data }] = useAtom(dailyDataAtom);
   const [isCopied, setIsCopied] = useState(false);
@@ -94,7 +94,7 @@ export default function Share() {
     //! Shows X/6 if answer is guessed on 6th try
     const textToCopy = `
 Pokedexle ${mode}${daySuffix} ${
-      hasWon ? `${guesses.length}/${defaultGuesses}` : `X/${defaultGuesses}`
+      hasWon ? `${guesses.length}/${defaultAttempts}` : `X/${defaultAttempts}`
     }
 ${grid}
 ${location}
