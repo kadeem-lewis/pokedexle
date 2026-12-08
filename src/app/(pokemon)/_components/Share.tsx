@@ -12,6 +12,7 @@ import { defaultGuesses } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { Icon } from "@/components/Icon";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
+import { usePathname } from "next/navigation";
 
 const emojis: { [key: string]: string } = {
   incorrect: "🟥",
@@ -78,9 +79,11 @@ export default function Share() {
       .join("\n");
   };
 
+  const gamePath = window.location.origin + usePathname();
+
   const location = isUnlimited
-    ? `${window.location.origin}?x=${encodeAnswer(correctAnswerId)}`
-    : window.location.origin;
+    ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}`
+    : gamePath;
 
   const handleShareClick = async (): Promise<void> => {
     const grid = createEmojiGrid();
