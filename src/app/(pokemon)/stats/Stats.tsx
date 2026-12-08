@@ -1,63 +1,43 @@
 "use client";
-import {
-  classicDailyAtom,
-  whosthatpokemonDailyAtom,
-} from "@/atoms/GameAtoms";
-import { useAtomValue } from "jotai";
-import { usePathname } from "next/navigation";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis } from "recharts";
 
+const PLACEHOLDER_STATS = {
+  plays: 0,
+  wins: 0,
+  streak: 0,
+  name: "Unknown",
+  maxStreak: 0,
+  guesses: [0, 0, 0, 0, 0, 0],
+};
+
 export default function StatsContent() {
-  const classicAnswers = useAtomValue(classicDailyAtom);
-  const whosthatpokemonAnswers = useAtomValue(whosthatpokemonDailyAtom);
-
-  const pathname = usePathname();
-
-  const stats =
-    pathname === "/classic"
-      ? { name: "Classic", ...classicAnswers.stats }
-      : pathname === "/whosthatpokemon"
-        ? { name: "Who's that Pokemon", ...whosthatpokemonAnswers.stats }
-        : {
-            plays: 0,
-            wins: 0,
-            streak: 0,
-            name: "Unknown",
-            maxStreak: 0,
-            guesses: [0, 0, 0, 0, 0, 0],
-          };
-
-  const data = stats.guesses.map((guess, index) => ({
+  const data = PLACEHOLDER_STATS.guesses.map((guess, index) => ({
     name: String(index + 1),
     value: guess,
   }));
 
   return (
     <>
-      <p className="text-2xl font-semibold">{stats.name} Stats</p>
+      <p className="text-2xl font-semibold">{PLACEHOLDER_STATS.name} Stats</p>
       <div className="mb-4 grid grid-cols-6 text-center text-xl">
         <div className="col-span-2">
-          <div>{stats.plays}</div>
+          <div>{PLACEHOLDER_STATS.plays}</div>
           <div>Played</div>
         </div>
         <div className="col-span-2">
-          <div>{stats.wins}</div>
+          <div>{PLACEHOLDER_STATS.wins}</div>
           <div>Won</div>
         </div>
         <div className="col-span-2">
-          <div>
-            {stats.plays === 0
-              ? "0.00"
-              : ((stats.wins / stats.plays) * 100).toFixed(2)}
-          </div>
+          <div>0.00</div>
           <div>Win %</div>
         </div>
         <div className="col-span-3">
-          <div>{stats.streak}</div>
+          <div>{PLACEHOLDER_STATS.streak}</div>
           <div>Current Streak</div>
         </div>
         <div className="col-span-3">
-          <div>{stats.maxStreak}</div>
+          <div>{PLACEHOLDER_STATS.maxStreak}</div>
           <div>Max Streak</div>
         </div>
       </div>
