@@ -1,7 +1,6 @@
-import { defaultGuesses } from "@/constants";
 import { Tile } from "@/components/ui/Tile";
 import Image from "next/image";
-import { HEADINGS } from "@/constants";
+import { HEADINGS, defaultGuesses } from "@/constants";
 import {
   decimeterToImperial,
   hectogramToImperial,

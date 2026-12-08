@@ -64,8 +64,8 @@ export default function UnlimitedGame() {
     whosthatpokemonPracticeSolution,
   ]);
   return (
-    pokemonToGuess.whosthatpokemonUnlimited && (
-      <ImagePanel correctAnswer={pokemonToGuess.whosthatpokemonUnlimited} />
+    pokemonToGuess.whosthatpokemonUnlimited !== null && (
+      <ImagePanel correctAnswerId={pokemonToGuess.whosthatpokemonUnlimited} />
     )
   );
 }

@@ -14,7 +14,7 @@ import PokemonSearch from "./PokemonSearch";
 import { useGameMode } from "@/hooks/useGameMode";
 import { getLocalDateString, isValidDateString } from "@/helpers/Date";
 import { useGameState } from "@/hooks/useGameState";
-import { pokedex } from "@/constants";
+import { pokedex, pokemonMap } from "@/constants/pokedex";
 
 type GameWrapperProps = {
   children: React.ReactNode;
@@ -47,9 +47,13 @@ export default function GameWrapper({ children }: GameWrapperProps) {
   useEffect(() => {
     // Setting daily values from fetched data
     const dailyClassicPokemon =
-      pokedex.find((pokemon) => pokemon.id === data?.classicId) ?? null;
+      data?.classicId != null && pokemonMap.has(data.classicId)
+        ? data.classicId
+        : null;
     const dailyWhosThatPokemon =
-      pokedex.find((pokemon) => pokemon.id === data?.whosThatPokemonId) ?? null;
+      data?.whosThatPokemonId != null && pokemonMap.has(data.whosThatPokemonId)
+        ? data.whosThatPokemonId
+        : null;
 
     // Setting up the initial states
     const initialStates = {
@@ -63,15 +67,16 @@ export default function GameWrapper({ children }: GameWrapperProps) {
     const searchParamAnswer = searchParams.has("x")
       ? decodeURIComponent(atob(String(searchParams.get("x"))))
       : null;
-    let answer;
+    let answer: number | null = null;
     if (searchParamAnswer && !isNaN(Number(searchParamAnswer))) {
-      answer = pokedex.find(
-        (pokemon) => pokemon.id === Number(searchParamAnswer),
-      );
+      const id = Number(searchParamAnswer);
+      if (pokemonMap.has(id)) {
+        answer = id;
+      }
     }
 
     // Apply logic based on game mode and available data
-    if (answer) {
+    if (answer !== null) {
       if (mode === "classicUnlimited") {
         initialStates.classicUnlimited = answer;
       } else if (mode === "whosthatpokemonUnlimited") {
@@ -79,15 +84,16 @@ export default function GameWrapper({ children }: GameWrapperProps) {
       }
     } else {
       // If no answer from URL or local storage, assign random pokemon
-      const randomPokemon = pokedex[Math.floor(Math.random() * pokedex.length)];
+      const randomPokemonId =
+        pokedex[Math.floor(Math.random() * pokedex.length)].id;
       if (mode === "classicUnlimited" && !initialStates.classicUnlimited) {
-        initialStates.classicUnlimited = randomPokemon;
+        initialStates.classicUnlimited = randomPokemonId;
       }
       if (
         mode === "whosthatpokemonUnlimited" &&
         !initialStates.whosthatpokemonUnlimited
       ) {
-        initialStates.whosthatpokemonUnlimited = randomPokemon;
+        initialStates.whosthatpokemonUnlimited = randomPokemonId;
       }
     }
 

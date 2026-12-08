@@ -1,17 +1,13 @@
 "use client";
-import { Pokemon } from "@/atoms/GameAtoms";
 import { useGameState } from "@/hooks/useGameState";
 import Image from "next/image";
-import {
-  pokemonToGuessAtom,
-  guessAtom,
-  guessedItemsAtom,
-} from "@/atoms/GameAtoms";
+import { guessAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
 import { useAtomValue } from "jotai";
 import GameOverContent from "@/app/(pokemon)/_components/content/GameOver";
 import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { PokemonType } from "@/app/(pokemon)/_components/PokemonTypes";
+import { getPokemon } from "@/constants/pokedex";
 import {
   decimeterToImperial,
   hectogramToImperial,
@@ -19,7 +15,7 @@ import {
 import { useGameMode } from "@/hooks/useGameMode";
 
 type ImagePanelProps = {
-  correctAnswer: Pokemon;
+  correctAnswerId: number;
 };
 
 function blurIntensity(guesses: number) {
@@ -41,11 +37,11 @@ function blurIntensity(guesses: number) {
   }
 }
 
-export default function ImagePanel({ correctAnswer }: ImagePanelProps) {
+export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
   const { mode } = useGameMode();
-  const pokemonToGuess = useAtomValue(pokemonToGuessAtom)[mode] as Pokemon;
+  const correctAnswer = getPokemon(correctAnswerId);
   const guesses = useAtomValue(guessAtom)[mode];
-  const guessedItems = useAtomValue(guessedItemsAtom)[mode] as Pokemon[];
+  const guessedIds = useAtomValue(guessedItemsAtom)[mode];
   const { isGameOver } = useGameState();
 
   return (
@@ -67,11 +63,11 @@ export default function ImagePanel({ correctAnswer }: ImagePanelProps) {
         />
       </div>
 
-      {!isGameOver && pokemonToGuess ? (
+      {!isGameOver ? (
         <StatsRange
-          key={pokemonToGuess.name}
-          correctAnswer={pokemonToGuess}
-          guessedItems={guessedItems}
+          key={correctAnswerId}
+          correctAnswerId={correctAnswerId}
+          guessedIds={guessedIds}
         />
       ) : (
         <div className="space-y-2 text-center">

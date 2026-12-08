@@ -7,6 +7,7 @@ import { defaultGuesses } from "@/constants";
 import PokemonCard from "@/components/ui/PokemonCard";
 import Image from "next/image";
 import { useGameMode } from "@/hooks/useGameMode";
+import { getPokemon } from "@/constants/pokedex";
 
 export default function Guesses() {
   const { mode } = useGameMode();
@@ -16,28 +17,29 @@ export default function Guesses() {
   //TODO: make pokeball icon focusable so I don't have to wrap it in a button
   return (
     <div className="my-4 flex flex-row justify-end gap-0.5">
-      {[...Array(defaultGuesses)].map((value, index) => (
-        <TooltipTrigger key={index} delay={0}>
-          <Button>
-            <Image
-              width={24}
-              height={24}
-              src="./svgs/pokeball.svg"
-              alt="Pokeball Icon"
-              className={index + 1 > guesses ? "grayscale" : ""}
-            />
-          </Button>
-          {(mode === "whosthatpokemon" ||
-            mode === "whosthatpokemonUnlimited") &&
-            guessedItems[defaultGuesses - 1 - index] && (
-              <Tooltip className="bg-primary">
-                <PokemonCard
-                  pokemon={guessedItems[defaultGuesses - 1 - index]}
-                />
-              </Tooltip>
-            )}
-        </TooltipTrigger>
-      ))}
+      {[...Array(defaultGuesses)].map((value, index) => {
+        const guessedId = guessedItems[defaultGuesses - 1 - index];
+        return (
+          <TooltipTrigger key={index} delay={0}>
+            <Button>
+              <Image
+                width={24}
+                height={24}
+                src="./svgs/pokeball.svg"
+                alt="Pokeball Icon"
+                className={index + 1 > guesses ? "grayscale" : ""}
+              />
+            </Button>
+            {(mode === "whosthatpokemon" ||
+              mode === "whosthatpokemonUnlimited") &&
+              guessedId !== undefined && (
+                <Tooltip className="bg-primary">
+                  <PokemonCard pokemon={getPokemon(guessedId)} />
+                </Tooltip>
+              )}
+          </TooltipTrigger>
+        );
+      })}
     </div>
   );
 }

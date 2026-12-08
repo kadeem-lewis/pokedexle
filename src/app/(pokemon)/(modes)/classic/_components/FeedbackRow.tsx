@@ -1,8 +1,8 @@
 "use client";
 import type { JSX } from "react";
-import { Pokemon } from "@/atoms/GameAtoms";
 import Image from "next/image";
 import { Tile } from "@/components/ui/Tile";
+import { getPokemon } from "@/constants/pokedex";
 import {
   decimeterToImperial,
   hectogramToImperial,
@@ -11,14 +11,16 @@ import { Button, TooltipTrigger } from "react-aria-components";
 import Tooltip from "@/components/ui/Tooltip";
 
 type FeedbackTileProps = {
-  guessedItem: Pokemon;
-  correctItem: Pokemon;
+  guessedId: number;
+  correctId: number;
 };
 export default function FeedbackRow({
-  guessedItem,
-  correctItem,
+  guessedId,
+  correctId,
 }: FeedbackTileProps) {
   //TODO: find a way to have the pokemon images scale to the size of the container so smaller characters arent barely visible
+  const guessedItem = getPokemon(guessedId);
+  const correctItem = getPokemon(correctId);
 
   function checkTypes(type: string): JSX.Element {
     if (correctItem.types.includes(type)) {
@@ -37,7 +39,7 @@ export default function FeedbackRow({
 
   return (
     <>
-      {guessedItem.name === correctItem.name ? (
+      {guessedItem.id === correctItem.id ? (
         <>
           <TooltipTrigger>
             <Button>

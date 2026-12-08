@@ -8,7 +8,7 @@ import { Key } from "react-aria-components";
 import { useSetAtom, useAtomValue } from "jotai";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
-import { pokedex } from "@/constants";
+import { pokedex, pokemonMap } from "@/constants/pokedex";
 
 export default function PokemonSearch() {
   const [selected, setSelected] = useState<Key | null>(null);
@@ -39,15 +39,17 @@ export default function PokemonSearch() {
 
   const onSelectionChange = (id: Key | null) => {
     setSelected(id);
-    setQuery(pokedex.find((p) => p.id === id)?.name ?? "");
+    const pokemon = typeof id === "number" ? pokemonMap.get(id) : undefined;
+    setQuery(pokemon?.name ?? "");
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (selected && query) {
-      const pokemon = pokedex.find((p) => p.name === query);
-      if (pokemon) {
-        addNewGuess(pokemon, mode);
+    if (selected !== null && query) {
+      const id = typeof selected === "number" ? selected : Number(selected);
+      const pokemon = Number.isInteger(id) ? pokemonMap.get(id) : undefined;
+      if (pokemon && pokemon.name === query) {
+        addNewGuess(pokemon.id, mode);
       }
       setSelected(null);
       setQuery("");
@@ -63,7 +65,7 @@ export default function PokemonSearch() {
           inputValue={query}
           onInputChange={onInputChange}
           onSelectionChange={onSelectionChange}
-          disabledKeys={guessedItems.map((item) => item.id)}
+          disabledKeys={guessedItems}
           aria-label="Search pokémon by name or type..."
         >
           {(item) => (

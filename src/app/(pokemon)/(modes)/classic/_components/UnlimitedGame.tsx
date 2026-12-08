@@ -57,7 +57,7 @@ export default function UnlimitedGame() {
     setClassicPracticeSolution,
   ]);
 
-  return pokemonToGuess.classicUnlimited ? (
-    <PokemonFeedback correctAnswer={pokemonToGuess.classicUnlimited} />
+  return pokemonToGuess.classicUnlimited !== null ? (
+    <PokemonFeedback correctAnswerId={pokemonToGuess.classicUnlimited} />
   ) : null;
 }

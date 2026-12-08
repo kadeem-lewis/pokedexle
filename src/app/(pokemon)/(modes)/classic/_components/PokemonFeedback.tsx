@@ -2,44 +2,41 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import { useAtomValue } from "jotai";
-import {
-  guessedItemsAtom,
-  Pokemon,
-  pokemonToGuessAtom,
-} from "@/atoms/GameAtoms";
+import { guessedItemsAtom } from "@/atoms/GameAtoms";
 import FeedbackRow from "./FeedbackRow";
 import GameOverContent from "@/app/(pokemon)/_components/content/GameOver";
 import { HEADINGS } from "@/constants";
+import { getPokemon } from "@/constants/pokedex";
 import { useGameMode } from "@/hooks/useGameMode";
 import { useGameState } from "@/hooks/useGameState";
 
 type PokemonFeedbackProps = {
-  correctAnswer: Pokemon;
+  correctAnswerId: number;
 };
 
 export default function PokemonFeedback({
-  correctAnswer,
+  correctAnswerId,
 }: PokemonFeedbackProps) {
   const { mode } = useGameMode();
-  const pokemonToGuess = useAtomValue(pokemonToGuessAtom)[mode];
-  const guessedItems = useAtomValue(guessedItemsAtom)[mode];
+  const guessedIds = useAtomValue(guessedItemsAtom)[mode];
   const { isGameOver } = useGameState();
+  const correctPokemon = getPokemon(correctAnswerId);
 
   const feedbackStatements = useMemo(() => {
-    return guessedItems.map((guessedItem) => (
+    return guessedIds.map((guessedId) => (
       <FeedbackRow
-        guessedItem={guessedItem}
-        key={guessedItem.name}
-        correctItem={correctAnswer}
+        guessedId={guessedId}
+        key={guessedId}
+        correctId={correctAnswerId}
       />
     ));
-  }, [guessedItems, correctAnswer]);
+  }, [guessedIds, correctAnswerId]);
   return (
     <>
       {!isGameOver && (
         <div className="overflow-x-auto md:overflow-x-visible">
           <div className="grid w-[140%] grid-cols-6 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[15%] md:w-[130%]">
-            {guessedItems.length !== 0 &&
+            {guessedIds.length !== 0 &&
               HEADINGS.map((heading) => (
                 <div
                   key={heading}
@@ -52,20 +49,20 @@ export default function PokemonFeedback({
           </div>
         </div>
       )}
-      {isGameOver && pokemonToGuess && (
+      {isGameOver && (
         <div autoFocus>
           <GameOverContent>
             <p>
               The secret answer was{" "}
               <span className="font-bold capitalize">
-                {pokemonToGuess.name}
+                {correctPokemon.name}
               </span>
             </p>
             <Image
-              src={pokemonToGuess.sprite}
+              src={correctPokemon.sprite}
               height={400}
               width={400}
-              alt={`${pokemonToGuess.name} sprite`}
+              alt={`${correctPokemon.name} sprite`}
             />
           </GameOverContent>
         </div>

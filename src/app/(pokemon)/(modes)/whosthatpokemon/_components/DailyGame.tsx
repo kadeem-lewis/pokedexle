@@ -71,8 +71,8 @@ export default function DailyGame() {
   if (isPending) return <Skeleton className="h-48" />;
   if (isError) return <DailyUnavailable />;
 
-  return pokemonToGuess.whosthatpokemon ? (
-    <ImagePanel correctAnswer={pokemonToGuess.whosthatpokemon} />
+  return pokemonToGuess.whosthatpokemon !== null ? (
+    <ImagePanel correctAnswerId={pokemonToGuess.whosthatpokemon} />
   ) : (
     <DailyUnavailable />
   );

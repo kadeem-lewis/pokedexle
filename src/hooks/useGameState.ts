@@ -9,8 +9,7 @@ export function useGameState() {
   const pokemonToGuess = useAtomValue(pokemonToGuessAtom)[mode];
 
   const hasWon =
-    pokemonToGuess !== null &&
-    guessedItems.some((item) => item.name === pokemonToGuess?.name);
+    pokemonToGuess !== null && guessedItems.includes(pokemonToGuess);
 
   const isGameOver =
     pokemonToGuess !== null &&

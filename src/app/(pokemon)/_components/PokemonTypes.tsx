@@ -1,12 +1,10 @@
 "use client";
+import { useMemo } from "react";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { useAtomValue } from "jotai";
-import {
-  Pokemon,
-  guessedItemsAtom,
-  pokemonToGuessAtom,
-} from "@/atoms/GameAtoms";
+import { guessedItemsAtom, pokemonToGuessAtom } from "@/atoms/GameAtoms";
 import { useGameMode } from "@/hooks/useGameMode";
+import { getPokemon } from "@/constants/pokedex";
 
 export const TYPES = [
   "normal",
@@ -33,10 +31,11 @@ export type PokemonType = (typeof TYPES)[number];
 
 export default function PokemonTypes() {
   const { mode } = useGameMode();
-  const guessedItems = useAtomValue(guessedItemsAtom)[mode];
-  const pokemonToGuess = useAtomValue(pokemonToGuessAtom)[
-    mode
-  ] as Pokemon | null;
+  const guessedIds = useAtomValue(guessedItemsAtom)[mode];
+  const pokemonToGuessId = useAtomValue(pokemonToGuessAtom)[mode];
+  const pokemonToGuess =
+    pokemonToGuessId !== null ? getPokemon(pokemonToGuessId) : null;
+  const guessedItems = useMemo(() => guessedIds.map(getPokemon), [guessedIds]);
   //if the type isnt in the correct answer but it was guess disable it
   //if the type is in the guessed items array and in the correct answer then highlight it
   const getTypeEffect = (
