@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { useAtomValue } from "jotai";
-import { guessedItemsAtom, pokemonToGuessAtom } from "@/atoms/GameAtoms";
+import { guessedItemsAtom, solutionsByModeAtom } from "@/atoms/GameAtoms";
 import { useGameMode } from "@/hooks/useGameMode";
 import { getPokemon } from "@/constants/pokedex";
 
@@ -32,7 +32,7 @@ export type PokemonType = (typeof TYPES)[number];
 export default function PokemonTypes() {
   const { mode } = useGameMode();
   const guessedIds = useAtomValue(guessedItemsAtom)[mode];
-  const pokemonToGuessId = useAtomValue(pokemonToGuessAtom)[mode];
+  const pokemonToGuessId = useAtomValue(solutionsByModeAtom)[mode];
   const pokemonToGuess =
     pokemonToGuessId !== null ? getPokemon(pokemonToGuessId) : null;
   const guessedItems = useMemo(() => guessedIds.map(getPokemon), [guessedIds]);

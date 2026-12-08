@@ -2,9 +2,9 @@ import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { atomWithQuery } from "jotai-tanstack-query";
 import type { Daily, DailyMode } from "@/app/generated/prisma/browser";
-import { defaultGuesses } from "@/constants";
+import { defaultAttempts } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
-import { GameMode } from "@/hooks/useGameMode";
+import { GameMode, isUnlimitedMode } from "@/hooks/useGameMode";
 
 export type DailyByMode = Partial<Record<DailyMode, Daily>>;
 
@@ -22,7 +22,8 @@ type FixedGuessArray = [number, number, number, number, number, number];
 
 type DailyStorage = {
   date: string;
-  answers: number[];
+  guessedIds: number[];
+  attempts: number;
   stats: {
     plays: number;
     wins: number;
@@ -32,31 +33,11 @@ type DailyStorage = {
   };
 };
 
-type GuessedItems = {
-  classic: number[];
-  classicUnlimited: number[];
-  whosthatpokemon: number[];
-  whosthatpokemonUnlimited: number[];
+type UnlimitedStorage = {
+  solution: number | null;
+  guessedIds: number[];
+  attempts: number;
 };
-
-//the number of guesses a user has
-export const guessAtom = atom({
-  classic: defaultGuesses,
-  classicUnlimited: defaultGuesses,
-  whosthatpokemon: defaultGuesses,
-  whosthatpokemonUnlimited: defaultGuesses,
-});
-guessAtom.debugLabel = "guessAtom";
-
-//!find a way to set the inital value to localStorageItem if available. Also maybe track the classic answers and solution in the same atom to prevent desync
-//atom that stores the pokemon that have been guessed
-export const guessedItemsAtom = atom<GuessedItems>({
-  classic: [],
-  classicUnlimited: [],
-  whosthatpokemon: [],
-  whosthatpokemonUnlimited: [],
-});
-guessedItemsAtom.debugLabel = "guessedItemsAtom";
 
 //atom that gets the current Date and can be used to get dates of other days
 export const dateAtom = atom<string | null>(null);
@@ -84,43 +65,49 @@ export const dailyDataAtom = atomWithQuery((get) => {
 });
 dailyDataAtom.debugLabel = "dailyDataAtom";
 
-export const classicPracticeSolutionAtom = atomWithStorage<number | null>(
-  "classic_unlimited_solution",
-  null,
+export const classicUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
+  "classic_unlimited",
+  {
+    solution: null,
+    guessedIds: [],
+    attempts: defaultAttempts,
+  },
   undefined,
   {
     getOnInit: true,
   },
 );
-classicPracticeSolutionAtom.debugLabel = "classicPracticeSolutionAtom";
+classicUnlimitedAtom.debugLabel = "classicUnlimitedAtom";
 
-export const whosthatpokemonPracticeSolutionAtom =
-  atomWithStorage<number | null>(
-    "whosthatpokemon_unlimited_solution",
-    null,
-    undefined,
-    {
-      getOnInit: true,
-    },
-  );
+export const whosthatpokemonUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
+  "whosthatpokemon_unlimited",
+  {
+    solution: null,
+    guessedIds: [],
+    attempts: defaultAttempts,
+  },
+  undefined,
+  {
+    getOnInit: true,
+  },
+);
+whosthatpokemonUnlimitedAtom.debugLabel = "whosthatpokemonUnlimitedAtom";
 
 export const pokemonToGuessAtom = atom<{
   classic: number | null;
-  classicUnlimited: number | null;
   whosthatpokemon: number | null;
-  whosthatpokemonUnlimited: number | null;
 }>({
   classic: null,
-  classicUnlimited: null,
   whosthatpokemon: null,
-  whosthatpokemonUnlimited: null,
 });
+pokemonToGuessAtom.debugLabel = "pokemonToGuessAtom";
 
-export const classicAnswersAtom = atomWithStorage<DailyStorage>(
-  "classic_answers_v2",
+export const classicDailyAtom = atomWithStorage<DailyStorage>(
+  "classic_daily",
   {
     date: "",
-    answers: [],
+    guessedIds: [],
+    attempts: defaultAttempts,
     stats: {
       plays: 0,
       wins: 0,
@@ -134,13 +121,14 @@ export const classicAnswersAtom = atomWithStorage<DailyStorage>(
     getOnInit: true,
   },
 );
-classicAnswersAtom.debugLabel = "classicAnswersAtom";
+classicDailyAtom.debugLabel = "classicDailyAtom";
 
-export const whosthatpokemonAnswersAtom = atomWithStorage<DailyStorage>(
-  "whosthatpokemon_answers_v2",
+export const whosthatpokemonDailyAtom = atomWithStorage<DailyStorage>(
+  "whosthatpokemon_daily",
   {
     date: "",
-    answers: [],
+    guessedIds: [],
+    attempts: defaultAttempts,
     stats: {
       plays: 0,
       wins: 0,
@@ -154,60 +142,91 @@ export const whosthatpokemonAnswersAtom = atomWithStorage<DailyStorage>(
     getOnInit: true,
   },
 );
-whosthatpokemonAnswersAtom.debugLabel = "whosthatpokemonAnswersAtom";
+whosthatpokemonDailyAtom.debugLabel = "whosthatpokemonDailyAtom";
 
-export const classicPracticeAnswersAtom = atomWithStorage<number[]>(
-  "classic_unlimited_answers",
-  [],
-  undefined,
-  {
-    getOnInit: true,
+// Read-only derived views indexed by GameMode so UI components read directly from persisted storage
+export const guessedItemsAtom = atom((get) => ({
+  classic: get(classicDailyAtom).guessedIds,
+  classicUnlimited: get(classicUnlimitedAtom).guessedIds,
+  whosthatpokemon: get(whosthatpokemonDailyAtom).guessedIds,
+  whosthatpokemonUnlimited: get(whosthatpokemonUnlimitedAtom).guessedIds,
+}));
+guessedItemsAtom.debugLabel = "guessedItemsAtom";
+
+export const attemptsAtom = atom((get) => ({
+  classic: get(classicDailyAtom).attempts ?? defaultAttempts,
+  classicUnlimited: get(classicUnlimitedAtom).attempts ?? defaultAttempts,
+  whosthatpokemon: get(whosthatpokemonDailyAtom).attempts ?? defaultAttempts,
+  whosthatpokemonUnlimited:
+    get(whosthatpokemonUnlimitedAtom).attempts ?? defaultAttempts,
+}));
+attemptsAtom.debugLabel = "attemptsAtom";
+
+export const solutionsByModeAtom = atom((get) => {
+  const daily = get(pokemonToGuessAtom);
+  return {
+    classic: daily.classic,
+    whosthatpokemon: daily.whosthatpokemon,
+    classicUnlimited: get(classicUnlimitedAtom).solution,
+    whosthatpokemonUnlimited: get(whosthatpokemonUnlimitedAtom).solution,
+  };
+});
+solutionsByModeAtom.debugLabel = "solutionsByModeAtom";
+
+const unlimitedAtomsByMode = {
+  classicUnlimited: classicUnlimitedAtom,
+  whosthatpokemonUnlimited: whosthatpokemonUnlimitedAtom,
+} as const;
+
+const dailyAtomsByMode = {
+  classic: classicDailyAtom,
+  whosthatpokemon: whosthatpokemonDailyAtom,
+} as const;
+
+export type UnlimitedMode = keyof typeof unlimitedAtomsByMode;
+
+// Initializes an unlimited round from a ?x= shared challenge or picks a random Pokemon if none is persisted
+export const initUnlimitedGameAtom = atom(
+  null,
+  (_get, set, mode: UnlimitedMode, challengeId: number | null) => {
+    set(unlimitedAtomsByMode[mode], (prev) => {
+      if (challengeId !== null) {
+        if (prev.solution === challengeId) return prev;
+        return {
+          solution: challengeId,
+          guessedIds: [],
+          attempts: defaultAttempts,
+        };
+      }
+      if (prev.solution !== null) return prev;
+      const randomPokemonId =
+        pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
+      return {
+        solution: randomPokemonId,
+        guessedIds: [],
+        attempts: defaultAttempts,
+      };
+    });
   },
 );
-classicPracticeAnswersAtom.debugLabel = "classicPracticeAnswersAtom";
-
-export const whosthatpokemonPracticeAnswersAtom = atomWithStorage<number[]>(
-  "whosthatpokemon_unlimited_answers",
-  [],
-  undefined,
-  {
-    getOnInit: true,
-  },
-);
+initUnlimitedGameAtom.debugLabel = "initUnlimitedGameAtom";
 
 //?maybe use enum for types or some other typescript feature
 //! the mode that is the default is unable to save localStorage stats on reset
 
 //derived writable atom that is attempting to reset all values back to their defaults
-export const newGameAtom = atom(null, (get, set, mode: GameMode) => {
-  if (mode === "classicUnlimited") {
-    // Create a new Pokemon to guess.
-    const newPokemonToGuess =
-      pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
+export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
+  if (!isUnlimitedMode(mode)) return;
 
-    //resetting values
-    set(guessedItemsAtom, (prev) => ({ ...prev, classicUnlimited: [] }));
-    set(guessAtom, (prev) => ({ ...prev, classicUnlimited: defaultGuesses }));
-    set(classicPracticeSolutionAtom, newPokemonToGuess);
-    set(classicPracticeAnswersAtom, []);
-  }
-  if (mode === "whosthatpokemonUnlimited") {
-    // Create a new Pokemon to guess.
-    const newPokemonToGuess =
-      pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
+  // Create a new Pokemon to guess.
+  const newPokemonToGuess =
+    pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
 
-    //resetting values
-    set(guessedItemsAtom, (prev) => ({
-      ...prev,
-      whosthatpokemonUnlimited: [],
-    }));
-    set(guessAtom, (prev) => ({
-      ...prev,
-      whosthatpokemonUnlimited: defaultGuesses,
-    }));
-    set(whosthatpokemonPracticeSolutionAtom, newPokemonToGuess);
-    set(whosthatpokemonPracticeAnswersAtom, []);
-  }
+  set(unlimitedAtomsByMode[mode], {
+    solution: newPokemonToGuess,
+    guessedIds: [],
+    attempts: defaultAttempts,
+  });
 });
 newGameAtom.debugLabel = "newGameAtom";
 
@@ -216,73 +235,50 @@ newGameAtom.debugLabel = "newGameAtom";
 export const addGuessedItemAtom = atom(
   null,
   (get, set, newItemId: number, mode: GameMode) => {
-    set(guessedItemsAtom, (prev) => ({
-      ...prev,
-      [mode]: [...prev[mode], newItemId],
-    }));
-    // Here I am adding the guessed item to localStorage
-    if (mode === "classic") {
-      set(classicAnswersAtom, (prev) => ({
+    const isWrongGuess = newItemId !== get(solutionsByModeAtom)[mode];
+
+    if (isUnlimitedMode(mode)) {
+      set(unlimitedAtomsByMode[mode], (prev) => ({
         ...prev,
-        answers: [...prev.answers, newItemId],
+        guessedIds: [...prev.guessedIds, newItemId],
+        attempts: isWrongGuess
+          ? (prev.attempts ?? defaultAttempts) - 1
+          : (prev.attempts ?? defaultAttempts),
       }));
-    } else if (mode === "classicUnlimited") {
-      set(classicPracticeAnswersAtom, (prev) => [...prev, newItemId]);
-    } else if (mode === "whosthatpokemon") {
-      set(whosthatpokemonAnswersAtom, (prev) => ({
-        ...prev,
-        answers: [...prev.answers, newItemId],
-      }));
-    } else if (mode === "whosthatpokemonUnlimited") {
-      set(whosthatpokemonPracticeAnswersAtom, (prev) => [...prev, newItemId]);
+      return;
     }
-    // Decrementing guesses if the item is not the correct answer
-    if (newItemId !== get(pokemonToGuessAtom)[mode]) {
-      set(guessAtom, (prev) => ({
+
+    set(dailyAtomsByMode[mode], (prev) => {
+      const nextGuessedIds = [...prev.guessedIds, newItemId];
+      if (isWrongGuess) {
+        return {
+          ...prev,
+          guessedIds: nextGuessedIds,
+          attempts: (prev.attempts ?? defaultAttempts) - 1,
+        };
+      }
+
+      const newGuesses = [...prev.stats.guesses] as FixedGuessArray;
+      newGuesses[nextGuessedIds.length - 1]++;
+      const isNewRecord =
+        mode === "classic"
+          ? prev.stats.streak >= prev.stats.maxStreak
+          : prev.stats.streak > prev.stats.maxStreak;
+
+      return {
         ...prev,
-        [mode]: prev[mode] - 1,
-      }));
-    } else {
-      // updating stats and localstorage on win
-      if (mode === "classic") {
-        set(classicAnswersAtom, (prev) => {
-          const newGuesses = [...prev.stats.guesses] as FixedGuessArray;
-          newGuesses[prev.answers.length - 1]++;
-          return {
-            ...prev,
-            stats: {
-              guesses: newGuesses,
-              wins: prev.stats.wins + 1,
-              plays: prev.stats.plays + 1,
-              streak: prev.stats.streak + 1,
-              maxStreak:
-                prev.stats.streak >= prev.stats.maxStreak
-                  ? prev.stats.streak + 1
-                  : prev.stats.maxStreak,
-            },
-          };
-        });
-      }
-      if (mode === "whosthatpokemon") {
-        set(whosthatpokemonAnswersAtom, (prev) => {
-          const newGuesses = [...prev.stats.guesses] as FixedGuessArray;
-          newGuesses[prev.answers.length - 1]++;
-          return {
-            ...prev,
-            stats: {
-              guesses: newGuesses,
-              wins: prev.stats.wins + 1,
-              plays: prev.stats.plays + 1,
-              streak: prev.stats.streak + 1,
-              maxStreak:
-                prev.stats.streak > prev.stats.maxStreak
-                  ? prev.stats.streak + 1
-                  : prev.stats.maxStreak,
-            },
-          };
-        });
-      }
-    }
+        guessedIds: nextGuessedIds,
+        stats: {
+          guesses: newGuesses,
+          wins: prev.stats.wins + 1,
+          plays: prev.stats.plays + 1,
+          streak: prev.stats.streak + 1,
+          maxStreak: isNewRecord
+            ? prev.stats.streak + 1
+            : prev.stats.maxStreak,
+        },
+      };
+    });
   },
 );
 addGuessedItemAtom.debugLabel = "addGuessedItemAtom";

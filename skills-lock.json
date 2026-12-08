@@ -28,6 +28,13 @@
       "source": "fallow-rs/fallow-skills",
       "sourceType": "github"
     },
+    "jotai": {
+      "commit": "44ebadb8fc0d151c645f3a39fb1e6db173e65463",
+      "computedHash": "2563c969e0067720a6b4a40a993f383f4784095f76b2a2aec4667937fee74d61",
+      "skillPath": "skills/jotai/SKILL.md",
+      "source": "jotaijs/jotai-skills",
+      "sourceType": "github"
+    },
     "nextjs-on-cloudflare": {
       "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
       "computedHash": "5da56bb44703eb542ee923ddf428a4c12c3d97cbeb50bd34b9d8aa3b68d33836",

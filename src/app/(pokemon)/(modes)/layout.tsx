@@ -1,6 +1,6 @@
 import React from "react";
 import ModeSwitch from "../_components/ModeSwitch";
-import Guesses from "../_components/Guesses";
+import Attempts from "../_components/Attempts";
 import GameWrapper from "../_components/GameWrapper";
 
 type ModesLayoutProps = {
@@ -11,7 +11,7 @@ export default function ModesLayout({ children }: ModesLayoutProps) {
   return (
     <>
       <ModeSwitch />
-      <Guesses />
+      <Attempts />
       <GameWrapper>{children}</GameWrapper>
     </>
   );
