@@ -1,36 +1,46 @@
 import { z } from "zod";
-import { DailyMode } from "@/app/generated/prisma/enums";
 import { getPrisma } from "@/lib/prisma";
 
 const dailiesQuerySchema = z.object({
-  date: z.iso.date(),
-  mode: z.enum(DailyMode).optional(),
+  until: z.iso.date(),
+  since: z.iso.date().optional(),
 });
 
 export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const modeParam = url.searchParams.get("mode");
-  const parsed = dailiesQuerySchema.safeParse({
-    date: url.searchParams.get("date"),
-    mode: modeParam ?? undefined,
-  });
+  const { searchParams } = new URL(request.url);
+
+  // Object.fromEntries only includes defined keys, so the optional params won't be included if they are missing.
+  const parsed = dailiesQuerySchema.safeParse(Object.fromEntries(searchParams));
 
   if (!parsed.success) {
     return Response.json(
-      { error: "Invalid or missing date/mode query parameter" },
+      { error: "Invalid or missing until/since query parameter" },
       { status: 400 },
     );
   }
 
-  const { date, mode } = parsed.data;
+  const query = parsed.data;
+  if (query.since && query.since >= query.until) {
+    return Response.json([], {
+      status: 200,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  }
+
   const prisma = getPrisma();
   try {
     const dailies = await prisma.daily.findMany({
       where: {
-        date,
-        ...(mode ? { mode } : {}),
+        date: {
+          lte: query.until,
+          ...(query.since ? { gt: query.since } : {}),
+        },
       },
+      orderBy: [{ date: "asc" }, { day: "asc" }],
     });
+
     return Response.json(dailies, {
       status: 200,
       headers: {

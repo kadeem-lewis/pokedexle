@@ -2,6 +2,7 @@ import "./globals.css";
 import Providers from "./providers";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import DailySync from "@/components/DailySync";
 import localFont from "next/font/local";
 import { PreloadResources } from "@/components/PreloadResources";
 import Script from "next/script";
@@ -47,6 +48,7 @@ export default function RootLayout({
         data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
       />
       <body>
+        <DailySync />
         <Providers>
           <div className="mx-auto flex min-h-screen flex-col items-center justify-between gap-y-2 overflow-y-hidden">
             <Navbar />
