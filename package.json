@@ -23,6 +23,7 @@
     "node": "24.x"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@internationalized/date": "^3.12.0",
     "@opennextjs/cloudflare": "^1.20.19",
     "@prisma/adapter-d1": "7.5.0",
@@ -35,6 +36,7 @@
     "fuse.js": "^7.1.0",
     "jotai": "^3.1.0",
     "jotai-devtools": "^0.15.1",
+    "lucide-react": "^1.89.0",
     "next": "^16.2.1",
     "next-themes": "^0.4.6",
     "react": "19.2.4",
