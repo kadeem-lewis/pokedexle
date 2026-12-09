@@ -72,17 +72,19 @@ export default function FeedbackRow({
         </>
       ) : (
         <>
-          <TooltipTrigger delay={0}>
-            <Tile className="stripes">
-              <Image
-                src={guessedItem.sprite}
-                alt={`${guessedItem.name} sprite`}
-                width={100}
-                height={100}
-              />
-            </Tile>
-            <Tooltip>{guessedItem.name}</Tooltip>
-          </TooltipTrigger>
+          <Tooltip>
+            <TooltipTrigger>
+              <Tile className="stripes">
+                <Image
+                  src={guessedItem.sprite}
+                  alt={`${guessedItem.name} sprite`}
+                  width={100}
+                  height={100}
+                />
+              </Tile>
+              <TooltipContent>{guessedItem.name}</TooltipContent>
+            </TooltipTrigger>
+          </Tooltip>
 
           {guessedItem.generation === correctItem.generation ? (
             <Tile status="correct">Gen {correctItem.generation}</Tile>
