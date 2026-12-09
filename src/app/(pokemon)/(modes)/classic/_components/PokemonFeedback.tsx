@@ -36,15 +36,14 @@ export default function PokemonFeedback({
       {!isGameOver && (
         <div className="overflow-x-auto md:overflow-x-visible">
           <div className="grid w-[140%] grid-cols-6 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[15%] md:w-[130%]">
-            {guessedIds.length !== 0 &&
-              HEADINGS.map((heading) => (
-                <div
-                  key={heading}
-                  className="basis-1/6 text-center font-medium uppercase"
-                >
-                  {heading}
-                </div>
-              ))}
+            {HEADINGS.map((heading) => (
+              <div
+                key={heading}
+                className="basis-1/6 text-center font-medium uppercase"
+              >
+                {heading}
+              </div>
+            ))}
             {feedbackStatements}
           </div>
         </div>
