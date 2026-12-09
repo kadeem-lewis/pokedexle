@@ -1,13 +1,10 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
-import type { Daily, DailyMode } from "@/app/generated/prisma/browser";
 import { defaultAttempts } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
 import { GameMode, isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
-
-export type DailyByMode = Partial<Record<DailyMode, Daily>>;
 
 export type Pokemon = {
   id: number;
