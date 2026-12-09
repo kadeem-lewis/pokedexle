@@ -33,7 +33,7 @@ export default function GameOverContent({ children }: GameOverContentProps) {
           <Button
             variant="flat"
             className="bg-blue-400 hover:bg-blue-500"
-            onPress={() => handleNewGameClick()}
+            onClick={() => handleNewGameClick()}
           >
             New Game
           </Button>
