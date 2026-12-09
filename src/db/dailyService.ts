@@ -111,6 +111,25 @@ export async function fetchDailyForMode(
 }
 
 /**
+ * Load an archive puzzle and its saved progress (if any) by `(mode, day)` via the primary key.
+ * Returns `null` when that day isn't cached (including future days, since sync stops at today).
+ */
+export async function fetchDailyByDay(
+  mode: DailyMode,
+  day: number,
+): Promise<{ puzzle: DailyEntry; progress: ProgressEntry | undefined } | null> {
+  return db.transaction("r", db.dailies, db.progress, async () => {
+    const [puzzle, progress] = await Promise.all([
+      db.dailies.get([day, mode]),
+      db.progress.get([day, mode]),
+    ]);
+
+    if (!puzzle) return null;
+    return { puzzle, progress };
+  });
+}
+
+/**
  * Derive game status from remaining attempts, guesses, and solution.
  */
 export function evaluateDailyStatus(
