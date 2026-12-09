@@ -1,4 +1,3 @@
-import { CalendarDate, parseDate } from "@internationalized/date";
 import { format, isValid, parse } from "date-fns";
 
 export const DATE_FORMAT = "yyyy-MM-dd";
@@ -36,14 +35,4 @@ export function isValidDateString(value: string): boolean {
 
   const parsed = parse(value, DATE_FORMAT, new Date());
   return isValid(parsed) && format(parsed, DATE_FORMAT) === value;
-}
-
-/**
- * Parse a `yyyy-MM-dd` string into a `@internationalized/date` `CalendarDate`.
- * Temporary helper for the React Aria archive calendar until migrated to Base UI.
- */
-export function tryToCalendarDate(value: string): CalendarDate | null {
-  if (!isValidDateString(value)) return null;
-
-  return parseDate(value);
 }

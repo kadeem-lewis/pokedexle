@@ -3,16 +3,13 @@ import { useState } from "react";
 import { useAtomValue } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import { guessedItemsAtom, solutionsByModeAtom } from "@/atoms/GameAtoms";
-import {
-  classicDailyAtom,
-  whosthatpokemonDailyAtom,
-} from "@/atoms/DailyAtoms";
+import { classicDailyAtom, whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
 import { Button } from "@/components/ui/Button";
 import { defaultAttempts } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
-import { Icon } from "@/components/Icon";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { usePathname } from "next/navigation";
+import { Share2, ClipboardCheck } from "lucide-react";
 
 const emojis: { [key: string]: string } = {
   incorrect: "🟥",
@@ -30,7 +27,9 @@ export default function Share() {
     classic: useAtomValue(classicDailyAtom),
     whosthatpokemon: useAtomValue(whosthatpokemonDailyAtom),
   };
-  const dailyDay = isDailyMode(mode) ? dailyByMode[mode]?.puzzle.day : undefined;
+  const dailyDay = isDailyMode(mode)
+    ? dailyByMode[mode]?.puzzle.day
+    : undefined;
   const [isCopied, setIsCopied] = useState(false);
   const { isGameOver, hasWon } = useGameState();
 
@@ -119,15 +118,15 @@ ${location}
   }
 
   return (
-    <Button onPress={handleShareClick} variant="flat" className="flex gap-2">
+    <Button onClick={handleShareClick} variant="flat" className="flex gap-2">
       {!isCopied ? (
         <>
-          <Icon name="heroicons-share-solid" className="size-5" />
+          <Share2 className="size-5" />
           Share
         </>
       ) : (
         <>
-          <Icon name="pixelarticons-check" className="size-5" />
+          <ClipboardCheck className="size-5" />
           Copied
         </>
       )}

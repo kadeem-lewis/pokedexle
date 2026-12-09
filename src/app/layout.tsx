@@ -1,18 +1,15 @@
 import "./globals.css";
+import Script from "next/script";
+import type { Metadata } from "next";
+import { cn } from "tailwind-variants";
 import Providers from "./providers";
+import { pokemonDs, roboto } from "./fonts";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DailySync from "@/components/DailySync";
-import localFont from "next/font/local";
-import { PreloadResources } from "@/components/PreloadResources";
-import Script from "next/script";
 
-const pokemonDs = localFont({
-  src: "../../public/fonts/pokemon-ds.woff2",
-  variable: "--font-pokemon-ds",
-});
 //add an icon and also set a favicon if thats different
-export const metadata = {
+export const metadata: Metadata = {
   title: {
     default: "Pokédexle",
     template: "Pokédexle | %s",
@@ -39,9 +36,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${pokemonDs.className}`}
+      className={cn("antialiased", pokemonDs.variable, roboto.variable)}
     >
-      <PreloadResources />
       <Script
         strategy="afterInteractive"
         src={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_SRC}

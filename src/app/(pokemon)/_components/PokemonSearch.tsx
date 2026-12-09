@@ -1,17 +1,27 @@
 "use client";
 import { useState } from "react";
-import { ComboBox, ComboBoxItem } from "@/components/ui/Combobox";
 import PokemonCard from "@/components/ui/PokemonCard";
 import Fuse from "fuse.js";
-import { addGuessedItemAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
-import { Key } from "react-aria-components";
+import {
+  addGuessedItemAtom,
+  guessedItemsAtom,
+  type Pokemon,
+} from "@/atoms/GameAtoms";
 import { useSetAtom, useAtomValue } from "jotai";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
-import { pokedex, pokemonMap } from "@/constants/pokedex";
+import { pokedex } from "@/constants/pokedex";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/Combobox";
 
 export default function PokemonSearch() {
-  const [selected, setSelected] = useState<Key | null>(null);
+  const [selected, setSelected] = useState<Pokemon | null>(null);
   const [query, setQuery] = useState("");
   const { mode } = useGameMode();
   const guessedItems = useAtomValue(guessedItemsAtom)[mode];
@@ -30,27 +40,22 @@ export default function PokemonSearch() {
           .map((res) => ({ ...res.item }))
           .slice(0, 6);
 
-  const onInputChange = (value: string) => {
+  const onInputValueChange = (value: string) => {
     setQuery(value);
     if (value === "") {
       setSelected(null);
     }
   };
 
-  const onSelectionChange = (id: Key | null) => {
-    setSelected(id);
-    const pokemon = typeof id === "number" ? pokemonMap.get(id) : undefined;
+  const onValueChange = (pokemon: Pokemon | null) => {
+    setSelected(pokemon);
     setQuery(pokemon?.name ?? "");
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (selected !== null && query) {
-      const id = typeof selected === "number" ? selected : Number(selected);
-      const pokemon = Number.isInteger(id) ? pokemonMap.get(id) : undefined;
-      if (pokemon && pokemon.name === query) {
-        addNewGuess(pokemon.id, mode);
-      }
+    if (selected && selected.name === query) {
+      addNewGuess(selected.id, mode);
       setSelected(null);
       setQuery("");
     }
@@ -59,21 +64,35 @@ export default function PokemonSearch() {
   return (
     <>
       <form onSubmit={handleSubmit} className="my-4 flex flex-row gap-2">
-        <ComboBox
+        <Combobox
           items={filteredItems}
-          selectedKey={selected}
+          filter={null}
           inputValue={query}
-          onInputChange={onInputChange}
-          onSelectionChange={onSelectionChange}
-          disabledKeys={guessedItems}
-          aria-label="Search pokémon by name or type..."
+          value={selected}
+          onInputValueChange={onInputValueChange}
+          onValueChange={onValueChange}
+          itemToStringLabel={(pokemon) => pokemon.name}
+          isItemEqualToValue={(a, b) => a.id === b.id}
         >
-          {(item) => (
-            <ComboBoxItem textValue={item.name}>
-              <PokemonCard pokemon={item} />
-            </ComboBoxItem>
-          )}
-        </ComboBox>
+          <ComboboxInput
+            className="flex-1"
+            aria-label="Search pokémon by name or type..."
+          />
+          <ComboboxContent>
+            <ComboboxEmpty>No Pokémon found</ComboboxEmpty>
+            <ComboboxList>
+              {(item: Pokemon) => (
+                <ComboboxItem
+                  key={item.id}
+                  value={item}
+                  disabled={guessedItems.includes(item.id)}
+                >
+                  <PokemonCard pokemon={item} />
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
         <Button
           type="submit"
           variant="flat"

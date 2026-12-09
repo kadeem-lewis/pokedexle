@@ -1,59 +1,62 @@
 "use client";
-import { Icon } from "@/components/Icon";
+import { ButtonGroup } from "@/components/ui/ButtonGroup";
+import { CnButton } from "@/components/ui/CnButton";
+import {
+  CircleQuestionMark,
+  CircleExclamationPoint,
+  ChartNoAxesColumnIncreasing,
+  CalendarDays,
+  Heart,
+  Settings,
+} from "lucide-react";
 import Link from "next/link";
 
 export default function OptionsBar() {
   return (
-    <nav className="grid grid-cols-6 border-2 border-fg bg-panel ring-4 ring-primary-accent">
-      <Link
-        href="/how-to-play"
-        className="border-r-2 border-fg py-1"
-        aria-label="how to play link"
-      >
-        <Icon
-          name="heroicons-question-mark-circle-solid"
-          className="mx-auto size-6"
-        />
-      </Link>
+    <nav>
+      <ButtonGroup className="grid w-full grid-cols-6 border-2 border-fg bg-panel ring-4 ring-primary-accent">
+        <CnButton
+          className="border-r-2 border-fg py-1"
+          aria-label="how to play link"
+        >
+          <Link href="/how-to-play">
+            <CircleQuestionMark className="mx-auto size-6" />
+          </Link>
+        </CnButton>
 
-      <Link
-        href="/about"
-        className="border-r-2 border-fg py-1"
-        aria-label="about link"
-      >
-        <Icon
-          name="heroicons-exclamation-circle-solid"
-          className="mx-auto h-6 w-6"
-        />
-      </Link>
-      <Link
-        href="/stats"
-        className="border-r-2 border-fg py-1"
-        aria-label="stats link"
-      >
-        <Icon name="heroicons-chart-bar-solid" className="mx-auto h-6 w-6" />
-      </Link>
-      <Link
-        href="/archive"
-        className="border-r-2 border-fg py-1"
-        aria-label="archive link"
-      >
-        <Icon name="pixelarticons-calendar-month" className="mx-auto h-6 w-6" />
-      </Link>
-      <Link
-        href="/support"
-        className="border-r-2 border-fg py-1"
-        aria-label="support link"
-      >
-        <Icon name="heroicons-heart-solid" className="mx-auto h-6 w-6" />
-      </Link>
+        <CnButton className="border-r-2 border-fg py-1" aria-label="about link">
+          <Link href="/about">
+            <CircleExclamationPoint className="mx-auto size-6" />
+          </Link>
+        </CnButton>
+        <CnButton className="border-r-2 border-fg py-1" aria-label="stats link">
+          <Link href="/stats">
+            <ChartNoAxesColumnIncreasing className="mx-auto size-6" />
+          </Link>
+        </CnButton>
+        <CnButton
+          className="border-r-2 border-fg py-1"
+          aria-label="archive link"
+        >
+          <Link href="/archive">
+            <CalendarDays className="mx-auto size-6" />
+          </Link>
+        </CnButton>
+        <CnButton
+          className="border-r-2 border-fg py-1"
+          aria-label="support link"
+        >
+          <Link href="/support">
+            <Heart className="mx-auto size-6" />
+          </Link>
+        </CnButton>
 
-      <Link href="/settings" className="py-1" aria-label="settings link">
-        <Icon
-          name="heroicons-cog-6-tooth-solid"
-          className="mx-auto size-6 transition-transform hover:-rotate-45"
-        />
-      </Link>
+        <CnButton className="py-1" aria-label="settings link">
+          <Link href="/settings">
+            <Settings className="mx-auto size-6 transition-transform hover:-rotate-45" />
+          </Link>
+        </CnButton>
+      </ButtonGroup>
     </nav>
   );
 }

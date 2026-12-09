@@ -1,69 +1,159 @@
-import React, { ReactNode } from "react";
-import {
-  Dialog as AriaDialog,
-  DialogProps as AriaDialogProps,
-  DialogTrigger as AriaDialogTrigger,
-  Heading,
-  Button,
-  ModalOverlay,
-  Modal,
-  ModalOverlayProps,
-} from "react-aria-components";
-import { Icon } from "../Icon";
-import { tv } from "tailwind-variants";
+"use client";
 
-const dialog = tv({
-  slots: {
-    overlay:
-      "fixed top-0 left-0 isolate z-20 flex h-[--visual-viewport-height] w-full items-center justify-center bg-black/15 p-4 text-center backdrop-blur-lg",
-    modal:
-      "relative max-h-full w-full max-w-xl rounded-lg border-4 border-white bg-panel bg-clip-padding text-left align-middle text-fg shadow-2xl ring-8 ring-border dark:backdrop-blur-2xl dark:backdrop-saturate-200 forced-colors:bg-[Canvas]",
-    content:
-      "relative max-h-[inherit] overflow-auto overflow-y-auto p-6 outline-0 before:absolute before:inset-0 before:z-[-1] before:bg-[url('/svgs/pokeball-hollow.svg')] before:bg-contain before:bg-center before:bg-no-repeat before:bg-origin-content before:px-4 before:py-1 [[data-placement]>&]:p-4",
-  },
-});
+import * as React from "react";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { cn } from "tailwind-variants";
+import { XIcon } from "lucide-react";
 
-const { overlay, modal, content } = dialog();
+import { CnButton as Button } from "@/components/ui/CnButton";
 
-function DialogModal({
+function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+}
+
+function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+}
+
+function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+}
+
+function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
+}
+
+function DialogOverlay({
   className,
   ...props
-}: ModalOverlayProps & { className?: string }) {
+}: DialogPrimitive.Backdrop.Props) {
   return (
-    <ModalOverlay {...props} isDismissable={true} className={overlay()}>
-      <Modal {...props} className={modal(className)}></Modal>
-    </ModalOverlay>
-  );
-}
-
-interface DialogProps extends Omit<AriaDialogProps, "children"> {
-  title: string;
-  children: ReactNode;
-  className?: string;
-}
-
-function Dialog({ title, children, className, ...props }: DialogProps) {
-  return (
-    <AriaDialog {...props} className={content(className)}>
-      {({ close }) => (
-        <>
-          <div className="flex justify-between">
-            <div className="flex items-center gap-x-2 text-4xl font-bold uppercase">
-              <Icon name="mdi-pokeball" className="size-8" />
-              <Heading slot="title">{title}</Heading>
-              <Icon name="mdi-pokeball" className="size-8" />
-            </div>
-            <Button onPress={close}>
-              <Icon name="pixelarticons-close" className="size-6 stroke-2" />
-            </Button>
-          </div>
-          <div>{children}</div>
-        </>
+    <DialogPrimitive.Backdrop
+      data-slot="dialog-overlay"
+      className={cn(
+        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs",
+        className,
       )}
-    </AriaDialog>
+      {...props}
+    />
   );
 }
 
-const DialogTrigger = AriaDialogTrigger;
+function DialogContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: DialogPrimitive.Popup.Props & {
+  showCloseButton?: boolean;
+}) {
+  return (
+    <DialogPortal>
+      <DialogOverlay />
+      <DialogPrimitive.Popup
+        data-slot="dialog-content"
+        className={cn(
+          "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        {showCloseButton && (
+          <DialogPrimitive.Close
+            data-slot="dialog-close"
+            render={
+              <Button
+                variant="ghost"
+                className="absolute top-2 right-2"
+                size="icon-sm"
+              >
+                <XIcon />
+                <span className="sr-only">Close</span>
+              </Button>
+            }
+          />
+        )}
+      </DialogPrimitive.Popup>
+    </DialogPortal>
+  );
+}
 
-export { DialogModal, Dialog, DialogTrigger };
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-header"
+      className={cn("flex flex-col gap-2", className)}
+      {...props}
+    />
+  );
+}
+
+function DialogFooter({
+  className,
+  showCloseButton = false,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & {
+  showCloseButton?: boolean;
+}) {
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cn(
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      {showCloseButton && (
+        <DialogPrimitive.Close
+          render={<Button variant="outline">Close</Button>}
+        />
+      )}
+    </div>
+  );
+}
+
+function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+  return (
+    <DialogPrimitive.Title
+      data-slot="dialog-title"
+      className={cn(
+        "cn-font-heading text-base leading-none font-medium",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function DialogDescription({
+  className,
+  ...props
+}: DialogPrimitive.Description.Props) {
+  return (
+    <DialogPrimitive.Description
+      data-slot="dialog-description"
+      className={cn(
+        "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+};
