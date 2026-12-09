@@ -35,6 +35,6 @@ export const db = new Dexie("pokedexle") as Dexie & {
 };
 
 db.version(1).stores({
-  dailies: "&[day+mode], &[date+mode], mode",
+  dailies: "&[day+mode], &[date+mode], [mode+date]",
   progress: "&[day+mode], &[date+mode], [state+mode], mode",
 });
