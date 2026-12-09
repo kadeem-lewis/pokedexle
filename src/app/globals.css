@@ -193,6 +193,8 @@
 }
 
 @theme inline {
+  --font-pokemon-ds: var(--font-pokemon-ds);
+  --font-roboto: var(--font-roboto);
   --color-primary: hsl(var(--primary));
   --color-primary-accent: hsl(var(--primary-accent));
   --color-primary-hover: hsl(var(--primary-hover));
