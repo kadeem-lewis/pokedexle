@@ -23,8 +23,12 @@ export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
           alt={`${pokemon.name} sprite`}
         />
         <div className="grid grid-cols-2 text-xl">
-          <div className="text-xl font-bold">{pokemon.name}</div>
-          <div className="font-semibold">Gen {pokemon.generation}</div>
+          <div className="font-pokemon-ds text-xl font-bold capitalize">
+            {pokemon.name}
+          </div>
+          <div className="font-pokemon-ds font-semibold">
+            Gen {pokemon.generation}
+          </div>
           <div className="col-span-2 flex space-x-2">
             {pokemon.types.map((type) => {
               const typeObj = TYPES.find((element) => element === type);
@@ -39,7 +43,7 @@ export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
               ) : null;
             })}
           </div>
-          <div className="space-x-4">
+          <div className="space-x-4 text-sm">
             <span className="space-x-1">
               <span className="font-semibold">HT:</span>
               <span>{decimeterToImperial(pokemon.height)}</span>
