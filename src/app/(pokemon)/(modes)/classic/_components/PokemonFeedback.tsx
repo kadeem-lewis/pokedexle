@@ -39,7 +39,7 @@ export default function PokemonFeedback({
             {HEADINGS.map((heading) => (
               <div
                 key={heading}
-                className="basis-1/6 text-center font-medium uppercase"
+                className="basis-1/6 text-center font-pokemon-ds font-medium uppercase"
               >
                 {heading}
               </div>

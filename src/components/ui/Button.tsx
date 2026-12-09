@@ -3,7 +3,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 
 const buttonVariants = tv(
   {
-    base: "inline-flex items-center justify-center uppercase transition-colors focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+    base: "inline-flex items-center justify-center font-pokemon-ds uppercase transition-colors focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
     variants: {
       variant: {
         classic: "",

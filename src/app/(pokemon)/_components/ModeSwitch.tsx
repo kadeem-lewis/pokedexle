@@ -18,7 +18,7 @@ export default function ModeSwitch() {
       <Link
         className={cx(
           !isUnlimited ? "brightness-110" : "brightness-75",
-          "focus-visible:ring-ring inline-flex items-center justify-center border-2 border-white px-px py-0.5 text-white uppercase outline outline-black transition-colors focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center border-2 border-white px-px py-0.5 font-pokemon-ds text-white uppercase outline outline-black transition-colors focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
 
           "bg-yellow-500 hover:brightness-110",
         )}
@@ -29,7 +29,7 @@ export default function ModeSwitch() {
       <Link
         className={cx(
           isUnlimited ? "brightness-110" : "brightness-75",
-          "focus-visible:ring-ring inline-flex items-center justify-center border-2 border-white px-px py-0.5 text-white uppercase outline outline-black transition-colors focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center border-2 border-white px-px py-0.5 font-pokemon-ds text-white uppercase outline outline-black transition-colors focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
 
           "bg-yellow-500 hover:brightness-110",
         )}

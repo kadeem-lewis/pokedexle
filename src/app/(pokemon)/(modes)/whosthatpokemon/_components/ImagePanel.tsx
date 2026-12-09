@@ -85,7 +85,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
                 </TypeBadge>
               ))}
           </span>
-          <div className="my-4 flex justify-between text-2xl">
+          <div className="my-4 flex justify-between font-pokemon-ds text-2xl">
             <div className="space-x-2">
               <span>Gen:</span>
               <span>{correctAnswer.generation}</span>
