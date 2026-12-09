@@ -1,57 +1,16 @@
 "use client";
-import {
-  whosthatpokemonDailyAtom,
-  pokemonToGuessAtom,
-  dailyDataAtom,
-  dateAtom,
-} from "@/atoms/GameAtoms";
-import { defaultAttempts } from "@/constants";
-import { useAtomValue, useAtom } from "jotai";
-import { useEffect } from "react";
+import { useAtomValue } from "jotai";
+import { whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
 import ImagePanel from "./ImagePanel";
 import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { useGameMode } from "@/hooks/useGameMode";
-import { getLocalDateString } from "@/helpers/Date";
 
 export default function DailyGame() {
-  const { mode } = useGameMode();
-  const pokemonToGuess = useAtomValue(pokemonToGuessAtom);
-  const activeDate = useAtomValue(dateAtom);
-  const [{ data, isPending, isError }] = useAtom(dailyDataAtom);
-  const whosThatPokemonDaily = data?.whosthatpokemon;
-  const [whosthatpokemonDailyState, setWhosthatpokemonDailyState] = useAtom(
-    whosthatpokemonDailyAtom,
-  );
+  // undefined = loading, null = no puzzle cached, otherwise { puzzle, progress } from Dexie.
+  const daily = useAtomValue(whosthatpokemonDailyAtom);
 
-  useEffect(() => {
-    if (mode !== "whosthatpokemon") return;
-    if (!whosThatPokemonDaily?.date || whosThatPokemonDaily.date !== activeDate)
-      return;
-    if (whosThatPokemonDaily.date > getLocalDateString()) return;
+  if (daily === undefined) return <Skeleton className="h-48" />;
+  if (daily === null) return <DailyUnavailable />;
 
-    if (whosThatPokemonDaily.date !== whosthatpokemonDailyState.date) {
-      setWhosthatpokemonDailyState((prev) => ({
-        ...prev,
-        date: whosThatPokemonDaily.date,
-        guessedIds: [],
-        attempts: defaultAttempts,
-      }));
-    }
-  }, [
-    activeDate,
-    mode,
-    whosthatpokemonDailyState.date,
-    setWhosthatpokemonDailyState,
-    whosThatPokemonDaily?.date,
-  ]);
-
-  if (isPending) return <Skeleton className="h-48" />;
-  if (isError) return <DailyUnavailable />;
-
-  return pokemonToGuess.whosthatpokemon !== null ? (
-    <ImagePanel correctAnswerId={pokemonToGuess.whosthatpokemon} />
-  ) : (
-    <DailyUnavailable />
-  );
+  return <ImagePanel correctAnswerId={daily.puzzle.pokemonId} />;
 }

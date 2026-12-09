@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtomValue } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
+import { guessedItemsAtom, solutionsByModeAtom } from "@/atoms/GameAtoms";
 import {
-  guessedItemsAtom,
-  solutionsByModeAtom,
-  dailyDataAtom,
-} from "@/atoms/GameAtoms";
+  classicDailyAtom,
+  whosthatpokemonDailyAtom,
+} from "@/atoms/DailyAtoms";
 import { Button } from "@/components/ui/Button";
 import { defaultAttempts } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
@@ -25,7 +25,12 @@ export default function Share() {
   const { mode, isUnlimited } = useGameMode();
   const correctAnswerId = useAtomValue(solutionsByModeAtom)[mode];
   const guesses = useAtomValue(guessedItemsAtom)[mode];
-  const [{ data }] = useAtom(dailyDataAtom);
+  // Puzzle day number for the share text (e.g. "Pokedexle classic 51"), from Dexie.
+  const dailyByMode = {
+    classic: useAtomValue(classicDailyAtom),
+    whosthatpokemon: useAtomValue(whosthatpokemonDailyAtom),
+  };
+  const dailyDay = isDailyMode(mode) ? dailyByMode[mode]?.puzzle.day : undefined;
   const [isCopied, setIsCopied] = useState(false);
   const { isGameOver, hasWon } = useGameState();
 
@@ -87,10 +92,7 @@ export default function Share() {
 
   const handleShareClick = async (): Promise<void> => {
     const grid = createEmojiGrid();
-    const daySuffix =
-      isDailyMode(mode) && data?.[mode]?.day != null
-        ? ` ${data[mode].day}`
-        : "";
+    const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
     //! Shows X/6 if answer is guessed on 6th try
     const textToCopy = `
 Pokedexle ${mode}${daySuffix} ${
