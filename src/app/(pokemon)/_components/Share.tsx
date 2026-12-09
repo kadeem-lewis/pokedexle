@@ -7,9 +7,9 @@ import { classicDailyAtom, whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
 import { Button } from "@/components/ui/Button";
 import { defaultAttempts } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
-import { Icon } from "@/components/Icon";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { usePathname } from "next/navigation";
+import { Share2, ClipboardCheck } from "lucide-react";
 
 const emojis: { [key: string]: string } = {
   incorrect: "🟥",
@@ -121,12 +121,12 @@ ${location}
     <Button onClick={handleShareClick} variant="flat" className="flex gap-2">
       {!isCopied ? (
         <>
-          <Icon name="heroicons-share-solid" className="size-5" />
+          <Share2 className="size-5" />
           Share
         </>
       ) : (
         <>
-          <Icon name="pixelarticons-check" className="size-5" />
+          <ClipboardCheck className="size-5" />
           Copied
         </>
       )}
