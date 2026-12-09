@@ -60,7 +60,6 @@
     "fake-indexeddb": "^6.2.9",
     "fallow": "^3.53.0",
     "jsdom": "^31.0.1",
-    "node-html-parser": "^7.1.0",
     "postcss": "^8.5.8",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
