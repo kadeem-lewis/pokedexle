@@ -7,8 +7,11 @@ import {
   decimeterToImperial,
   hectogramToImperial,
 } from "@/helpers/Conversions";
-import { Button, TooltipTrigger } from "react-aria-components";
-import Tooltip from "@/components/ui/Tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/Tooltip";
 
 type FeedbackTileProps = {
   guessedId: number;
@@ -41,8 +44,8 @@ export default function FeedbackRow({
     <>
       {guessedItem.id === correctItem.id ? (
         <>
-          <TooltipTrigger>
-            <Button>
+          <Tooltip>
+            <TooltipTrigger>
               <Tile status="correct" className="stripes">
                 <Image
                   src={guessedItem.sprite}
@@ -51,9 +54,9 @@ export default function FeedbackRow({
                   height={100}
                 />
               </Tile>
-            </Button>
-            <Tooltip>{guessedItem.name}</Tooltip>
-          </TooltipTrigger>
+              <TooltipContent>{guessedItem.name}</TooltipContent>
+            </TooltipTrigger>
+          </Tooltip>
           <Tile status="correct">Gen {correctItem.generation}</Tile>
           {correctItem.types.map((type) => (
             <Tile key={type} status="correct">
