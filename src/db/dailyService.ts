@@ -8,6 +8,7 @@ import {
   dailyStatsSummarySchema,
   type DailyStatsSummary,
 } from "@/lib/dailyStats";
+import { computeModeStats, type ModeStats } from "@/lib/playerStats";
 import {
   db,
   GameStatus,
@@ -196,6 +197,15 @@ export async function fetchArchiveForMode(
       completed: completedDays.has(puzzle.day),
     }));
   });
+}
+
+/**
+ * Load all progress entries for `mode` and compute personal wins, losses, win rate,
+ * average guesses, and guess distribution (excluding archive plays).
+ */
+export async function fetchModeStats(mode: DailyMode): Promise<ModeStats> {
+  const entries = await db.progress.where("mode").equals(mode).toArray();
+  return computeModeStats(entries);
 }
 
 /**

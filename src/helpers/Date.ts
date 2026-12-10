@@ -1,4 +1,10 @@
-import { format, isValid, parse } from "date-fns";
+import {
+  addDays,
+  differenceInCalendarDays,
+  format,
+  isValid,
+  parse,
+} from "date-fns";
 
 export const DATE_FORMAT = "yyyy-MM-dd";
 const DATE_STRING_REGEX = /^\d{4}-\d{2}-\d{2}$/;
@@ -35,4 +41,29 @@ export function isValidDateString(value: string): boolean {
 
   const parsed = parse(value, DATE_FORMAT, new Date());
   return isValid(parsed) && format(parsed, DATE_FORMAT) === value;
+}
+
+/**
+ * Return every `yyyy-MM-dd` calendar date strictly between `startDate` and `endDate`.
+ * Returns an empty array when `endDate` is on or before `startDate + 1 day`, or if either date is invalid.
+ */
+export function getDatesBetweenExclusive(
+  startDate: string,
+  endDate: string,
+): string[] {
+  if (!isValidDateString(startDate) || !isValidDateString(endDate)) {
+    return [];
+  }
+
+  const start = parse(startDate, DATE_FORMAT, new Date());
+  const end = parse(endDate, DATE_FORMAT, new Date());
+  const diffDays = differenceInCalendarDays(end, start);
+
+  if (diffDays <= 1) return [];
+
+  const dates: string[] = [];
+  for (let offset = 1; offset < diffDays; offset++) {
+    dates.push(format(addDays(start, offset), DATE_FORMAT));
+  }
+  return dates;
 }
