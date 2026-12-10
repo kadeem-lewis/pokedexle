@@ -1,5 +1,11 @@
-import Calendar from "./Calendar";
+import type { Metadata } from "next";
+import Archive from "./Archive";
 
-export default function page() {
-  return <Calendar />;
+export const metadata: Metadata = {
+  title: "Archive",
+  description: "Play past daily Pokédexle puzzles",
+};
+
+export default function ArchivePage() {
+  return <Archive />;
 }
