@@ -9,6 +9,11 @@ export type GameMode =
 
 const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
 
+export const DAILY_MODE_LABELS: Record<DailyMode, string> = {
+  classic: "Classic",
+  whosthatpokemon: "Who's That Pokémon?",
+};
+
 export function isDailyMode(mode: string | null): mode is DailyMode {
   return mode !== null && DAILY_MODE_VALUES.includes(mode);
 }

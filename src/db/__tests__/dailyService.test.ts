@@ -367,6 +367,36 @@ describe("dailyService", () => {
     expect(await fetchDailyByDay("whosthatpokemon", 1)).toBeNull();
   });
 
+  it("fetchDailyByDay and fetchDailyForMode return prevDay and nextPuzzle per mode", async () => {
+    await db.dailies.bulkPut([
+      { day: 1, date: "2026-12-06", mode: "classic", pokemonId: MOCK_IDS[0] },
+      { day: 2, date: "2026-12-07", mode: "classic", pokemonId: MOCK_IDS[1] },
+      { day: 3, date: "2026-12-08", mode: "classic", pokemonId: MOCK_IDS[2] },
+      {
+        day: 1,
+        date: "2026-12-06",
+        mode: "whosthatpokemon",
+        pokemonId: MOCK_IDS[3],
+      },
+    ]);
+
+    const first = await fetchDailyByDay("classic", 1);
+    expect(first?.prevDay).toBeNull();
+    expect(first?.nextPuzzle).toEqual({ day: 2, date: "2026-12-07" });
+
+    const middle = await fetchDailyByDay("classic", 2);
+    expect(middle?.prevDay).toBe(1);
+    expect(middle?.nextPuzzle).toEqual({ day: 3, date: "2026-12-08" });
+
+    const latest = await fetchDailyForMode("classic", "2026-12-08");
+    expect(latest?.prevDay).toBe(2);
+    expect(latest?.nextPuzzle).toBeNull();
+
+    const wtpOnly = await fetchDailyByDay("whosthatpokemon", 1);
+    expect(wtpOnly?.prevDay).toBeNull();
+    expect(wtpOnly?.nextPuzzle).toBeNull();
+  });
+
   it("fetchArchiveForMode excludes today and other modes, and marks WON/LOST as completed", async () => {
     await db.dailies.bulkPut([
       { day: 1, date: "2026-12-05", mode: "classic", pokemonId: MOCK_IDS[0] },

@@ -91,41 +91,69 @@ export async function syncDailies(
   return { synced: true, added: rows.length };
 }
 
+export type DailyPuzzleResult = {
+  puzzle: DailyEntry;
+  progress: ProgressEntry | undefined;
+  prevDay: number | null;
+  nextPuzzle: { day: number; date: string } | null;
+};
+
+async function hydrateDailyResult(
+  mode: DailyMode,
+  puzzle: DailyEntry | undefined,
+): Promise<DailyPuzzleResult | null> {
+  if (!puzzle) return null;
+
+  const [progress, prevPuzzle, nextPuzzle] = await Promise.all([
+    db.progress.get([puzzle.day, mode]),
+    db.dailies
+      .where("[mode+date]")
+      .between([mode, Dexie.minKey], [mode, puzzle.date], true, false)
+      .last(),
+    db.dailies
+      .where("[mode+date]")
+      .between([mode, puzzle.date], [mode, Dexie.maxKey], false, true)
+      .first(),
+  ]);
+
+  return {
+    puzzle,
+    progress,
+    prevDay: prevPuzzle?.day ?? null,
+    nextPuzzle: nextPuzzle
+      ? { day: nextPuzzle.day, date: nextPuzzle.date }
+      : null,
+  };
+}
+
 /**
- * Load a daily puzzle and its saved progress (if any) for `(mode, date)`.
+ * Load a daily puzzle, its saved progress (if any), and adjacent cached days for `(mode, date)`.
  * Returns `null` when no puzzle is cached for that date.
  */
 export async function fetchDailyForMode(
   mode: DailyMode,
   date: string,
-): Promise<{ puzzle: DailyEntry; progress: ProgressEntry | undefined } | null> {
+): Promise<DailyPuzzleResult | null> {
   return db.transaction("r", db.dailies, db.progress, async () => {
-    const [puzzle, progress] = await Promise.all([
-      db.dailies.where("[date+mode]").equals([date, mode]).first(),
-      db.progress.where("[date+mode]").equals([date, mode]).first(),
-    ]);
-
-    if (!puzzle) return null;
-    return { puzzle, progress };
+    const puzzle = await db.dailies
+      .where("[date+mode]")
+      .equals([date, mode])
+      .first();
+    return hydrateDailyResult(mode, puzzle);
   });
 }
 
 /**
- * Load an archive puzzle and its saved progress (if any) by `(mode, day)` via the primary key.
+ * Load an archive puzzle, its saved progress (if any), and adjacent cached days by `(mode, day)`.
  * Returns `null` when that day isn't cached (including future days, since sync stops at today).
  */
 export async function fetchDailyByDay(
   mode: DailyMode,
   day: number,
-): Promise<{ puzzle: DailyEntry; progress: ProgressEntry | undefined } | null> {
+): Promise<DailyPuzzleResult | null> {
   return db.transaction("r", db.dailies, db.progress, async () => {
-    const [puzzle, progress] = await Promise.all([
-      db.dailies.get([day, mode]),
-      db.progress.get([day, mode]),
-    ]);
-
-    if (!puzzle) return null;
-    return { puzzle, progress };
+    const puzzle = await db.dailies.get([day, mode]);
+    return hydrateDailyResult(mode, puzzle);
   });
 }
 
