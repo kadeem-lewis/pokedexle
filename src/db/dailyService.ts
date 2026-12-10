@@ -129,6 +129,43 @@ export async function fetchDailyByDay(
   });
 }
 
+export type ArchiveEntry = DailyEntry & {
+  completed: boolean;
+};
+
+/**
+ * Load all cached archive daily puzzles for `mode` strictly before `beforeDate` (excludes today),
+ * with `completed` derived from `db.progress` in the same read transaction.
+ */
+export async function fetchArchiveForMode(
+  mode: DailyMode,
+  beforeDate: string = getLocalDateString(),
+): Promise<ArchiveEntry[]> {
+  return db.transaction("r", db.dailies, db.progress, async () => {
+    const [puzzles, progressRows] = await Promise.all([
+      db.dailies
+        .where("[mode+date]")
+        .between([mode, Dexie.minKey], [mode, beforeDate], true, false)
+        .toArray(),
+      db.progress.where("mode").equals(mode).toArray(),
+    ]);
+
+    const completedDays = new Set(
+      progressRows
+        .filter(
+          (entry) =>
+            entry.state === GameStatus.WON || entry.state === GameStatus.LOST,
+        )
+        .map((entry) => entry.day),
+    );
+
+    return puzzles.map((puzzle) => ({
+      ...puzzle,
+      completed: completedDays.has(puzzle.day),
+    }));
+  });
+}
+
 /**
  * Derive game status from remaining attempts, guesses, and solution.
  */

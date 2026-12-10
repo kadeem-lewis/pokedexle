@@ -4,6 +4,7 @@ import { pokemonIds } from "@/constants/pokedex";
 import { defaultAttempts } from "@/constants";
 import { db, GameStatus } from "../db.model";
 import {
+  fetchArchiveForMode,
   fetchDailyByDay,
   fetchDailyForMode,
   recordDailyGuess,
@@ -364,5 +365,93 @@ describe("dailyService", () => {
 
     expect(await fetchDailyByDay("classic", 999)).toBeNull();
     expect(await fetchDailyByDay("whosthatpokemon", 1)).toBeNull();
+  });
+
+  it("fetchArchiveForMode excludes today and other modes, and marks WON/LOST as completed", async () => {
+    await db.dailies.bulkPut([
+      { day: 1, date: "2026-12-05", mode: "classic", pokemonId: MOCK_IDS[0] },
+      { day: 2, date: "2026-12-06", mode: "classic", pokemonId: MOCK_IDS[1] },
+      { day: 3, date: "2026-12-07", mode: "classic", pokemonId: MOCK_IDS[2] },
+      { day: 4, date: "2026-12-08", mode: "classic", pokemonId: MOCK_IDS[3] },
+      {
+        day: 1,
+        date: "2026-12-05",
+        mode: "whosthatpokemon",
+        pokemonId: MOCK_IDS[4],
+      },
+    ]);
+
+    // Day 1: WON
+    await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-05",
+      guessedId: MOCK_IDS[0],
+      currentDate: "2026-12-08",
+    });
+
+    // Day 2: LOST
+    for (let i = 0; i < defaultAttempts; i++) {
+      await recordDailyGuess({
+        mode: "classic",
+        date: "2026-12-06",
+        guessedId: MOCK_IDS[(i + 2) % MOCK_IDS.length],
+        currentDate: "2026-12-08",
+      });
+    }
+
+    // Day 3: ACTIVE (in progress, not completed)
+    await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-07",
+      guessedId: MOCK_IDS[0],
+      currentDate: "2026-12-08",
+    });
+
+    // Other mode WON on same day 1 should not bleed across modes
+    await recordDailyGuess({
+      mode: "whosthatpokemon",
+      date: "2026-12-05",
+      guessedId: MOCK_IDS[4],
+      currentDate: "2026-12-08",
+    });
+
+    const classicArchive = await fetchArchiveForMode("classic", "2026-12-08");
+    expect(classicArchive).toEqual([
+      {
+        day: 1,
+        date: "2026-12-05",
+        mode: "classic",
+        pokemonId: MOCK_IDS[0],
+        completed: true,
+      },
+      {
+        day: 2,
+        date: "2026-12-06",
+        mode: "classic",
+        pokemonId: MOCK_IDS[1],
+        completed: true,
+      },
+      {
+        day: 3,
+        date: "2026-12-07",
+        mode: "classic",
+        pokemonId: MOCK_IDS[2],
+        completed: false,
+      },
+    ]);
+
+    const wtpArchive = await fetchArchiveForMode(
+      "whosthatpokemon",
+      "2026-12-08",
+    );
+    expect(wtpArchive).toEqual([
+      {
+        day: 1,
+        date: "2026-12-05",
+        mode: "whosthatpokemon",
+        pokemonId: MOCK_IDS[4],
+        completed: true,
+      },
+    ]);
   });
 });
