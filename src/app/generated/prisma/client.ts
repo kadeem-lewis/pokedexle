@@ -44,6 +44,11 @@ export { Prisma }
  */
 export type Daily = Prisma.DailyModel
 /**
+ * Model DailyStats
+ * 
+ */
+export type DailyStats = Prisma.DailyStatsModel
+/**
  * Model Queue
  * 
  */

@@ -22,9 +22,22 @@ model Daily {
   date      String
   mode      DailyMode
   pokemonId Int
+  stats     DailyStats?
 
   @@id([day, mode])
   @@unique([date, mode])
+}
+
+model DailyStats {
+  day       Int
+  mode      DailyMode
+  plays     Int       @default(0)
+  wins      Int       @default(0)
+  guesses   Json
+  updatedAt String
+  daily     Daily     @relation(fields: [day, mode], references: [day, mode], onDelete: Cascade)
+
+  @@id([day, mode])
 }
 
 model Queue {

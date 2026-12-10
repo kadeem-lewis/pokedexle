@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Daily: 'Daily',
+  DailyStats: 'DailyStats',
   Queue: 'Queue'
 } as const
 
@@ -76,6 +77,18 @@ export const DailyScalarFieldEnum = {
 } as const
 
 export type DailyScalarFieldEnum = (typeof DailyScalarFieldEnum)[keyof typeof DailyScalarFieldEnum]
+
+
+export const DailyStatsScalarFieldEnum = {
+  day: 'day',
+  mode: 'mode',
+  plays: 'plays',
+  wins: 'wins',
+  guesses: 'guesses',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyStatsScalarFieldEnum = (typeof DailyStatsScalarFieldEnum)[keyof typeof DailyStatsScalarFieldEnum]
 
 
 export const QueueScalarFieldEnum = {

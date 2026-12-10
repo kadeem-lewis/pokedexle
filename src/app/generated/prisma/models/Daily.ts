@@ -212,6 +212,7 @@ export type DailyWhereInput = {
   date?: Prisma.StringFilter<"Daily"> | string
   mode?: Prisma.EnumDailyModeFilter<"Daily"> | $Enums.DailyMode
   pokemonId?: Prisma.IntFilter<"Daily"> | number
+  stats?: Prisma.XOR<Prisma.DailyStatsNullableScalarRelationFilter, Prisma.DailyStatsWhereInput> | null
 }
 
 export type DailyOrderByWithRelationInput = {
@@ -219,6 +220,7 @@ export type DailyOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   pokemonId?: Prisma.SortOrder
+  stats?: Prisma.DailyStatsOrderByWithRelationInput
 }
 
 export type DailyWhereUniqueInput = Prisma.AtLeast<{
@@ -231,6 +233,7 @@ export type DailyWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.StringFilter<"Daily"> | string
   mode?: Prisma.EnumDailyModeFilter<"Daily"> | $Enums.DailyMode
   pokemonId?: Prisma.IntFilter<"Daily"> | number
+  stats?: Prisma.XOR<Prisma.DailyStatsNullableScalarRelationFilter, Prisma.DailyStatsWhereInput> | null
 }, "day_mode" | "date_mode">
 
 export type DailyOrderByWithAggregationInput = {
@@ -260,6 +263,7 @@ export type DailyCreateInput = {
   date: string
   mode: $Enums.DailyMode
   pokemonId: number
+  stats?: Prisma.DailyStatsCreateNestedOneWithoutDailyInput
 }
 
 export type DailyUncheckedCreateInput = {
@@ -267,6 +271,7 @@ export type DailyUncheckedCreateInput = {
   date: string
   mode: $Enums.DailyMode
   pokemonId: number
+  stats?: Prisma.DailyStatsUncheckedCreateNestedOneWithoutDailyInput
 }
 
 export type DailyUpdateInput = {
@@ -274,6 +279,7 @@ export type DailyUpdateInput = {
   date?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
   pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+  stats?: Prisma.DailyStatsUpdateOneWithoutDailyNestedInput
 }
 
 export type DailyUncheckedUpdateInput = {
@@ -281,6 +287,7 @@ export type DailyUncheckedUpdateInput = {
   date?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
   pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+  stats?: Prisma.DailyStatsUncheckedUpdateOneWithoutDailyNestedInput
 }
 
 export type DailyCreateManyInput = {
@@ -345,6 +352,11 @@ export type DailySumOrderByAggregateInput = {
   pokemonId?: Prisma.SortOrder
 }
 
+export type DailyScalarRelationFilter = {
+  is?: Prisma.DailyWhereInput
+  isNot?: Prisma.DailyWhereInput
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -361,6 +373,64 @@ export type EnumDailyModeFieldUpdateOperationsInput = {
   set?: $Enums.DailyMode
 }
 
+export type DailyCreateNestedOneWithoutStatsInput = {
+  create?: Prisma.XOR<Prisma.DailyCreateWithoutStatsInput, Prisma.DailyUncheckedCreateWithoutStatsInput>
+  connectOrCreate?: Prisma.DailyCreateOrConnectWithoutStatsInput
+  connect?: Prisma.DailyWhereUniqueInput
+}
+
+export type DailyUpdateOneRequiredWithoutStatsNestedInput = {
+  create?: Prisma.XOR<Prisma.DailyCreateWithoutStatsInput, Prisma.DailyUncheckedCreateWithoutStatsInput>
+  connectOrCreate?: Prisma.DailyCreateOrConnectWithoutStatsInput
+  upsert?: Prisma.DailyUpsertWithoutStatsInput
+  connect?: Prisma.DailyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DailyUpdateToOneWithWhereWithoutStatsInput, Prisma.DailyUpdateWithoutStatsInput>, Prisma.DailyUncheckedUpdateWithoutStatsInput>
+}
+
+export type DailyCreateWithoutStatsInput = {
+  day: number
+  date: string
+  mode: $Enums.DailyMode
+  pokemonId: number
+}
+
+export type DailyUncheckedCreateWithoutStatsInput = {
+  day: number
+  date: string
+  mode: $Enums.DailyMode
+  pokemonId: number
+}
+
+export type DailyCreateOrConnectWithoutStatsInput = {
+  where: Prisma.DailyWhereUniqueInput
+  create: Prisma.XOR<Prisma.DailyCreateWithoutStatsInput, Prisma.DailyUncheckedCreateWithoutStatsInput>
+}
+
+export type DailyUpsertWithoutStatsInput = {
+  update: Prisma.XOR<Prisma.DailyUpdateWithoutStatsInput, Prisma.DailyUncheckedUpdateWithoutStatsInput>
+  create: Prisma.XOR<Prisma.DailyCreateWithoutStatsInput, Prisma.DailyUncheckedCreateWithoutStatsInput>
+  where?: Prisma.DailyWhereInput
+}
+
+export type DailyUpdateToOneWithWhereWithoutStatsInput = {
+  where?: Prisma.DailyWhereInput
+  data: Prisma.XOR<Prisma.DailyUpdateWithoutStatsInput, Prisma.DailyUncheckedUpdateWithoutStatsInput>
+}
+
+export type DailyUpdateWithoutStatsInput = {
+  day?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
+  pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type DailyUncheckedUpdateWithoutStatsInput = {
+  day?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumDailyModeFieldUpdateOperationsInput | $Enums.DailyMode
+  pokemonId?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 
 
 export type DailySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -368,6 +438,7 @@ export type DailySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   date?: boolean
   mode?: boolean
   pokemonId?: boolean
+  stats?: boolean | Prisma.Daily$statsArgs<ExtArgs>
 }, ExtArgs["result"]["daily"]>
 
 export type DailySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -392,10 +463,17 @@ export type DailySelectScalar = {
 }
 
 export type DailyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"day" | "date" | "mode" | "pokemonId", ExtArgs["result"]["daily"]>
+export type DailyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  stats?: boolean | Prisma.Daily$statsArgs<ExtArgs>
+}
+export type DailyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type DailyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $DailyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Daily"
-  objects: {}
+  objects: {
+    stats: Prisma.$DailyStatsPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     day: number
     date: string
@@ -795,6 +873,7 @@ readonly fields: DailyFieldRefs;
  */
 export interface Prisma__DailyClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  stats<T extends Prisma.Daily$statsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Daily$statsArgs<ExtArgs>>): Prisma.Prisma__DailyStatsClient<runtime.Types.Result.GetResult<Prisma.$DailyStatsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -845,6 +924,10 @@ export type DailyFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
+  /**
    * Filter, which Daily to fetch.
    */
   where: Prisma.DailyWhereUniqueInput
@@ -863,6 +946,10 @@ export type DailyFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
+  /**
    * Filter, which Daily to fetch.
    */
   where: Prisma.DailyWhereUniqueInput
@@ -880,6 +967,10 @@ export type DailyFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Daily
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
   /**
    * Filter, which Daily to fetch.
    */
@@ -929,6 +1020,10 @@ export type DailyFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
+  /**
    * Filter, which Daily to fetch.
    */
   where?: Prisma.DailyWhereInput
@@ -976,6 +1071,10 @@ export type DailyFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Daily
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
   /**
    * Filter, which Dailies to fetch.
    */
@@ -1025,6 +1124,10 @@ export type DailyCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
+  /**
    * The data needed to create a Daily.
    */
   data: Prisma.XOR<Prisma.DailyCreateInput, Prisma.DailyUncheckedCreateInput>
@@ -1070,6 +1173,10 @@ export type DailyUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the Daily
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
   /**
    * The data needed to update a Daily.
    */
@@ -1137,6 +1244,10 @@ export type DailyUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
+  /**
    * The filter to search for the Daily to update in case it exists.
    */
   where: Prisma.DailyWhereUniqueInput
@@ -1163,6 +1274,10 @@ export type DailyDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
+  /**
    * Filter which Daily to delete.
    */
   where: Prisma.DailyWhereUniqueInput
@@ -1183,6 +1298,25 @@ export type DailyDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Daily.stats
+ */
+export type Daily$statsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyStats
+   */
+  select?: Prisma.DailyStatsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyStats
+   */
+  omit?: Prisma.DailyStatsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyStatsInclude<ExtArgs> | null
+  where?: Prisma.DailyStatsWhereInput
+}
+
+/**
  * Daily without action
  */
 export type DailyDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1194,4 +1328,8 @@ export type DailyDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Daily
    */
   omit?: Prisma.DailyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyInclude<ExtArgs> | null
 }
