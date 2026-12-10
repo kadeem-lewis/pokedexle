@@ -1,15 +1,31 @@
 "use client";
-import { useAtomValue } from "jotai";
-import { whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
+import { useEffect } from "react";
+import { useAtom, useAtomValue } from "jotai";
+import {
+  whosthatpokemonDailyAtom,
+  whosthatpokemonDayAtom,
+} from "@/atoms/DailyAtoms";
 import ImagePanel from "./ImagePanel";
 import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
 import { Skeleton } from "@/components/ui/Skeleton";
 
-export default function DailyGame() {
-  // undefined = loading, null = no puzzle cached, otherwise { puzzle, progress } from Dexie.
+type DailyGameProps = {
+  day?: number | null;
+};
+
+export default function DailyGame({ day = null }: DailyGameProps) {
+  const [currentDay, setCurrentDay] = useAtom(whosthatpokemonDayAtom);
   const daily = useAtomValue(whosthatpokemonDailyAtom);
 
-  if (daily === undefined) return <Skeleton className="h-48" />;
+  useEffect(() => {
+    setCurrentDay(day);
+    return () => setCurrentDay(null);
+  }, [day, setCurrentDay]);
+
+  // Until the atom points at the day this page asked for, don't show the previous puzzle.
+  if (currentDay !== day || daily === undefined) {
+    return <Skeleton className="h-48" />;
+  }
   if (daily === null) return <DailyUnavailable />;
 
   return <ImagePanel correctAnswerId={daily.puzzle.pokemonId} />;
