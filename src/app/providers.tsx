@@ -3,6 +3,7 @@ import React from "react";
 import { ThemeProvider } from "next-themes";
 import { Provider as JotaiProvider } from "jotai";
 import { DevTools } from "jotai-devtools";
+import "jotai-devtools/styles.css";
 import { TooltipProvider } from "@/components/ui/Tooltip";
 
 type ProviderProps = {

@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
 /*
  Semantic color variables
 

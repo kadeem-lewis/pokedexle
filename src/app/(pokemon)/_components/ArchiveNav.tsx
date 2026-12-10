@@ -1,0 +1,105 @@
+"use client";
+
+import type { ReactNode } from "react";
+import type { Route } from "next";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { format, parse } from "date-fns";
+import { useAtomValue } from "jotai";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import type { DailyMode } from "@/app/generated/prisma/enums";
+import { todayAtom } from "@/atoms/DailyAtoms";
+import { dailyAtomsByMode } from "@/atoms/GameAtoms";
+import { CnButton } from "@/components/ui/CnButton";
+import { Separator } from "@/components/ui/Separator";
+import { DATE_FORMAT } from "@/helpers/Date";
+import {
+  DAILY_MODE_LABELS,
+  isDailyMode,
+  useGameMode,
+} from "@/hooks/useGameMode";
+
+type NavArrowButtonProps = {
+  href: Route | null;
+  label: string;
+  icon: ReactNode;
+};
+
+function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
+  if (href === null) {
+    return (
+      <CnButton variant="outline" size="icon-sm" disabled aria-label={label}>
+        {icon}
+      </CnButton>
+    );
+  }
+
+  return (
+    <CnButton
+      variant="outline"
+      size="icon-sm"
+      nativeButton={false}
+      aria-label={label}
+      render={<Link href={href} />}
+    >
+      {icon}
+    </CnButton>
+  );
+}
+
+function DailyArchiveNav({ mode }: { mode: DailyMode }) {
+  const daily = useAtomValue(dailyAtomsByMode[mode]);
+  const today = useAtomValue(todayAtom);
+  const params = useParams<{ day?: string }>();
+
+  if (!daily) return null;
+  if (params.day !== undefined && daily.puzzle.day !== Number(params.day)) {
+    return null;
+  }
+
+  const formattedDate = format(
+    parse(daily.puzzle.date, DATE_FORMAT, new Date()),
+    "E d MMM",
+  );
+
+  const prevHref =
+    daily.prevDay !== null ? (`/${mode}/${daily.prevDay}` as Route) : null;
+
+  const nextHref =
+    daily.nextPuzzle === null
+      ? null
+      : daily.nextPuzzle.date === today
+        ? (`/${mode}` as Route)
+        : (`/${mode}/${daily.nextPuzzle.day}` as Route);
+
+  return (
+    <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-border bg-panel px-2 py-1.5 text-sm">
+      <NavArrowButton
+        href={prevHref}
+        label="Previous archive puzzle"
+        icon={<ChevronLeftIcon />}
+      />
+
+      <div className="flex items-center justify-center gap-2 font-medium">
+        <span>
+          {DAILY_MODE_LABELS[mode]} #{daily.puzzle.day}
+        </span>
+        <Separator orientation="vertical" className="h-4 self-center" />
+        <span className="text-muted-foreground">{formattedDate}</span>
+      </div>
+
+      <NavArrowButton
+        href={nextHref}
+        label="Next archive puzzle"
+        icon={<ChevronRightIcon />}
+      />
+    </div>
+  );
+}
+
+export default function ArchiveNav() {
+  const { mode } = useGameMode();
+  if (!isDailyMode(mode)) return null;
+
+  return <DailyArchiveNav mode={mode} />;
+}

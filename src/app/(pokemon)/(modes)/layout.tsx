@@ -1,5 +1,6 @@
 import React from "react";
 import ModeSwitch from "../_components/ModeSwitch";
+import ArchiveNav from "../_components/ArchiveNav";
 import Attempts from "../_components/Attempts";
 import GameWrapper from "../_components/GameWrapper";
 
@@ -11,6 +12,7 @@ export default function ModesLayout({ children }: ModesLayoutProps) {
   return (
     <>
       <ModeSwitch />
+      <ArchiveNav />
       <Attempts />
       <GameWrapper>{children}</GameWrapper>
     </>
