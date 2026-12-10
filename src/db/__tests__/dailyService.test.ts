@@ -8,6 +8,7 @@ import {
   fetchDailyByDay,
   fetchDailyForMode,
   recordDailyGuess,
+  submitDailyStats,
   syncDailies,
 } from "../dailyService";
 
@@ -210,14 +211,16 @@ describe("dailyService", () => {
       (await fetchDailyForMode("classic", "2026-12-08"))?.progress,
     ).toBeUndefined();
 
-    await expect(
-      recordDailyGuess({
-        mode: "classic",
-        date: "2026-12-08",
-        guessedId: MOCK_IDS[1],
-        currentDate: "2026-12-08",
-      }),
-    ).resolves.toBeUndefined();
+    const firstResult = await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-08",
+      guessedId: MOCK_IDS[1],
+      currentDate: "2026-12-08",
+    });
+    expect(firstResult).toMatchObject({
+      recorded: true,
+      completedNow: false,
+    });
 
     expect(
       (await fetchDailyForMode("classic", "2026-12-08"))?.progress,
@@ -232,22 +235,27 @@ describe("dailyService", () => {
     });
 
     // Duplicate guess is ignored
-    await recordDailyGuess({
+    const duplicateResult = await recordDailyGuess({
       mode: "classic",
       date: "2026-12-08",
       guessedId: MOCK_IDS[1],
       currentDate: "2026-12-08",
     });
+    expect(duplicateResult).toEqual({ recorded: false, completedNow: false });
     expect(
       (await fetchDailyForMode("classic", "2026-12-08"))?.progress?.guessedIds,
     ).toEqual([MOCK_IDS[1]]);
 
     // Winning guess keeps attempts from decrementing further and marks WON
-    await recordDailyGuess({
+    const winResult = await recordDailyGuess({
       mode: "classic",
       date: "2026-12-08",
       guessedId: MOCK_IDS[0],
       currentDate: "2026-12-08",
+    });
+    expect(winResult).toMatchObject({
+      recorded: true,
+      completedNow: true,
     });
 
     const afterWin = (await fetchDailyForMode("classic", "2026-12-08"))
@@ -260,12 +268,13 @@ describe("dailyService", () => {
     expect(afterWin?.completedAt).toEqual(expect.any(String));
 
     // Subsequent guesses after WON are ignored
-    await recordDailyGuess({
+    const postWinResult = await recordDailyGuess({
       mode: "classic",
       date: "2026-12-08",
       guessedId: MOCK_IDS[2],
       currentDate: "2026-12-08",
     });
+    expect(postWinResult).toEqual({ recorded: false, completedNow: false });
     expect(
       await db.progress
         .where("[date+mode]")
@@ -483,5 +492,62 @@ describe("dailyService", () => {
         completed: true,
       },
     ]);
+  });
+
+  it("submitDailyStats submits once, stamps submittedAt in Dexie, and skips duplicate calls", async () => {
+    await db.dailies.put({
+      day: 4,
+      date: "2026-12-08",
+      mode: "classic",
+      pokemonId: MOCK_IDS[0],
+    });
+
+    const { entry } = await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-08",
+      guessedId: MOCK_IDS[0],
+      currentDate: "2026-12-08",
+    });
+    expect(entry).toBeDefined();
+
+    const serverSummary = {
+      day: 4,
+      mode: "classic",
+      plays: 1,
+      wins: 1,
+      losses: 0,
+      winRate: 100,
+      averageGuesses: 1,
+      guesses: { "1": 1, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, x: 0 },
+    };
+
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify(serverSummary), { status: 200 }),
+      );
+    vi.stubGlobal("fetch", mockFetch);
+
+    const result = await submitDailyStats(entry!);
+    expect(result).toEqual(serverSummary);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(mockFetch).toHaveBeenCalledWith("/api/daily-stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        day: 4,
+        mode: "classic",
+        won: true,
+        guesses: 1,
+      }),
+    });
+
+    const updatedProgress = await db.progress.get([4, "classic"]);
+    expect(updatedProgress?.submittedAt).toEqual(expect.any(String));
+
+    // Calling again with the stamped entry is a no-op
+    const secondResult = await submitDailyStats(updatedProgress!);
+    expect(secondResult).toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });

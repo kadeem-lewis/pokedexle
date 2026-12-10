@@ -26,6 +26,7 @@ export type ProgressEntry = {
   attempts: number;
   state: PersistedGameStatus;
   completedAt?: string;
+  submittedAt?: string;
   countsTowardDailyStats: boolean;
 };
 

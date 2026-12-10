@@ -4,6 +4,7 @@ import { useSetAtom } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import { newGameAtom } from "@/atoms/GameAtoms";
 import Countdown from "../Countdown";
+import DailyGuessDistribution from "../DailyGuessDistribution";
 import Share from "../Share";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
@@ -40,6 +41,7 @@ export default function GameOverContent({ children }: GameOverContentProps) {
         </div>
       ) : (
         <>
+          <DailyGuessDistribution />
           <p className="text-2xl">New Game in:</p>
           <Countdown />
         </>
