@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import DailyGame from "./_components/DailyGame";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Who's That Pokémon",
   description: "Guess the Pokémon based on the image",
 };
 
-export default async function WhosThatPokemon() {
+export default function WhosThatPokemon() {
   return <DailyGame />;
 }
