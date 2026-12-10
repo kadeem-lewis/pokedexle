@@ -7,6 +7,7 @@ import { pokemonDs, roboto } from "./fonts";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DailySync from "@/components/DailySync";
+import StreakSync from "@/components/StreakSync";
 
 //add an icon and also set a favicon if thats different
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({
       <body>
         <DailySync />
         <Providers>
+          <StreakSync />
           <div className="mx-auto flex min-h-screen flex-col items-center justify-between gap-y-2 overflow-y-hidden">
             <Navbar />
             <main className="w-full max-w-md grow px-4 text-2xl">
