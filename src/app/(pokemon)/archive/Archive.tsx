@@ -5,13 +5,13 @@ import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAtom, useAtomValue } from "jotai";
 import Fuse from "fuse.js";
-import { CheckIcon, SearchIcon, XIcon } from "lucide-react";
-import type { DailyMode } from "@/app/generated/prisma/enums";
+import { CheckIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react";
 import {
   archiveAtom,
   archiveModeAtom,
   parseArchiveMode,
 } from "@/atoms/ArchiveAtoms";
+import { CnButton } from "@/components/ui/CnButton";
 import {
   InputGroup,
   InputGroupAddon,
@@ -36,14 +36,9 @@ import {
 } from "@/components/ui/Table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { DAILY_MODES } from "@/db/dailyService";
-import { isDailyMode } from "@/hooks/useGameMode";
+import { DAILY_MODE_LABELS, isDailyMode } from "@/hooks/useGameMode";
 
 type SortOrder = "newest" | "oldest";
-
-const MODE_LABELS: Record<DailyMode, string> = {
-  classic: "Classic",
-  whosthatpokemon: "Who's That Pokémon?",
-};
 
 const SORT_LABELS: Record<SortOrder, string> = {
   newest: "Newest",
@@ -107,11 +102,23 @@ export default function Archive() {
     );
   }, [archive, fuse, query, sortOrder]);
 
+  const uncompletedItems = useMemo(
+    () => (archive ?? []).filter((item) => !item.completed),
+    [archive],
+  );
+
   const isLoading =
     archive === undefined || (archive.length > 0 && archive[0].mode !== mode);
 
   const navigateToDay = (day: number) => {
     router.push(`/${mode}/${day}` as Route);
+  };
+
+  const handlePlayRandom = () => {
+    if (uncompletedItems.length === 0) return;
+    const randomItem =
+      uncompletedItems[Math.floor(Math.random() * uncompletedItems.length)];
+    navigateToDay(randomItem.day);
   };
 
   return (
@@ -124,7 +131,7 @@ export default function Archive() {
         <TabsList>
           {DAILY_MODES.map((dailyMode) => (
             <TabsTrigger key={dailyMode} value={dailyMode}>
-              {MODE_LABELS[dailyMode]}
+              {DAILY_MODE_LABELS[dailyMode]}
             </TabsTrigger>
           ))}
         </TabsList>
@@ -226,6 +233,17 @@ export default function Archive() {
                   </TableBody>
                 </Table>
               </div>
+            )}
+            {!isLoading && archive.length > 0 && (
+              <CnButton
+                variant="outline"
+                className="mt-3 w-full cursor-pointer bg-panel"
+                disabled={uncompletedItems.length === 0}
+                onClick={handlePlayRandom}
+              >
+                <ShuffleIcon />
+                Random
+              </CnButton>
             )}
           </TabsContent>
         ))}

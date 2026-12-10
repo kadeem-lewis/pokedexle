@@ -135,7 +135,9 @@ describe("Archive", () => {
 
     // Switch sort to Oldest while search filter is active
     fireEvent.click(screen.getByLabelText("Sort archive"));
-    fireEvent.click(await screen.findByRole("option", { name: "Oldest" }));
+    const oldestOption = await screen.findByRole("option", { name: "Oldest" });
+    fireEvent.pointerDown(oldestOption);
+    fireEvent.click(oldestOption);
 
     await waitFor(() => {
       const rows = screen.getAllByRole("link");
@@ -169,5 +171,44 @@ describe("Archive", () => {
     fireEvent.click(row);
 
     expect(mockPush).toHaveBeenCalledWith("/classic/7");
+  });
+
+  it("navigates to a random uncompleted puzzle and disables when all are completed", async () => {
+    await db.dailies.bulkPut([
+      { day: 1, date: "2026-11-06", mode: "classic", pokemonId: MOCK_IDS[0] },
+      { day: 2, date: "2026-12-07", mode: "classic", pokemonId: MOCK_IDS[1] },
+    ]);
+    await recordDailyGuess({
+      mode: "classic",
+      date: "2026-11-06",
+      guessedId: MOCK_IDS[0],
+      currentDate: TODAY,
+    });
+
+    renderArchive();
+
+    const randomButton = await screen.findByRole("button", {
+      name: "Play Random Uncompleted",
+    });
+    expect(randomButton.hasAttribute("disabled")).toBe(false);
+
+    fireEvent.click(randomButton);
+    expect(mockPush).toHaveBeenCalledWith("/classic/2");
+
+    // Complete the remaining puzzle; button should become disabled via liveQuery.
+    await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-07",
+      guessedId: MOCK_IDS[1],
+      currentDate: TODAY,
+    });
+
+    await waitFor(() => {
+      expect(
+        screen
+          .getByRole("button", { name: "Play Random Uncompleted" })
+          .hasAttribute("disabled"),
+      ).toBe(true);
+    });
   });
 });
