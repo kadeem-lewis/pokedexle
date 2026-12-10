@@ -5,6 +5,10 @@ import { defaultAttempts } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
 import { getLocalDateString } from "@/helpers/Date";
 import {
+  dailyStatsSummarySchema,
+  type DailyStatsSummary,
+} from "@/lib/dailyStats";
+import {
   db,
   GameStatus,
   type DailyEntry,
@@ -211,6 +215,12 @@ export function evaluateDailyStatus(
   return GameStatus.ACTIVE;
 }
 
+export type RecordDailyGuessResult = {
+  recorded: boolean;
+  completedNow: boolean;
+  entry?: ProgressEntry;
+};
+
 /**
  * Record a guess for a daily puzzle, initializing its `progress` entry on the first guess.
  * No-ops when the puzzle is missing, the game is already over, or the guess is a duplicate.
@@ -225,21 +235,21 @@ export async function recordDailyGuess({
   date: string;
   guessedId: number;
   currentDate?: string;
-}): Promise<void> {
+}): Promise<RecordDailyGuessResult> {
   return db.transaction("rw", db.dailies, db.progress, async () => {
     const [puzzle, existing] = await Promise.all([
       db.dailies.where("[date+mode]").equals([date, mode]).first(),
       db.progress.where("[date+mode]").equals([date, mode]).first(),
     ]);
 
-    if (!puzzle) return;
+    if (!puzzle) return { recorded: false, completedNow: false };
     if (
       existing &&
       (existing.state === GameStatus.WON ||
         existing.state === GameStatus.LOST ||
         existing.guessedIds.includes(guessedId))
     ) {
-      return;
+      return { recorded: false, completedNow: false };
     }
 
     const base: ProgressEntry = existing ?? {
@@ -258,17 +268,86 @@ export async function recordDailyGuess({
       ? Math.max(0, base.attempts - 1)
       : base.attempts;
     const nextState = evaluateDailyStatus(nextGuessedIds, puzzle.pokemonId);
+    const completedNow = nextState !== GameStatus.ACTIVE;
 
     const entry: ProgressEntry = {
       ...base,
       guessedIds: nextGuessedIds,
       attempts: nextAttempts,
       state: nextState,
-      ...(nextState !== GameStatus.ACTIVE
-        ? { completedAt: new Date().toISOString() }
-        : {}),
+      ...(completedNow ? { completedAt: new Date().toISOString() } : {}),
     };
 
     await db.progress.put(entry);
+    return { recorded: true, completedNow, entry };
   });
+}
+
+/**
+ * Stamp `submittedAt` on a completed daily progress entry so it is never submitted twice.
+ */
+export async function markDailyProgressSubmitted(
+  day: number,
+  mode: DailyMode,
+  submittedAt: string = new Date().toISOString(),
+): Promise<void> {
+  return db.transaction("rw", db.progress, async () => {
+    const existing = await db.progress.get([day, mode]);
+    if (!existing || existing.submittedAt) return;
+    await db.progress.put({ ...existing, submittedAt });
+  });
+}
+
+/**
+ * Fetch aggregated community stats for `(mode, day)` from the server.
+ */
+export async function fetchDailyStats(
+  mode: DailyMode,
+  day: number,
+  signal?: AbortSignal,
+): Promise<DailyStatsSummary> {
+  const params = new URLSearchParams({ mode, day: String(day) });
+  const response = await fetch(`/api/daily-stats?${params.toString()}`, {
+    signal,
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to fetch daily stats (${response.status})`);
+  }
+  const raw: unknown = await response.json();
+  return dailyStatsSummarySchema.parse(raw);
+}
+
+/**
+ * Submit a completed daily or archive game result once and stamp `submittedAt` in Dexie.
+ * Returns updated community stats from the server, or `null` if skipped.
+ */
+export async function submitDailyStats(
+  entry: ProgressEntry,
+): Promise<DailyStatsSummary | null> {
+  if (entry.state === GameStatus.ACTIVE || entry.submittedAt) {
+    return null;
+  }
+
+  const won = entry.state === GameStatus.WON;
+  const guesses = won ? entry.guessedIds.length : null;
+
+  const response = await fetch("/api/daily-stats", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      day: entry.day,
+      mode: entry.mode,
+      won,
+      guesses,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to submit daily stats (${response.status})`);
+  }
+
+  const raw: unknown = await response.json();
+  const summary = dailyStatsSummarySchema.parse(raw);
+  await markDailyProgressSubmitted(entry.day, entry.mode);
+  return summary;
 }

@@ -5,6 +5,7 @@ import { pokemonIds } from "@/constants/pokedex";
 import { GameMode, isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
+import { submitDailyStatsAtom } from "./DailyStatsAtoms";
 
 export type Pokemon = {
   id: number;
@@ -158,7 +159,14 @@ export const addGuessedItemAtom = atom(
     const puzzle = get(dailyAtomsByMode[mode])?.puzzle;
     if (!puzzle) return;
     try {
-      await recordDailyGuess({ mode, date: puzzle.date, guessedId: newItemId });
+      const result = await recordDailyGuess({
+        mode,
+        date: puzzle.date,
+        guessedId: newItemId,
+      });
+      if (result.completedNow && result.entry) {
+        await set(submitDailyStatsAtom, result.entry);
+      }
     } catch (error) {
       console.error("Failed to record daily guess", error);
     }
