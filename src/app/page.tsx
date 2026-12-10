@@ -1,4 +1,5 @@
 import LinkCard from "@/components/ui/LinkCard";
+import TotalPlaysItem from "@/components/TotalPlaysItem";
 const NAV_LINKS = [
   {
     title: "Classic",
@@ -19,6 +20,7 @@ export default function Home() {
       <h2 className="border-opacity-75 bg-opacity-75 border-y-8 border-double border-y-primary-accent bg-primary-accent bg-clip-padding py-2 text-center font-pokemon-ds text-3xl">
         Test your Pokémon Knowledge
       </h2>
+      <TotalPlaysItem />
       {NAV_LINKS.map((link) => (
         <LinkCard
           title={link.title}
