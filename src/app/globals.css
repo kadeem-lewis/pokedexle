@@ -22,9 +22,6 @@
  - (4) hover state for bg-panel
  - (5) active state for bg-panel
  - border: border and separator color for elements (6 or 7)
- - focus: border color for focused elements (8)
- - fg-disabled: Text color for disabled elements (10)
- - fg-muted: Text color for muted elements like placeholder text, description text, etc. (11)
  - fg: Text color for normal text (12)
  - primary: Mainly color of buttons
  - primary-fg: Text using primary color
@@ -38,30 +35,15 @@
 :root {
   --primary: 231, 5%, 50%; /* #787A85 */
   --primary-accent: 253, 47%, 36%; /* #423086 */
-  --primary-hover: 230, 5%, 45%; /* #6E707A */
   --primary-accent-hover: 251, 40%, 43%; /* #52429A */
   --fg: 230, 9%, 13%; /* #1E1F24 */
-  --fg-muted: 234.5, 7.7%, 72%; /* #B2B3BD */
-  --fg-muted-accent: 251, 43%, 45%; /* #5542A6 */
-  --fg-accent: 256, 59%, 28%; /* #341E73 */
-  --fg-disabled: 230.8, 5.1%, 50%; /* #797B86 */
-  --fg-disabled-accent: 251, 40%, 43%; /* #52429A */
   --canvas: 225, 6.7%, 88.2%; /* #dfe0e3 */
-  --canvas-accent: 242.7, 52.4%, 91.8%; /* #e0dff5 */
-  --canvas-muted: 220, 7.3%, 92%; /* #e9eaec */
   --canvas-accent-muted: 240, 25.7%, 93.1%; /* #e9e9f2 */
   --panel: 240, 3%, 93.5%; /* #eeeeef */
-  --panel-accent: 240, 13.3%, 94.1%; /* #EEEEF2 */
-  --panel-hover: 228, 6.5%, 84.9%; /* #D6D7DB */
-  --panel-accent-hover: 241.7, 68.6%, 90%; /* #D5D4F7 */
   --panel-active: 231, 8%, 82%; /* #CECFD5 */
   --panel-accent-active: 244, 75%, 87%; /* #C9C6F7 */
   --border: 231, 7%, 79%; /* #C6C7CD */
   --border-accent: 245, 76%, 84%; /* #BBB6F5 */
-  --border-interactive: 228, 8%, 75%; /* #B9BBC3 */
-  --border-accent-interactive: 246, 76%, 79%; /* #A8A0F2 */
-  --focus: 231, 8%, 67%; /* #A5A7B2 */
-  --focus-accent: 248, 76%, 72%; /* #9283EE */
 
   /* Shadcn styles */
   --background: oklch(1 0 0);
@@ -144,38 +126,19 @@
   --fairy-200: #ee99ac;
   --fairy-300: #9b6470;
 }
-/* 
-  primary color: #423086,
-  background: #121212,
-  */
+
 .dark {
   --primary: 231, 6%, 45%; /* #6C6E79 */
   --primary-accent: 253.1, 67.6%, 58.8%; /* #6e4fdd */
-  --primary-hover: 230.8, 5.1%, 50%; /* #797B86 */
   --primary-accent-hover: 252, 46%, 51%; /* #6049BC */
   --fg: 240, 6.2%, 93.7%; /* #eeeef0 */
-  --fg-accent: 245, 100%, 93%; /* #E0DDFF */
-  --fg-muted: 234.5, 7.7%, 72%; /* #B2B3BD */
-  --fg-accent-muted: 250, 100%, 82%; /* #B3A4FF */
-  --fg-accent-disabled: 252, 46%, 51%; /* #6049BC */
-  --fg-disabled: 230.8, 5.1%, 50%; /* #797B86 */
   --canvas: 240, 5.3%, 7.5%; /* #121214 */
-  --canvas-accent: 244.3, 30.4%, 9%; /* #11101e */
-  --canvas-muted: 240, 3.8%, 10.2%; /* #19191B */
-  --canvas-muted: 240, 3.8%, 10.2%; /* #19191b */
   --canvas-accent-muted: 246.3, 31.1%, 12%; /* #171528 */
   --panel: 225, 5.6%, 14.1%; /* #222326 */
-  --panel-accent: 251.3, 45.3%, 20.8%; /* #261d4d */
-  --panel-hover: 228, 5.7%, 17.1%; /* #292a2e */
-  --panel-accent-hover: 254.2, 54.3%, 27.5%; /* #32206C */
   --panel-active: 230, 5.9%, 20%; /* #303136 */
   --panel-accent-active: 253, 50.3%, 32.4%; /* #3B297C */
   --border: 231.4, 5.8%, 23.7%; /* #393A40 */
   --border-accent: 251.9, 45.3%, 37.3%; /* #45348a */
-  --border-interactive: 226.7, 6%, 29.2%; /* #46484f */
-  --border-accent-interactive: 251.4, 42.2%, 44.1%; /* #5341A0 */
-  --focus: 234.5, 5.5%, 39.4%; /* #5f606a */
-  --focus-accent: 252, 48.1%, 53.1%; /* #654EC1 */
 
   /* Shadcn styles */
   --background: oklch(0.147 0.004 49.3);
@@ -208,28 +171,15 @@
   --font-roboto: var(--font-roboto);
   --color-primary: hsl(var(--primary));
   --color-primary-accent: hsl(var(--primary-accent));
-  --color-primary-hover: hsl(var(--primary-hover));
   --color-primary-accent-hover: hsl(var(--primary-accent-hover));
   --color-fg: hsl(var(--fg));
-  --color-fg-accent: hsl(var(--fg-accent));
   --color-canvas: hsl(var(--canvas));
-  --color-canvas-accent: hsl(var(--canvas-accent));
-  --color-fg-muted: hsl(var(--fg-muted));
-  --color-fg-disabled: hsl(var(--fg-disabled));
-  --color-canvas-muted: hsl(var(--canvas-muted));
   --color-canvas-accent-muted: hsl(var(--canvas-accent-muted));
   --color-panel: hsl(var(--panel));
-  --color-panel-accent: hsl(var(--panel-accent));
-  --color-panel-hover: hsl(var(--panel-hover));
-  --color-panel-accent-hover: hsl(var(--panel-accent-hover));
   --color-panel-active: hsl(var(--panel-active));
   --color-panel-accent-active: hsl(var(--panel-accent-active));
   --color-border: hsl(var(--border));
   --color-border-accent: hsl(var(--border-accent));
-  --color-border-interactive: hsl(var(--border-interactive));
-  --color-border-accent-interactive: hsl(var(--border-accent-interactive));
-  --color-focus: hsl(var(--focus));
-  --color-focus-accent: hsl(var(--focus-accent));
 
   /* Shadcn UI */
   --color-chart-5: var(--chart-5);
@@ -323,8 +273,6 @@
 
 @layer base {
   body {
-    --c1: #444cf7;
-    --c2: #e5e5f7;
     @apply bg-canvas text-fg;
     background-image:
       linear-gradient(hsl(var(--border-accent)) 1px, transparent 1px),
