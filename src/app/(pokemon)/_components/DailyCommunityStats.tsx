@@ -12,6 +12,7 @@ import {
 import { dailyAtomsByMode } from "@/atoms/GameAtoms";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
+import { Separator } from "@/components/ui/Separator";
 
 function DailyCommunityStatsContent({ mode }: { mode: DailyMode }) {
   const daily = useAtomValue(dailyAtomsByMode[mode]);
@@ -43,15 +44,18 @@ function DailyCommunityStatsContent({ mode }: { mode: DailyMode }) {
 
   return (
     <div
-      className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-border bg-panel px-3 py-1.5 text-sm"
+      className="mt-2 flex items-center justify-center gap-2 text-sm"
       aria-label="Community daily stats"
     >
       <span>
-        <span className="font-semibold">{stats.wins}</span>
-        {" / "}
-        <span>{stats.plays}</span>
-        {" solved"}
+        <p>
+          <span className="font-semibold text-primary">{stats.wins}</span>
+          &nbsp;of&nbsp;
+          <span className="font-semibold text-primary">{stats.plays}</span>{" "}
+          trainers solved
+        </p>
       </span>
+      <Separator orientation="vertical" />
       <span className="text-muted-foreground">
         Avg guesses:{" "}
         <span className="font-semibold text-foreground">
