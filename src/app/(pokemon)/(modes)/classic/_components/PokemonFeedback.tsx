@@ -39,9 +39,9 @@ export default function PokemonFeedback({
             {HEADINGS.map((heading) => (
               <div
                 key={heading}
-                className="basis-1/6 text-center font-pokemon-ds font-medium uppercase"
+                className="relative basis-1/6 text-center font-pokemon-ds font-medium uppercase before:absolute before:inset-0 before:my-auto before:h-3 before:rounded-md before:border before:border-border before:bg-border"
               >
-                {heading}
+                <span className="text-shadow relative">{heading}</span>
               </div>
             ))}
             {feedbackStatements}
