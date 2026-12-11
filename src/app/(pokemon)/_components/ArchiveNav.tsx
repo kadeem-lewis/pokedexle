@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { format, parse } from "date-fns";
 import { useAtomValue } from "jotai";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/icons";
 import type { DailyMode } from "@/app/generated/prisma/enums";
 import { todayAtom } from "@/atoms/DailyAtoms";
 import { dailyAtomsByMode } from "@/atoms/GameAtoms";
@@ -28,7 +28,7 @@ type NavArrowButtonProps = {
 function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
   if (href === null) {
     return (
-      <CnButton variant="outline" size="icon-sm" disabled aria-label={label}>
+      <CnButton variant="ghost" size="icon-sm" disabled aria-label={label}>
         {icon}
       </CnButton>
     );
@@ -36,7 +36,7 @@ function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
 
   return (
     <CnButton
-      variant="outline"
+      variant="ghost"
       size="icon-sm"
       nativeButton={false}
       aria-label={label}
@@ -59,7 +59,7 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
 
   const formattedDate = format(
     parse(daily.puzzle.date, DATE_FORMAT, new Date()),
-    "E d MMM",
+    "MMM. d, yyyy",
   );
 
   const prevHref =
@@ -77,10 +77,10 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
       <NavArrowButton
         href={prevHref}
         label="Previous archive puzzle"
-        icon={<ChevronLeftIcon />}
+        icon={<ChevronLeft className="size-8" />}
       />
 
-      <div className="flex items-center justify-center gap-2 font-medium">
+      <div className="flex items-center justify-center gap-2 font-pokemon-ds text-2xl font-medium">
         <span>
           {DAILY_MODE_LABELS[mode]} #{daily.puzzle.day}
         </span>
@@ -91,7 +91,7 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
       <NavArrowButton
         href={nextHref}
         label="Next archive puzzle"
-        icon={<ChevronRightIcon />}
+        icon={<ChevronRight className="size-8" />}
       />
     </div>
   );
