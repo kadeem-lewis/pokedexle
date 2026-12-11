@@ -2,12 +2,14 @@
 
 import * as React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
-import { cn } from "tailwind-variants";
-import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
+import { cn, type VariantProps } from "tailwind-variants";
+import { CheckIcon, XIcon } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 
 import { CnButton } from "@/components/ui/CnButton";
 import {
   InputGroup,
+  inputGroupVariants,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
@@ -31,7 +33,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+      <ChevronDown className="pointer-events-none size-8 text-muted-foreground" />
     </ComboboxPrimitive.Trigger>
   );
 }
@@ -57,13 +59,15 @@ function ComboboxInput({
   disabled = false,
   showTrigger = true,
   showClear = false,
+  variant = "default",
   ...props
-}: ComboboxPrimitive.Input.Props & {
-  showTrigger?: boolean;
-  showClear?: boolean;
-}) {
+}: ComboboxPrimitive.Input.Props &
+  VariantProps<typeof inputGroupVariants> & {
+    showTrigger?: boolean;
+    showClear?: boolean;
+  }) {
   return (
-    <InputGroup className={cn("w-auto", className)}>
+    <InputGroup variant={variant} className={cn("w-auto", className)}>
       <ComboboxPrimitive.Input
         render={<InputGroupInput disabled={disabled} />}
         {...props}
