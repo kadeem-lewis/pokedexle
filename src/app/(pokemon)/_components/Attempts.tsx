@@ -27,7 +27,7 @@ export default function Attempts() {
               <Image
                 width={24}
                 height={24}
-                src="./svgs/pokeball.svg"
+                src="/svgs/pokeball.svg"
                 alt="Pokeball Icon"
                 className={index + 1 > attempts ? "grayscale" : ""}
               />
