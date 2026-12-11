@@ -179,7 +179,7 @@ export default function StatsRange({
   }
 
   return (
-    <div className="my-4 flex flex-wrap justify-between gap-3 text-center text-2xl">
+    <div className="my-4 flex flex-wrap justify-between gap-3 text-center font-pokemon-ds text-2xl">
       <div className="grow space-x-2">
         <span className="font-semibold">Gen:</span>
         <span>{displayGenerationRange(generationRange)}</span>
