@@ -4,11 +4,12 @@ import { ComponentProps } from "react";
 
 const tile = tv(
   {
-    base: "text-shadow z-0 basis-1/6 rounded-md border-2 border-primary font-pokemon-ds text-white shadow-inner",
+    base: "text-shadow z-0 min-h-20 basis-1/6 rounded-md border-2 border-primary font-pokemon-ds text-white shadow-inner",
     variants: {
       status: {
         correct: "bg-green-500",
         incorrect: "bg-opacity-50 bg-red-700",
+        neutral: "bg-card",
       },
       difference: {
         higher: "arrow-up",
