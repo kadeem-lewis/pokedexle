@@ -63,7 +63,7 @@ export default function PokemonSearch() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="my-4 flex items-center gap-2">
+      <form onSubmit={handleSubmit} className="flex items-center gap-4">
         <Combobox
           items={filteredItems}
           filter={null}
