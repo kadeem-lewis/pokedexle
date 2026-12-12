@@ -37,7 +37,7 @@ function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
   return (
     <CnButton
       variant="ghost"
-      size="icon-sm"
+      size="icon-lg"
       nativeButton={false}
       aria-label={label}
       render={<Link href={href} />}
@@ -92,25 +92,23 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
   const { prevHref, nextHref } = getArchiveNavHrefs(daily, mode, today);
 
   return (
-    <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-border bg-panel px-2 py-1.5 text-sm">
+    <div className="flex items-center gap-1">
       <NavArrowButton
         href={prevHref}
         label="Previous archive puzzle"
-        icon={<ChevronLeft className="size-8" />}
+        icon={<ChevronLeft className="size-10 stroke-white text-purple-500" />}
       />
-
-      <div className="flex items-center justify-center gap-2 font-pokemon-ds text-2xl font-medium">
+      <div className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-panel px-2 py-1.5 font-pokemon-ds text-2xl font-medium">
         <span>
           {DAILY_MODE_LABELS[mode]} #{daily.puzzle.day}
         </span>
         <Separator orientation="vertical" className="h-4 self-center" />
         <span className="text-muted-foreground">{formattedDate}</span>
       </div>
-
       <NavArrowButton
         href={nextHref}
         label="Next archive puzzle"
-        icon={<ChevronRight className="size-8" />}
+        icon={<ChevronRight className="size-10 stroke-white text-purple-500" />}
       />
     </div>
   );
