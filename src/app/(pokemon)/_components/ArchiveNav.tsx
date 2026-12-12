@@ -47,6 +47,33 @@ function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
   );
 }
 
+type ArchiveNavTarget = {
+  prevDay: number | null;
+  nextPuzzle: { day: number; date: string } | null;
+};
+
+/**
+ * Resolves previous/next archive routes for a daily puzzle, linking the next
+ * puzzle to `/${mode}` when it falls on `today`.
+ */
+export function getArchiveNavHrefs(
+  daily: ArchiveNavTarget,
+  mode: DailyMode,
+  today: string | null,
+): { prevHref: Route | null; nextHref: Route | null } {
+  const prevHref =
+    daily.prevDay !== null ? (`/${mode}/${daily.prevDay}` as Route) : null;
+
+  const nextHref =
+    daily.nextPuzzle === null
+      ? null
+      : daily.nextPuzzle.date === today
+        ? (`/${mode}` as Route)
+        : (`/${mode}/${daily.nextPuzzle.day}` as Route);
+
+  return { prevHref, nextHref };
+}
+
 function DailyArchiveNav({ mode }: { mode: DailyMode }) {
   const daily = useAtomValue(dailyAtomsByMode[mode]);
   const today = useAtomValue(todayAtom);
@@ -62,15 +89,7 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
     "MMM. d, yyyy",
   );
 
-  const prevHref =
-    daily.prevDay !== null ? (`/${mode}/${daily.prevDay}` as Route) : null;
-
-  const nextHref =
-    daily.nextPuzzle === null
-      ? null
-      : daily.nextPuzzle.date === today
-        ? (`/${mode}` as Route)
-        : (`/${mode}/${daily.nextPuzzle.day}` as Route);
+  const { prevHref, nextHref } = getArchiveNavHrefs(daily, mode, today);
 
   return (
     <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-border bg-panel px-2 py-1.5 text-sm">
