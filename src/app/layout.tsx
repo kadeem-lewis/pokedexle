@@ -1,4 +1,5 @@
 import "./globals.css";
+import SiteBackground from "@/components/SiteBackground";
 import Script from "next/script";
 import type { Metadata } from "next";
 import { cn } from "tailwind-variants";
@@ -45,6 +46,7 @@ export default function RootLayout({
         data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
       />
       <body>
+        <SiteBackground />
         <DailySync />
         <Providers>
           <StreakSync />
