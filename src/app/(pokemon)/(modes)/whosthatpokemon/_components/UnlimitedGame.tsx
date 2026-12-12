@@ -8,9 +8,14 @@ import {
   initUnlimitedGameAtom,
 } from "@/atoms/GameAtoms";
 import { pokemonMap } from "@/constants/pokedex";
+import { useGameState } from "@/hooks/useGameState";
+import Attempts from "@/app/(pokemon)/_components/Attempts";
+import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
+import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
 
 export default function UnlimitedGame() {
   const { solution } = useAtomValue(whosthatpokemonUnlimitedAtom);
+  const { isGameOver } = useGameState();
 
   const initUnlimitedGame = useSetAtom(initUnlimitedGameAtom);
 
@@ -34,5 +39,12 @@ export default function UnlimitedGame() {
     initUnlimitedGame("whosthatpokemonUnlimited", challengeId);
   }, [searchParams, initUnlimitedGame]);
 
-  return solution !== null ? <ImagePanel correctAnswerId={solution} /> : null;
+  return solution !== null ? (
+    <div className="flex flex-col gap-2">
+      <Attempts />
+      <ImagePanel correctAnswerId={solution} />
+      {!isGameOver && <PokemonSearch />}
+      <PokemonTypes />
+    </div>
+  ) : null;
 }

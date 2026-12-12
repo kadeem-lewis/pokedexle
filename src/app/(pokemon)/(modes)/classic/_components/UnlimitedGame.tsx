@@ -2,12 +2,17 @@
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useGameState } from "@/hooks/useGameState";
 import { classicUnlimitedAtom, initUnlimitedGameAtom } from "@/atoms/GameAtoms";
-import PokemonFeedback from "./PokemonFeedback";
 import { pokemonMap } from "@/constants/pokedex";
+import Attempts from "@/app/(pokemon)/_components/Attempts";
+import PokemonFeedback from "./PokemonFeedback";
+import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
+import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
 
 export default function UnlimitedGame() {
   const { solution } = useAtomValue(classicUnlimitedAtom);
+  const { isGameOver } = useGameState();
 
   const initUnlimitedGame = useSetAtom(initUnlimitedGameAtom);
 
@@ -32,6 +37,11 @@ export default function UnlimitedGame() {
   }, [searchParams, initUnlimitedGame]);
 
   return solution !== null ? (
-    <PokemonFeedback correctAnswerId={solution} />
+    <div className="flex flex-col gap-2">
+      <Attempts />
+      <PokemonFeedback correctAnswerId={solution} />
+      {!isGameOver && <PokemonSearch />}
+      <PokemonTypes />
+    </div>
   ) : null;
 }
