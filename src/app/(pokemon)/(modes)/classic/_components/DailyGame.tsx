@@ -32,7 +32,7 @@ export default function DailyGame({ day = null }: DailyGameProps) {
   if (daily === null) return <DailyUnavailable />;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-4">
       <Attempts />
       <PokemonFeedback correctAnswerId={daily.puzzle.pokemonId} />
       {!isGameOver && (

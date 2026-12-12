@@ -37,7 +37,7 @@ export default function UnlimitedGame() {
   }, [searchParams, initUnlimitedGame]);
 
   return solution !== null ? (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-4">
       <Attempts />
       <PokemonFeedback correctAnswerId={solution} />
       {!isGameOver && <PokemonSearch />}
