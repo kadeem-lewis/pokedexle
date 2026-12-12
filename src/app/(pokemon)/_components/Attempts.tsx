@@ -23,7 +23,7 @@ export default function Attempts() {
         const guessedId = guessedItems[defaultAttempts - 1 - index];
         return (
           <HoverCard key={index}>
-            <HoverCardTrigger delay={0}>
+            <HoverCardTrigger delay={100}>
               <Image
                 width={24}
                 height={24}
