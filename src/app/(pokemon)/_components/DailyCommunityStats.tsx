@@ -47,23 +47,21 @@ function DailyCommunityStatsContent({ mode }: { mode: DailyMode }) {
       className="mt-2 flex items-center justify-center gap-2 text-sm"
       aria-label="Community daily stats"
     >
-      <span>
-        <p>
-          <span className="font-semibold text-primary">{stats.wins}</span>
-          &nbsp;of&nbsp;
-          <span className="font-semibold text-primary">{stats.plays}</span>{" "}
-          trainers solved
-        </p>
-      </span>
+      <p>
+        <span className="font-semibold text-primary">{stats.wins}</span>
+        &nbsp;of&nbsp;
+        <span className="font-semibold text-primary">{stats.plays}</span>{" "}
+        trainers solved
+      </p>
       <Separator orientation="vertical" />
-      <span className="text-muted-foreground">
-        Avg guesses:{" "}
+      <p>
         <span className="font-semibold text-foreground">
           {stats.averageGuesses !== null
             ? stats.averageGuesses.toFixed(1)
             : "—"}
         </span>
-      </span>
+        &nbsp;average attempts
+      </p>
     </div>
   );
 }
