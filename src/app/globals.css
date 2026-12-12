@@ -33,17 +33,18 @@
 */
 
 :root {
-  --primary: 231, 5%, 50%; /* #787A85 */
-  --primary-accent: 253, 47%, 36%; /* #423086 */
-  --primary-accent-hover: 251, 40%, 43%; /* #52429A */
-  --fg: 230, 9%, 13%; /* #1E1F24 */
-  --canvas: 225, 6.7%, 88.2%; /* #dfe0e3 */
-  --canvas-accent-muted: 240, 25.7%, 93.1%; /* #e9e9f2 */
-  --panel: 240, 3%, 93.5%; /* #eeeeef */
-  --panel-active: 231, 8%, 82%; /* #CECFD5 */
-  --panel-accent-active: 244, 75%, 87%; /* #C9C6F7 */
-  --border: 231, 7%, 79%; /* #C6C7CD */
-  --border-accent: 245, 76%, 84%; /* #BBB6F5 */
+  --primary: hsl(231, 5%, 50%); /* #787A85 */
+  --primary-accent: hsl(253, 47%, 36%); /* #423086 */
+  --primary-accent-hover: hsl(251, 40%, 43%); /* #52429A */
+  --fg: hsl(230, 9%, 13%); /* #1E1F24 */
+  --canvas-2: oklch(0.98062 0.024 199.938); /* bubbles */
+  --canvas-1: oklch(0.93958 0.03221 216.172); /* water */
+  --canvas-3: oklch(0.81482 0.08192 225.754); /* sky-blue */
+  --panel: hsl(240, 3%, 93.5%); /* #eeeeef */
+  --panel-active: hsl(231, 8%, 82%); /* #CECFD5 */
+  --panel-accent-active: hsl(244, 75%, 87%); /* #C9C6F7 */
+  --border: hsl(231, 7%, 79%); /* #C6C7CD */
+  --border-accent: hsl(245, 76%, 84%); /* #BBB6F5 */
 
   /* Shadcn styles */
   --background: oklch(1 0 0);
@@ -70,75 +71,21 @@
   --chart-4: oklch(0.367 0.016 35.7);
   --chart-5: oklch(0.268 0.011 36.5);
   --radius: 0.625rem;
-
-  --normal-100: #c6c6a7;
-  --normal-200: #a8a878;
-  --normal-300: #6d6d4e;
-  --fire-100: #f5ac78;
-  --fire-200: #f08030;
-  --fire-300: #9c531f;
-  --water-100: #9db7f5;
-  --water-200: #6890f0;
-  --water-300: #445e9c;
-  --grass-100: #a7db8d;
-  --grass-200: #78c850;
-  --grass-300: #4e8234;
-  --electric-100: #fae078;
-  --electric-200: #f8d030;
-  --electric-300: #a1871f;
-  --ice-100: #bce6e6;
-  --ice-200: #98d8d8;
-  --ice-300: #638d8d;
-  --fighting-100: #d67873;
-  --fighting-200: #c03028;
-  --fighting-300: #7d1f1a;
-  --poison-100: #c183c1;
-  --poison-200: #a040a0;
-  --poison-300: #682a68;
-  --ground-100: #ebd69d;
-  --ground-200: #e0c068;
-  --ground-300: #927d44;
-  --flying-100: #c6b7f5;
-  --flying-200: #a890f0;
-  --flying-300: #6d5e9c;
-  --psychic-100: #fa92b2;
-  --psychic-200: #f85888;
-  --psychic-300: #a13959;
-  --bug-100: #c6d16e;
-  --bug-200: #a8b820;
-  --bug-300: #6d7815;
-  --rock-100: #d1c17d;
-  --rock-200: #b8a038;
-  --rock-300: #786824;
-  --ghost-100: #a292bc;
-  --ghost-200: #705898;
-  --ghost-300: #493963;
-  --dark-100: #a29288;
-  --dark-200: #705848;
-  --dark-300: #49392f;
-  --dragon-100: #a27dfa;
-  --dragon-200: #7038f8;
-  --dragon-300: #4924a1;
-  --steel-100: #d1d1e0;
-  --steel-200: #b8b8d0;
-  --steel-300: #787887;
-  --fairy-100: #f4bdc9;
-  --fairy-200: #ee99ac;
-  --fairy-300: #9b6470;
 }
 
 .dark {
-  --primary: 231, 6%, 45%; /* #6C6E79 */
-  --primary-accent: 253.1, 67.6%, 58.8%; /* #6e4fdd */
-  --primary-accent-hover: 252, 46%, 51%; /* #6049BC */
-  --fg: 240, 6.2%, 93.7%; /* #eeeef0 */
-  --canvas: 240, 5.3%, 7.5%; /* #121214 */
-  --canvas-accent-muted: 246.3, 31.1%, 12%; /* #171528 */
-  --panel: 225, 5.6%, 14.1%; /* #222326 */
-  --panel-active: 230, 5.9%, 20%; /* #303136 */
-  --panel-accent-active: 253, 50.3%, 32.4%; /* #3B297C */
-  --border: 231.4, 5.8%, 23.7%; /* #393A40 */
-  --border-accent: 251.9, 45.3%, 37.3%; /* #45348a */
+  --primary: hsl(231, 6%, 45%); /* #6C6E79 */
+  --primary-accent: hsl(253.1, 67.6%, 58.8%); /* #6e4fdd */
+  --primary-accent-hover: hsl(252, 46%, 51%); /* #6049BC */
+  --fg: hsl(240, 6.2%, 93.7%); /* #eeeef0 */
+  --canvas-1: oklch(0.15 0.075 291.5); /* #545aa7 */
+  --canvas-2: oklch(0.23873 0.12168 286.08); /* dark indigo */
+  --canvas-3: oklch(0.2077 0.11159 291.425); /* hollow purple */
+  --panel: hsl(225, 5.6%, 14.1%); /* #222326 */
+  --panel-active: hsl(230, 5.9%, 20%); /* #303136 */
+  --panel-accent-active: hsl(253, 50.3%, 32.4%); /* #3B297C */
+  --border: hsl(231.4, 5.8%, 23.7%); /* #393A40 */
+  --border-accent: hsl(251.9, 45.3%, 37.3%); /* #45348a */
 
   /* Shadcn styles */
   --background: oklch(0.147 0.004 49.3);
@@ -169,17 +116,16 @@
 @theme inline {
   --font-pokemon-ds: var(--font-pokemon-ds);
   --font-roboto: var(--font-roboto);
-  --color-primary: hsl(var(--primary));
-  --color-primary-accent: hsl(var(--primary-accent));
-  --color-primary-accent-hover: hsl(var(--primary-accent-hover));
-  --color-fg: hsl(var(--fg));
-  --color-canvas: hsl(var(--canvas));
-  --color-canvas-accent-muted: hsl(var(--canvas-accent-muted));
-  --color-panel: hsl(var(--panel));
-  --color-panel-active: hsl(var(--panel-active));
-  --color-panel-accent-active: hsl(var(--panel-accent-active));
-  --color-border: hsl(var(--border));
-  --color-border-accent: hsl(var(--border-accent));
+  --color-primary: var(--primary);
+  --color-primary-accent: var(--primary-accent);
+  --color-primary-accent-hover: var(--primary-accent-hover);
+  --color-fg: var(--fg);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-active: var(--panel-active);
+  --color-panel-accent-active: var(--panel-accent-active);
+  --color-border: var(--border);
+  --color-border-accent: var(--border-accent);
 
   /* Shadcn UI */
   --color-chart-5: var(--chart-5);
@@ -212,72 +158,75 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
 
-  --color-normal-100: var(--normal-100);
-  --color-normal-200: var(--normal-200);
-  --color-normal-300: var(--normal-300);
-  --color-fire-100: var(--fire-100);
-  --color-fire-200: var(--fire-200);
-  --color-fire-300: var(--fire-300);
-  --color-water-100: var(--water-100);
-  --color-water-200: var(--water-200);
-  --color-water-300: var(--water-300);
-  --color-grass-100: var(--grass-100);
-  --color-grass-200: var(--grass-200);
-  --color-grass-300: var(--grass-300);
-  --color-electric-100: var(--electric-100);
-  --color-electric-200: var(--electric-200);
-  --color-electric-300: var(--electric-300);
-  --color-ice-100: var(--ice-100);
-  --color-ice-200: var(--ice-200);
-  --color-ice-300: var(--ice-300);
-  --color-fighting-100: var(--fighting-100);
-  --color-fighting-200: var(--fighting-200);
-  --color-fighting-300: var(--fighting-300);
-  --color-poison-100: var(--poison-100);
-  --color-poison-200: var(--poison-200);
-  --color-poison-300: var(--poison-300);
-  --color-ground-100: var(--ground-100);
-  --color-ground-200: var(--ground-200);
-  --color-ground-300: var(--ground-300);
-  --color-flying-100: var(--flying-100);
-  --color-flying-200: var(--flying-200);
-  --color-flying-300: var(--flying-300);
-  --color-psychic-100: var(--psychic-100);
-  --color-psychic-200: var(--psychic-200);
-  --color-psychic-300: var(--psychic-300);
-  --color-bug-100: var(--bug-100);
-  --color-bug-200: var(--bug-200);
-  --color-bug-300: var(--bug-300);
-  --color-rock-100: var(--rock-100);
-  --color-rock-200: var(--rock-200);
-  --color-rock-300: var(--rock-300);
-  --color-ghost-100: var(--ghost-100);
-  --color-ghost-200: var(--ghost-200);
-  --color-ghost-300: var(--ghost-300);
-  --color-dark-100: var(--dark-100);
-  --color-dark-200: var(--dark-200);
-  --color-dark-300: var(--dark-300);
-  --color-dragon-100: var(--dragon-100);
-  --color-dragon-200: var(--dragon-200);
-  --color-dragon-300: var(--dragon-300);
-  --color-steel-100: var(--steel-100);
-  --color-steel-200: var(--steel-200);
-  --color-steel-300: var(--steel-300);
-  --color-fairy-100: var(--fairy-100);
-  --color-fairy-200: var(--fairy-200);
-  --color-fairy-300: var(--fairy-300);
+@theme inline {
+  --color-normal-100: #c6c6a7;
+  --color-normal-200: #a8a878;
+  --color-normal-300: #6d6d4e;
+  --color-fire-100: #f5ac78;
+  --color-fire-200: #f08030;
+  --color-fire-300: #9c531f;
+  --color-water-100: #9db7f5;
+  --color-water-200: #6890f0;
+  --color-water-300: #445e9c;
+  --color-grass-100: #a7db8d;
+  --color-grass-200: #78c850;
+  --color-grass-300: #4e8234;
+  --color-electric-100: #fae078;
+  --color-electric-200: #f8d030;
+  --color-electric-300: #a1871f;
+  --color-ice-100: #bce6e6;
+  --color-ice-200: #98d8d8;
+  --color-ice-300: #638d8d;
+  --color-fighting-100: #d67873;
+  --color-fighting-200: #c03028;
+  --color-fighting-300: #7d1f1a;
+  --color-poison-100: #c183c1;
+  --color-poison-200: #a040a0;
+  --color-poison-300: #682a68;
+  --color-ground-100: #ebd69d;
+  --color-ground-200: #e0c068;
+  --color-ground-300: #927d44;
+  --color-flying-100: #c6b7f5;
+  --color-flying-200: #a890f0;
+  --color-flying-300: #6d5e9c;
+  --color-psychic-100: #fa92b2;
+  --color-psychic-200: #f85888;
+  --color-psychic-300: #a13959;
+  --color-bug-100: #c6d16e;
+  --color-bug-200: #a8b820;
+  --color-bug-300: #6d7815;
+  --color-rock-100: #d1c17d;
+  --color-rock-200: #b8a038;
+  --color-rock-300: #786824;
+  --color-ghost-100: #a292bc;
+  --color-ghost-200: #705898;
+  --color-ghost-300: #493963;
+  --color-dark-100: #a29288;
+  --color-dark-200: #705848;
+  --color-dark-300: #49392f;
+  --color-dragon-100: #a27dfa;
+  --color-dragon-200: #7038f8;
+  --color-dragon-300: #4924a1;
+  --color-steel-100: #d1d1e0;
+  --color-steel-200: #b8b8d0;
+  --color-steel-300: #787887;
+  --color-fairy-100: #f4bdc9;
+  --color-fairy-200: #ee99ac;
+  --color-fairy-300: #9b6470;
 }
 
 /* I need to have colors for red, red arrow, red hover, red arrow hover and save for the greens */
 
 @layer base {
   body {
-    @apply bg-canvas text-fg;
-    background-image:
-      linear-gradient(hsl(var(--border-accent)) 1px, transparent 1px),
-      linear-gradient(to right, hsl(var(--border-accent)) 1px, transparent 1px);
-    background-size: 100px 100px;
+    @apply text-fg;
+    background: linear-gradient(
+      var(--canvas-1),
+      var(--canvas-2),
+      var(--canvas-3)
+    );
   }
 }
 
@@ -291,8 +240,8 @@
   .stripes {
     background-image: linear-gradient(
       0deg,
-      hsl(var(--panel-active)) 50%,
-      hsl(var(--primary-accent)) 50%
+      var(--panel-active) 50%,
+      var(--primary-accent) 50%
     );
     background-size: 10px 10px;
   }
