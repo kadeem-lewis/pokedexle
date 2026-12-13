@@ -11,7 +11,11 @@ import {
 describe("dailyStats", () => {
   it("createEmptyGuesses creates keys 1..DEFAULT_ATTEMPTS plus x initialized to 0", () => {
     const empty = createEmptyGuesses();
-    expect(Object.keys(empty)).toEqual(["1", "2", "3", "4", "5", "6", "x"]);
+    const expectedKeys = [
+      ...Array.from({ length: DEFAULT_ATTEMPTS }, (_, i) => String(i + 1)),
+      "x",
+    ];
+    expect(Object.keys(empty)).toEqual(expectedKeys);
     expect(Object.values(empty).every((count) => count === 0)).toBe(true);
   });
 

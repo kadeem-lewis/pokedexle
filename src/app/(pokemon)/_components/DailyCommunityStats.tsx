@@ -1,33 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
 import type { DailyMode } from "@/app/generated/prisma/enums";
-import {
-  dailyStatsLoadingAtom,
-  dailyStatsMapAtom,
-  fetchDailyStatsAtom,
-  getDailyStatsKey,
-} from "@/atoms/DailyStatsAtoms";
-import { dailyAtomsByMode } from "@/atoms/GameAtoms";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { useDailyStats } from "@/hooks/useDailyStats";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { Separator } from "@/components/ui/Separator";
 
 function DailyCommunityStatsContent({ mode }: { mode: DailyMode }) {
-  const daily = useAtomValue(dailyAtomsByMode[mode]);
-  const day = daily?.puzzle.day;
-  const key = day !== undefined ? getDailyStatsKey(mode, day) : "";
-  const stats = useAtomValue(dailyStatsMapAtom)[key];
-  const isLoading = useAtomValue(dailyStatsLoadingAtom)[key] ?? false;
-  const fetchStats = useSetAtom(fetchDailyStatsAtom);
-
-  useEffect(() => {
-    if (day === undefined) return;
-    const controller = new AbortController();
-    void fetchStats(mode, day, controller.signal);
-    return () => controller.abort();
-  }, [mode, day, fetchStats]);
+  const { day, stats, isLoading } = useDailyStats(mode);
 
   if (day === undefined) return null;
 

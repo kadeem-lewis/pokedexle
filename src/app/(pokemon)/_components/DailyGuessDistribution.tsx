@@ -10,21 +10,29 @@ import {
   YAxis,
 } from "recharts";
 import type { DailyMode } from "@/app/generated/prisma/enums";
-import { dailyStatsMapAtom, getDailyStatsKey } from "@/atoms/DailyStatsAtoms";
-import { dailyAtomsByMode, guessedItemsAtom } from "@/atoms/GameAtoms";
+import { guessedItemsAtom } from "@/atoms/GameAtoms";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { useDailyStats } from "@/hooks/useDailyStats";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { useGameState } from "@/hooks/useGameState";
 import { getOrderedGuessEntries } from "@/lib/dailyStats";
 
 function DailyGuessDistributionChart({ mode }: { mode: DailyMode }) {
-  const daily = useAtomValue(dailyAtomsByMode[mode]);
+  const { daily, stats, isLoading } = useDailyStats(mode);
   const { hasWon, isGameOver } = useGameState();
   const guessedItems = useAtomValue(guessedItemsAtom)[mode];
-  const statsMap = useAtomValue(dailyStatsMapAtom);
 
   if (!daily || !isGameOver) return null;
 
-  const stats = statsMap[getDailyStatsKey(mode, daily.puzzle.day)];
+  if (!stats && isLoading) {
+    return (
+      <Skeleton
+        className="my-4 h-72 w-full max-w-sm rounded-lg"
+        aria-label="Loading community guess distribution"
+      />
+    );
+  }
+
   if (!stats) return null;
 
   const data = getOrderedGuessEntries(stats.guesses);

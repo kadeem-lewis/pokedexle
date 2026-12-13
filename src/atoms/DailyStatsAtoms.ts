@@ -52,7 +52,9 @@ export const fetchDailyStatsAtom = atom(
       }
       return null;
     } finally {
-      set(dailyStatsLoadingAtom, (prev) => ({ ...prev, [key]: false }));
+      if (!signal?.aborted) {
+        set(dailyStatsLoadingAtom, (prev) => ({ ...prev, [key]: false }));
+      }
     }
   },
 );
