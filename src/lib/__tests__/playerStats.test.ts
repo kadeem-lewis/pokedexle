@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressEntry } from "@/db/db.model";
 import { GameStatus } from "@/db/db.model";
+import { createEmptyGuesses } from "@/lib/dailyStats";
 import {
   applyDailyCompletionToStreak,
   computeModeStats,
@@ -59,12 +60,9 @@ describe("computeModeStats", () => {
     expect(stats.winRate).toBeCloseTo((2 / 3) * 100);
     expect(stats.averageGuesses).toBe(2);
     expect(stats.guesses).toEqual({
+      ...createEmptyGuesses(),
       "1": 1,
-      "2": 0,
       "3": 1,
-      "4": 0,
-      "5": 0,
-      "6": 0,
       x: 1,
     });
   });
@@ -80,7 +78,7 @@ describe("computeModeStats", () => {
       losses: 0,
       winRate: 0,
       averageGuesses: null,
-      guesses: { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, x: 0 },
+      guesses: createEmptyGuesses(),
     });
   });
 });

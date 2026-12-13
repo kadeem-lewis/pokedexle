@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { DailyStatsSummary } from "@/lib/dailyStats";
+import { createEmptyGuesses, type DailyStatsSummary } from "@/lib/dailyStats";
 
 const dailyFindUnique = vi.fn();
 const statsFindUnique = vi.fn();
@@ -81,7 +81,7 @@ describe("/api/daily-stats", () => {
         losses: 0,
         winRate: 0,
         averageGuesses: null,
-        guesses: { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, x: 0 },
+        guesses: createEmptyGuesses(),
       });
     });
 
@@ -203,7 +203,7 @@ describe("/api/daily-stats", () => {
           mode: "classic",
           plays: 0,
           wins: 0,
-          guesses: { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, x: 0 },
+          guesses: createEmptyGuesses(),
         }),
       });
       expect(executeRaw).toHaveBeenCalledTimes(1);
