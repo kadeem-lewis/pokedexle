@@ -3,17 +3,17 @@ import React from "react";
 import { useSetAtom } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import { newGameAtom } from "@/atoms/GameAtoms";
-import Countdown from "../Countdown";
-import DailyGuessDistribution from "../DailyGuessDistribution";
-import Share from "../Share";
+import Countdown from "./Countdown";
+import DailyGuessDistribution from "./DailyGuessDistribution";
+import Share from "./Share";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
 
-type GameOverContentProps = {
+type GameOverProps = {
   children?: React.ReactNode;
 };
 
-export default function GameOverContent({ children }: GameOverContentProps) {
+export default function GameOver({ children }: GameOverProps) {
   const { mode, isUnlimited } = useGameMode();
   const setNewGame = useSetAtom(newGameAtom);
   const { hasWon } = useGameState();
