@@ -5,7 +5,7 @@ import { useGameState } from "@/hooks/useGameState";
 import { guessedItemsAtom, solutionsByModeAtom } from "@/atoms/GameAtoms";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
 import { Button } from "@/components/ui/Button";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { usePathname } from "next/navigation";
@@ -95,7 +95,7 @@ export default function Share() {
     //! Shows X/6 if answer is guessed on 6th try
     const textToCopy = `
 Pokedexle ${mode}${daySuffix} ${
-      hasWon ? `${guesses.length}/${defaultAttempts}` : `X/${defaultAttempts}`
+      hasWon ? `${guesses.length}/${DEFAULT_ATTEMPTS}` : `X/${DEFAULT_ATTEMPTS}`
     }
 ${grid}
 ${location}

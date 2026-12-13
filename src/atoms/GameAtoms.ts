@@ -1,6 +1,6 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
 import { GameMode, isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
@@ -31,7 +31,7 @@ export const classicUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
   {
     solution: null,
     guessedIds: [],
-    attempts: defaultAttempts,
+    attempts: DEFAULT_ATTEMPTS,
   },
   undefined,
   {
@@ -45,7 +45,7 @@ export const whosthatpokemonUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
   {
     solution: null,
     guessedIds: [],
-    attempts: defaultAttempts,
+    attempts: DEFAULT_ATTEMPTS,
   },
   undefined,
   {
@@ -64,12 +64,12 @@ export const guessedItemsAtom = atom((get) => ({
 guessedItemsAtom.debugLabel = "guessedItemsAtom";
 
 export const attemptsAtom = atom((get) => ({
-  classic: get(classicDailyAtom)?.progress?.attempts ?? defaultAttempts,
-  classicUnlimited: get(classicUnlimitedAtom).attempts ?? defaultAttempts,
+  classic: get(classicDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
+  classicUnlimited: get(classicUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
   whosthatpokemon:
-    get(whosthatpokemonDailyAtom)?.progress?.attempts ?? defaultAttempts,
+    get(whosthatpokemonDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
   whosthatpokemonUnlimited:
-    get(whosthatpokemonUnlimitedAtom).attempts ?? defaultAttempts,
+    get(whosthatpokemonUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
 }));
 attemptsAtom.debugLabel = "attemptsAtom";
 
@@ -103,7 +103,7 @@ export const initUnlimitedGameAtom = atom(
         return {
           solution: challengeId,
           guessedIds: [],
-          attempts: defaultAttempts,
+          attempts: DEFAULT_ATTEMPTS,
         };
       }
       if (prev.solution !== null) return prev;
@@ -112,7 +112,7 @@ export const initUnlimitedGameAtom = atom(
       return {
         solution: randomPokemonId,
         guessedIds: [],
-        attempts: defaultAttempts,
+        attempts: DEFAULT_ATTEMPTS,
       };
     });
   },
@@ -133,7 +133,7 @@ export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
   set(unlimitedAtomsByMode[mode], {
     solution: newPokemonToGuess,
     guessedIds: [],
-    attempts: defaultAttempts,
+    attempts: DEFAULT_ATTEMPTS,
   });
 });
 newGameAtom.debugLabel = "newGameAtom";
@@ -149,8 +149,8 @@ export const addGuessedItemAtom = atom(
         ...prev,
         guessedIds: [...prev.guessedIds, newItemId],
         attempts: isWrongGuess
-          ? (prev.attempts ?? defaultAttempts) - 1
-          : (prev.attempts ?? defaultAttempts),
+          ? (prev.attempts ?? DEFAULT_ATTEMPTS) - 1
+          : (prev.attempts ?? DEFAULT_ATTEMPTS),
       }));
       return;
     }

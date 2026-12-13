@@ -1,7 +1,7 @@
 import Dexie from "dexie";
 import { z } from "zod";
 import { DailyMode } from "@/app/generated/prisma/enums";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
 import { getLocalDateString } from "@/helpers/Date";
 import {
@@ -214,7 +214,7 @@ export async function fetchModeStats(mode: DailyMode): Promise<ModeStats> {
 export function evaluateDailyStatus(
   guessedIds: readonly number[],
   solutionId: number,
-  maxAttempts: number = defaultAttempts,
+  maxAttempts: number = DEFAULT_ATTEMPTS,
 ): PersistedGameStatus {
   if (guessedIds.includes(solutionId)) {
     return GameStatus.WON;
@@ -267,7 +267,7 @@ export async function recordDailyGuess({
       date: puzzle.date,
       mode,
       guessedIds: [],
-      attempts: defaultAttempts,
+      attempts: DEFAULT_ATTEMPTS,
       state: GameStatus.ACTIVE,
       countsTowardDailyStats: puzzle.date === currentDate,
     };

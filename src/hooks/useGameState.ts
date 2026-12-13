@@ -1,7 +1,7 @@
 import { useAtomValue } from "jotai";
 import { useGameMode } from "@/hooks/useGameMode";
 import { solutionsByModeAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 
 export function useGameState() {
   const { mode } = useGameMode();
@@ -13,7 +13,7 @@ export function useGameState() {
 
   const isGameOver =
     pokemonToGuess !== null &&
-    (hasWon || guessedItems.length >= defaultAttempts);
+    (hasWon || guessedItems.length >= DEFAULT_ATTEMPTS);
 
   return {
     isGameOver,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DailyMode } from "@/app/generated/prisma/enums";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import {
   createEmptyGuesses,
   formatDailyStats,
@@ -9,7 +9,7 @@ import {
 } from "../dailyStats";
 
 describe("dailyStats", () => {
-  it("createEmptyGuesses creates keys 1..defaultAttempts plus x initialized to 0", () => {
+  it("createEmptyGuesses creates keys 1..DEFAULT_ATTEMPTS plus x initialized to 0", () => {
     const empty = createEmptyGuesses();
     expect(Object.keys(empty)).toEqual(["1", "2", "3", "4", "5", "6", "x"]);
     expect(Object.values(empty).every((count) => count === 0)).toBe(true);
@@ -44,7 +44,7 @@ describe("dailyStats", () => {
       losses: 0,
       winRate: 0,
       averageGuesses: null,
-      guesses: createEmptyGuesses(defaultAttempts),
+      guesses: createEmptyGuesses(DEFAULT_ATTEMPTS),
     });
   });
 

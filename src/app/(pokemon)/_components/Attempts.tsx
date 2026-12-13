@@ -1,7 +1,7 @@
 "use client";
 import { useAtomValue } from "jotai";
 import { attemptsAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import PokemonCard from "@/components/ui/PokemonCard";
 import Image from "next/image";
 import { useGameMode } from "@/hooks/useGameMode";
@@ -19,8 +19,8 @@ export default function Attempts() {
 
   return (
     <div className="flex flex-row justify-end gap-0.5">
-      {[...Array(defaultAttempts)].map((value, index) => {
-        const guessedId = guessedItems[defaultAttempts - 1 - index];
+      {[...Array(DEFAULT_ATTEMPTS)].map((value, index) => {
+        const guessedId = guessedItems[DEFAULT_ATTEMPTS - 1 - index];
         return (
           <HoverCard key={index}>
             <HoverCardTrigger delay={100}>

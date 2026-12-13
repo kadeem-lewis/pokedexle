@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Tile } from "@/components/ui/Tile";
-import { HEADINGS, defaultAttempts } from "@/constants";
+import { HEADINGS, DEFAULT_ATTEMPTS } from "@/constants";
 import { pokedex } from "@/constants/pokedex";
 import {
   decimeterToImperial,
@@ -10,7 +10,7 @@ import {
 export default function HowToPlayContent() {
   return (
     <div className="space-y-2 text-2xl">
-      <p>Guess the pokemon in {defaultAttempts} tries</p>
+      <p>Guess the pokemon in {DEFAULT_ATTEMPTS} tries</p>
       <hr />
       <p>
         Simply type in the name of a pokemon and it will reveal its properties

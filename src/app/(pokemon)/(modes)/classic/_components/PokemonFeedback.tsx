@@ -10,7 +10,7 @@ import { getPokemon } from "@/constants/pokedex";
 import { useGameMode } from "@/hooks/useGameMode";
 import { useGameState } from "@/hooks/useGameState";
 import { Tile } from "@/components/ui/Tile";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 
 type PokemonFeedbackProps = {
   correctAnswerId: number;
@@ -47,7 +47,7 @@ export default function PokemonFeedback({
                 <span className="text-shadow relative">{heading}</span>
               </div>
             ))}
-            {attempts === defaultAttempts
+            {attempts === DEFAULT_ATTEMPTS
               ? Array.from({ length: HEADINGS.length }).map((_, index) => (
                   <Tile key={index} status="neutral">
                     <span className="font-semibold">???</span>

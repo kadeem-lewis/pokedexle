@@ -1,4 +1,4 @@
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import type { ProgressEntry } from "@/db/db.model";
 import { getDatesBetweenExclusive, isValidDateString } from "@/helpers/Date";
 import { createEmptyGuesses, type GuessesDistribution } from "@/lib/dailyStats";
@@ -49,7 +49,7 @@ export function createDefaultStreakState(): StreakState {
  */
 export function computeModeStats(
   entries: readonly ProgressEntry[],
-  maxAttempts: number = defaultAttempts,
+  maxAttempts: number = DEFAULT_ATTEMPTS,
 ): ModeStats {
   const guesses = createEmptyGuesses(maxAttempts);
   let wins = 0;

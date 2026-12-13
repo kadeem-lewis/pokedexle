@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DailyMode } from "@/app/generated/prisma/enums";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 
 export type GuessesDistribution = Record<string, number>;
 
@@ -34,7 +34,7 @@ export const dailyStatsSubmitSchema = z
     day: z.number().int().positive(),
     mode: z.enum(DailyMode),
     won: z.boolean(),
-    guesses: z.number().int().min(1).max(defaultAttempts).nullable(),
+    guesses: z.number().int().min(1).max(DEFAULT_ATTEMPTS).nullable(),
   })
   .refine(
     (data) => (data.won ? data.guesses !== null : data.guesses === null),
@@ -59,7 +59,7 @@ export const dailyStatsSummarySchema: z.ZodType<DailyStatsSummary> = z.object({
  * Create a zeroed guess-distribution map keyed by `"1"`..`maxAttempts` and `"x"` (losses).
  */
 export function createEmptyGuesses(
-  maxAttempts: number = defaultAttempts,
+  maxAttempts: number = DEFAULT_ATTEMPTS,
 ): GuessesDistribution {
   const distribution: GuessesDistribution = {};
   for (let i = 1; i <= maxAttempts; i++) {
@@ -75,7 +75,7 @@ export function createEmptyGuesses(
  */
 export function normalizeGuesses(
   raw: unknown,
-  maxAttempts: number = defaultAttempts,
+  maxAttempts: number = DEFAULT_ATTEMPTS,
 ): GuessesDistribution {
   const normalized = createEmptyGuesses(maxAttempts);
 
@@ -105,7 +105,7 @@ export function formatDailyStats(
   day: number,
   mode: DailyMode,
   row: { plays: number; wins: number; guesses: unknown } | null,
-  maxAttempts: number = defaultAttempts,
+  maxAttempts: number = DEFAULT_ATTEMPTS,
 ): DailyStatsSummary {
   const guesses = normalizeGuesses(row?.guesses, maxAttempts);
 

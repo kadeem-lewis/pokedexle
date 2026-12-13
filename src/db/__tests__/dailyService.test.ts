@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { pokemonIds } from "@/constants/pokedex";
-import { defaultAttempts } from "@/constants";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 import { db, GameStatus } from "../db.model";
 import {
   fetchArchiveForMode,
@@ -229,7 +229,7 @@ describe("dailyService", () => {
       date: "2026-12-08",
       mode: "classic",
       guessedIds: [MOCK_IDS[1]],
-      attempts: defaultAttempts - 1,
+      attempts: DEFAULT_ATTEMPTS - 1,
       state: GameStatus.ACTIVE,
       countsTowardDailyStats: true,
     });
@@ -262,7 +262,7 @@ describe("dailyService", () => {
       ?.progress;
     expect(afterWin).toMatchObject({
       guessedIds: [MOCK_IDS[1], MOCK_IDS[0]],
-      attempts: defaultAttempts - 1,
+      attempts: DEFAULT_ATTEMPTS - 1,
       state: GameStatus.WON,
     });
     expect(afterWin?.completedAt).toEqual(expect.any(String));
@@ -291,7 +291,7 @@ describe("dailyService", () => {
       pokemonId: MOCK_IDS[0],
     });
 
-    for (let i = 1; i <= defaultAttempts; i++) {
+    for (let i = 1; i <= DEFAULT_ATTEMPTS; i++) {
       await recordDailyGuess({
         mode: "whosthatpokemon",
         date: "2026-12-08",
@@ -429,7 +429,7 @@ describe("dailyService", () => {
     });
 
     // Day 2: LOST
-    for (let i = 0; i < defaultAttempts; i++) {
+    for (let i = 0; i < DEFAULT_ATTEMPTS; i++) {
       await recordDailyGuess({
         mode: "classic",
         date: "2026-12-06",
