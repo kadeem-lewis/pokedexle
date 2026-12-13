@@ -2,34 +2,32 @@
 import React from "react";
 import { ThemeProvider } from "next-themes";
 import { Provider as JotaiProvider } from "jotai";
-import { DevTools } from "jotai-devtools";
-import posthog from "posthog-js";
-import { PostHogProvider } from "posthog-js/react";
-import { useRouter } from "next/navigation";
-import { RouterProvider } from "react-aria-components";
+import "jotai-devtools/styles.css";
+import { TooltipProvider } from "@/components/ui/Tooltip";
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import type { DevToolsProps } from "jotai-devtools";
 
 type ProviderProps = {
   children: React.ReactNode;
 };
 
-if (typeof window !== "undefined") {
-  posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-  });
+let DevTools: ComponentType<DevToolsProps> | null = null;
+
+if (process.env.NODE_ENV !== "production") {
+  DevTools = dynamic(
+    () => import("./DevTools").then((mod) => ({ default: mod.DevTools })),
+    { ssr: false },
+  );
 }
 
 export default function Providers({ children }: ProviderProps) {
-  const router = useRouter();
   return (
-    <RouterProvider navigate={router.push}>
-      <PostHogProvider client={posthog}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <JotaiProvider>
-            <DevTools />
-            {children}
-          </JotaiProvider>
-        </ThemeProvider>
-      </PostHogProvider>
-    </RouterProvider>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <JotaiProvider>
+        {DevTools && <DevTools />}
+        <TooltipProvider>{children}</TooltipProvider>
+      </JotaiProvider>
+    </ThemeProvider>
   );
 }

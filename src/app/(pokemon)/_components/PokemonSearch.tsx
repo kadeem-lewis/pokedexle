@@ -1,34 +1,36 @@
 "use client";
-import { useMemo, useState } from "react";
-import { ComboBox, ComboBoxItem } from "@/components/ui/Combobox";
+import { useState } from "react";
 import PokemonCard from "@/components/ui/PokemonCard";
 import Fuse from "fuse.js";
 import {
   addGuessedItemAtom,
-  pokedexAtom,
-  currentGameMode,
   guessedItemsAtom,
+  type Pokemon,
 } from "@/atoms/GameAtoms";
-import { Key } from "react-aria-components";
 import { useSetAtom, useAtomValue } from "jotai";
 import { Button } from "@/components/ui/Button";
+import { useGameMode } from "@/hooks/useGameMode";
+import { pokedex } from "@/constants/pokedex";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/Combobox";
 
 export default function PokemonSearch() {
-  const [selected, setSelected] = useState<Key | null>(null);
+  const [selected, setSelected] = useState<Pokemon | null>(null);
   const [query, setQuery] = useState("");
-  const pokedex = useAtomValue(pokedexAtom);
-  const mode = useAtomValue(currentGameMode);
+  const { mode } = useGameMode();
   const guessedItems = useAtomValue(guessedItemsAtom)[mode];
   const addNewGuess = useSetAtom(addGuessedItemAtom);
 
-  const fuse = useMemo(
-    () =>
-      new Fuse(pokedex, {
-        keys: ["name", "types"],
-        threshold: 0.3,
-      }),
-    [pokedex],
-  );
+  const fuse = new Fuse(pokedex, {
+    keys: ["name", "types"],
+    threshold: 0.3,
+  });
 
   const filteredItems =
     query === ""
@@ -38,25 +40,22 @@ export default function PokemonSearch() {
           .map((res) => ({ ...res.item }))
           .slice(0, 6);
 
-  const onInputChange = (value: string) => {
+  const onInputValueChange = (value: string) => {
     setQuery(value);
     if (value === "") {
       setSelected(null);
     }
   };
 
-  const onSelectionChange = (id: Key|null) => {
-    setSelected(id);
-    setQuery(pokedex.find((p) => p.id === id)?.name ?? "");
+  const onValueChange = (pokemon: Pokemon | null) => {
+    setSelected(pokemon);
+    setQuery(pokemon?.name ?? "");
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (selected && query) {
-      const pokemon = pokedex.find((p) => p.name === query);
-      if (pokemon) {
-        addNewGuess(pokemon);
-      }
+    if (selected && selected.name === query) {
+      addNewGuess(selected.id, mode);
       setSelected(null);
       setQuery("");
     }
@@ -64,26 +63,41 @@ export default function PokemonSearch() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="my-4 flex flex-row gap-2">
-        <ComboBox
+      <form onSubmit={handleSubmit} className="flex items-center gap-4">
+        <Combobox
           items={filteredItems}
-          selectedKey={selected}
+          filter={null}
           inputValue={query}
-          onInputChange={onInputChange}
-          onSelectionChange={onSelectionChange}
-          disabledKeys={guessedItems.map((item) => item.id)}
-          aria-label="Search pokémon by name or type..."
+          value={selected}
+          onInputValueChange={onInputValueChange}
+          onValueChange={onValueChange}
+          itemToStringLabel={(pokemon) => pokemon.name}
+          isItemEqualToValue={(a, b) => a.id === b.id}
         >
-          {(item) => (
-            <ComboBoxItem textValue={item.name}>
-              <PokemonCard pokemon={item} />
-            </ComboBoxItem>
-          )}
-        </ComboBox>
+          <ComboboxInput
+            variant="pokemon"
+            className="flex-1"
+            aria-label="Search pokémon by name or type..."
+          />
+          <ComboboxContent>
+            <ComboboxEmpty>No Pokémon found</ComboboxEmpty>
+            <ComboboxList>
+              {(item: Pokemon) => (
+                <ComboboxItem
+                  key={item.id}
+                  value={item}
+                  disabled={guessedItems.includes(item.id)}
+                >
+                  <PokemonCard pokemon={item} />
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
         <Button
           type="submit"
           variant="flat"
-          className="bg-primary-accent hover:bg-primary-accent-hover flex-none cursor-pointer"
+          className="flex-none cursor-pointer bg-primary-accent hover:bg-primary-accent-hover"
         >
           Submit
         </Button>

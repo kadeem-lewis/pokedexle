@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "cloudflare@cloudflare": true,
+    "fallow@fallow-skills": true
+  }
+}

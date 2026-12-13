@@ -1,0 +1,52 @@
+import { usePathname } from "next/navigation";
+import { DailyMode } from "@/app/generated/prisma/enums";
+
+export type GameMode =
+  | "classic"
+  | "classicUnlimited"
+  | "whosthatpokemon"
+  | "whosthatpokemonUnlimited";
+
+const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
+
+export const DAILY_MODE_LABELS: Record<DailyMode, string> = {
+  classic: "Classic",
+  whosthatpokemon: "Who's That Pokémon?",
+};
+
+export function isDailyMode(mode: string | null): mode is DailyMode {
+  return mode !== null && DAILY_MODE_VALUES.includes(mode);
+}
+
+export function isUnlimitedMode(
+  mode: string | null,
+): mode is Exclude<GameMode, DailyMode> {
+  return mode === "classicUnlimited" || mode === "whosthatpokemonUnlimited";
+}
+
+const modeLookup: Record<string, Record<string, GameMode>> = {
+  classic: {
+    daily: "classic",
+    unlimited: "classicUnlimited",
+  },
+  whosthatpokemon: {
+    daily: "whosthatpokemon",
+    unlimited: "whosthatpokemonUnlimited",
+  },
+};
+
+//TODO: This needs to be stricter but I can't implement that until I refactor routing
+export function useGameMode() {
+  const currentPath = usePathname();
+
+  const [type, variant] = currentPath.split("/").filter(Boolean);
+
+  const gameVariant = variant === "unlimited" ? "unlimited" : "daily";
+
+  const mode = modeLookup[type]?.[gameVariant] || null;
+
+  const isUnlimited = mode === modeLookup[type]?.unlimited;
+  const isDaily = mode === modeLookup[type]?.daily;
+
+  return { mode, isUnlimited, isDaily };
+}

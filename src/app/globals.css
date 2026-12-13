@@ -1,7 +1,18 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
 /*
  Semantic color variables
 
@@ -11,9 +22,6 @@
  - (4) hover state for bg-panel
  - (5) active state for bg-panel
  - border: border and separator color for elements (6 or 7)
- - focus: border color for focused elements (8)
- - fg-disabled: Text color for disabled elements (10)
- - fg-muted: Text color for muted elements like placeholder text, description text, etc. (11)
  - fg: Text color for normal text (12)
  - primary: Mainly color of buttons
  - primary-fg: Text using primary color
@@ -24,84 +32,253 @@
 
 */
 
-@layer base {
-  :root {
-    --primary: 231, 5%, 50%; /* #787A85 */
-    --primary-accent: 253, 47%, 36%; /* #423086 */
-    --primary-hover: 230, 5%, 45%; /* #6E707A */
-    --primary-accent-hover: 251, 40%, 43%; /* #52429A */
-    --canvas: 225, 6.7%, 88.2%; /* #dfe0e3 */
-    --canvas-accent: 242.7, 52.4%, 91.8%; /* #e0dff5 */
-    --fg-muted: 234.5, 7.7%, 72%; /* #B2B3BD */
-    --fg-disabled: 230.8, 5.1%, 50%; /* #797B86 */
-    --canvas-muted: 220, 7.3%, 92%; /* #e9eaec */
-    --canvas-accent-muted: 240, 25.7%, 93.1%; /* #e9e9f2 */
-    --panel: 240, 3%, 93.5%; /* #eeeeef */
-    --panel-accent: 240, 13.3%, 94.1%; /* #EEEEF2 */
-    --panel-hover: 228, 6.5%, 84.9%; /* #D6D7DB */
-    --panel-accent-hover: 241.7, 68.6%, 90%; /* #D5D4F7 */
-    --panel-active: 231, 8%, 82%; /* #CECFD5 */
-    --panel-accent-active: 244, 75%, 87%; /* #C9C6F7 */
-    --border: 231, 7%, 79%; /* #C6C7CD */
-    --border-accent: 245, 76%, 84%; /* #BBB6F5 */
-    --border-interactive: 228, 8%, 75%; /* #B9BBC3 */
-    --border-accent-interactive: 246, 76%, 79%; /* #A8A0F2 */
-    --focus: 231, 8%, 67%; /* #A5A7B2 */
-    --focus-accent: 248, 76%, 72%; /* #9283EE */
-    --fg: 230, 9%, 13%; /* #1E1F24 */
-    --fg-accent: 256, 59%, 28%; /* #341E73 */
-    --fg-muted: 234, 6%, 34%; /* #51525B */
-    --fg-muted-accent: 251, 43%, 45%; /* #5542A6 */
-    --fg-disabled: 230, 5%, 45%; /* #6E707A */
-    --fg-disabled-accent: 251, 40%, 43%; /* #52429A */
+:root {
+  --primary: hsl(231, 5%, 50%); /* #787A85 */
+  --primary-accent: hsl(253, 47%, 36%); /* #423086 */
+  --primary-accent-hover: hsl(251, 40%, 43%); /* #52429A */
+  --fg: hsl(230, 9%, 13%); /* #1E1F24 */
+  --canvas-3: oklch(0.98062 0.024 199.938); /* bubbles */
+  --canvas-2: oklch(0.93958 0.03221 216.172); /* water */
+  --canvas-1: oklch(0.81482 0.08192 225.754); /* sky-blue */
+  --panel: hsl(240, 3%, 93.5%); /* #eeeeef */
+  --panel-active: hsl(231, 8%, 82%); /* #CECFD5 */
+  --panel-accent-active: hsl(244, 75%, 87%); /* #C9C6F7 */
+  --border: hsl(231, 7%, 79%); /* #C6C7CD */
+  --border-accent: hsl(245, 76%, 84%); /* #BBB6F5 */
+
+  /* Shadcn styles */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.147 0.004 49.3);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.147 0.004 49.3);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.147 0.004 49.3);
+  --primary: oklch(0.214 0.009 43.1);
+  --primary-foreground: oklch(0.986 0.002 67.8);
+  --secondary: oklch(0.96 0.002 17.2);
+  --secondary-foreground: oklch(0.214 0.009 43.1);
+  --muted: oklch(0.96 0.002 17.2);
+  --muted-foreground: oklch(0.547 0.021 43.1);
+  --accent: oklch(0.96 0.002 17.2);
+  --accent-foreground: oklch(0.214 0.009 43.1);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0.005 34.3);
+  --input: oklch(0.922 0.005 34.3);
+  --ring: oklch(0.714 0.014 41.2);
+  --chart-1: oklch(0.868 0.007 39.5);
+  --chart-2: oklch(0.547 0.021 43.1);
+  --chart-3: oklch(0.438 0.017 39.3);
+  --chart-4: oklch(0.367 0.016 35.7);
+  --chart-5: oklch(0.268 0.011 36.5);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --primary: hsl(231, 6%, 45%); /* #6C6E79 */
+  --primary-accent: hsl(253.1, 67.6%, 58.8%); /* #6e4fdd */
+  --primary-accent-hover: hsl(252, 46%, 51%); /* #6049BC */
+  --fg: hsl(240, 6.2%, 93.7%); /* #eeeef0 */
+  --canvas-1: oklch(0.15 0.075 291.5); /* #545aa7 */
+  --canvas-2: oklch(0.23873 0.12168 286.08); /* dark indigo */
+  --canvas-3: oklch(0.2077 0.11159 291.425); /* hollow purple */
+  --panel: hsl(225, 5.6%, 14.1%); /* #222326 */
+  --panel-active: hsl(230, 5.9%, 20%); /* #303136 */
+  --panel-accent-active: hsl(253, 50.3%, 32.4%); /* #3B297C */
+  --border: hsl(231.4, 5.8%, 23.7%); /* #393A40 */
+  --border-accent: hsl(251.9, 45.3%, 37.3%); /* #45348a */
+
+  /* Shadcn styles */
+  --background: oklch(0.147 0.004 49.3);
+  --foreground: oklch(0.986 0.002 67.8);
+  --card: oklch(0.214 0.009 43.1);
+  --card-foreground: oklch(0.986 0.002 67.8);
+  --popover: oklch(0.214 0.009 43.1);
+  --popover-foreground: oklch(0.986 0.002 67.8);
+  --primary: oklch(0.922 0.005 34.3);
+  --primary-foreground: oklch(0.214 0.009 43.1);
+  --secondary: oklch(0.268 0.011 36.5);
+  --secondary-foreground: oklch(0.986 0.002 67.8);
+  --muted: oklch(0.268 0.011 36.5);
+  --muted-foreground: oklch(0.714 0.014 41.2);
+  --accent: oklch(0.268 0.011 36.5);
+  --accent-foreground: oklch(0.986 0.002 67.8);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.547 0.021 43.1);
+  --chart-1: oklch(0.868 0.007 39.5);
+  --chart-2: oklch(0.547 0.021 43.1);
+  --chart-3: oklch(0.438 0.017 39.3);
+  --chart-4: oklch(0.367 0.016 35.7);
+  --chart-5: oklch(0.268 0.011 36.5);
+}
+
+@theme inline {
+  --font-pokemon-ds: var(--font-pokemon-ds);
+  --font-roboto: var(--font-roboto);
+  --color-primary: var(--primary);
+  --color-primary-accent: var(--primary-accent);
+  --color-primary-accent-hover: var(--primary-accent-hover);
+  --color-fg: var(--fg);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-active: var(--panel-active);
+  --color-panel-accent-active: var(--panel-accent-active);
+  --color-border: var(--border);
+  --color-border-accent: var(--border-accent);
+
+  /* Shadcn UI */
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme inline {
+  --color-normal-100: #c6c6a7;
+  --color-normal-200: #a8a878;
+  --color-normal-300: #6d6d4e;
+  --color-fire-100: #f5ac78;
+  --color-fire-200: #f08030;
+  --color-fire-300: #9c531f;
+  --color-water-100: #9db7f5;
+  --color-water-200: #6890f0;
+  --color-water-300: #445e9c;
+  --color-grass-100: #a7db8d;
+  --color-grass-200: #78c850;
+  --color-grass-300: #4e8234;
+  --color-electric-100: #fae078;
+  --color-electric-200: #f8d030;
+  --color-electric-300: #a1871f;
+  --color-ice-100: #bce6e6;
+  --color-ice-200: #98d8d8;
+  --color-ice-300: #638d8d;
+  --color-fighting-100: #d67873;
+  --color-fighting-200: #c03028;
+  --color-fighting-300: #7d1f1a;
+  --color-poison-100: #c183c1;
+  --color-poison-200: #a040a0;
+  --color-poison-300: #682a68;
+  --color-ground-100: #ebd69d;
+  --color-ground-200: #e0c068;
+  --color-ground-300: #927d44;
+  --color-flying-100: #c6b7f5;
+  --color-flying-200: #a890f0;
+  --color-flying-300: #6d5e9c;
+  --color-psychic-100: #fa92b2;
+  --color-psychic-200: #f85888;
+  --color-psychic-300: #a13959;
+  --color-bug-100: #c6d16e;
+  --color-bug-200: #a8b820;
+  --color-bug-300: #6d7815;
+  --color-rock-100: #d1c17d;
+  --color-rock-200: #b8a038;
+  --color-rock-300: #786824;
+  --color-ghost-100: #a292bc;
+  --color-ghost-200: #705898;
+  --color-ghost-300: #493963;
+  --color-dark-100: #a29288;
+  --color-dark-200: #705848;
+  --color-dark-300: #49392f;
+  --color-dragon-100: #a27dfa;
+  --color-dragon-200: #7038f8;
+  --color-dragon-300: #4924a1;
+  --color-steel-100: #d1d1e0;
+  --color-steel-200: #b8b8d0;
+  --color-steel-300: #787887;
+  --color-fairy-100: #f4bdc9;
+  --color-fairy-200: #ee99ac;
+  --color-fairy-300: #9b6470;
+}
+
+@theme {
+  --animate-sky-twinkle: sky-twinkle 3s steps(3, end) infinite;
+  --animate-sky-drift: sky-drift 90s linear infinite;
+  --animate-shooting-star: shooting-star 29s linear infinite;
+
+  @keyframes sky-twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
   }
-  /* 
-  primary color: #423086,
-  background: #121212,
-  */
-  .dark {
-    --primary: 231, 6%, 45%; /* #6C6E79 */
-    --primary-accent: 253.1, 67.6%, 58.8%; /* #6e4fdd */
-    --primary-hover: 230.8, 5.1%, 50%; /* #797B86 */
-    --primary-accent-hover: 252, 46%, 51%; /* #6049BC */
-    --fg: 240, 6.2%, 93.7%; /* #eeeef0 */
-    --fg-accent: 245, 100%, 93%; /* #E0DDFF */
-    --canvas: 240, 5.3%, 7.5%; /* #121214 */
-    --canvas-accent: 244.3, 30.4%, 9%; /* #11101e */
-    --canvas-muted: 240, 3.8%, 10.2%; /* #19191B */
-    --fg-muted: 234.5, 7.7%, 72%; /* #B2B3BD */
-    --fg-accent-muted: 250, 100%, 82%; /* #B3A4FF */
-    --fg-disabled: 230.8, 5.1%, 50%; /* #797B86 */
-    --fg-accent-disabled: 252, 46%, 51%; /* #6049BC */
-    --canvas-muted: 240, 3.8%, 10.2%; /* #19191b */
-    --canvas-accent-muted: 246.3, 31.1%, 12%; /* #171528 */
-    --panel: 225, 5.6%, 14.1%; /* #222326 */
-    --panel-accent: 251.3, 45.3%, 20.8%; /* #261d4d */
-    --panel-hover: 228, 5.7%, 17.1%; /* #292a2e */
-    --panel-accent-hover: 254.2, 54.3%, 27.5%; /* #32206C */
-    --panel-active: 230, 5.9%, 20%; /* #303136 */
-    --panel-accent-active: 253, 50.3%, 32.4%; /* #3B297C */
-    --border: 231.4, 5.8%, 23.7%; /* #393A40 */
-    --border-accent: 251.9, 45.3%, 37.3%; /* #45348a */
-    --border-interactive: 226.7, 6%, 29.2%; /* #46484f */
-    --border-accent-interactive: 251.4, 42.2%, 44.1%; /* #5341A0 */
-    --focus: 234.5, 5.5%, 39.4%; /* #5f606a */
-    --focus-accent: 252, 48.1%, 53.1%; /* #654EC1 */
+
+  @keyframes sky-drift {
+    from {
+      transform: translate3d(-180px, 0, 0);
+    }
+    to {
+      transform: translate3d(105vw, 0, 0);
+    }
+  }
+
+  @keyframes shooting-star {
+    0% {
+      opacity: 0;
+      transform: rotate(var(--shoot-angle)) translate3d(0, 0, 0) scaleX(0.35);
+    }
+    0.5% {
+      opacity: 1;
+    }
+    3.5% {
+      opacity: 1;
+      transform: rotate(var(--shoot-angle)) translate3d(115vw, 0, 0) scaleX(1);
+    }
+    4.5%,
+    100% {
+      opacity: 0;
+      transform: rotate(var(--shoot-angle)) translate3d(125vw, 0, 0) scaleX(0.6);
+    }
   }
 }
+
+@utility pixel-sparkle {
+  box-shadow:
+    -2px 0 0 currentColor,
+    2px 0 0 currentColor,
+    0 -2px 0 currentColor,
+    0 2px 0 currentColor;
+}
+
 /* I need to have colors for red, red arrow, red hover, red arrow hover and save for the greens */
 
 @layer base {
   body {
-    --c1: #444cf7;
-    --c2: #e5e5f7;
-    @apply bg-canvas text-fg;
-    background-image: linear-gradient(
-        hsl(var(--border-accent)) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to right, hsl(var(--border-accent)) 1px, transparent 1px);
-    background-size: 100px 100px;
+    @apply text-fg;
+    background: linear-gradient(
+      var(--canvas-1),
+      var(--canvas-2),
+      var(--canvas-3)
+    );
   }
 }
 
@@ -115,9 +292,72 @@
   .stripes {
     background-image: linear-gradient(
       0deg,
-      hsl(var(--panel-active)) 50%,
-      hsl(var(--primary-accent)) 50%
+      var(--panel-active) 50%,
+      var(--primary-accent) 50%
     );
     background-size: 10px 10px;
+  }
+
+  .arrow-up {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -10;
+      background: rgba(0, 0, 0, 0.5);
+      clip-path: polygon(
+        50% 0,
+        100% 50%,
+        80% 50%,
+        80% 100%,
+        20% 100%,
+        20% 50%,
+        0 50%
+      );
+    }
+
+    &:hover::after {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    &::before {
+      content: "";
+      display: block;
+    }
+  }
+  .arrow-down {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -10;
+      background: rgba(0, 0, 0, 0.5);
+      clip-path: polygon(
+        0 50%,
+        20% 50%,
+        20% 0,
+        80% 0,
+        80% 50%,
+        100% 50%,
+        50% 100%
+      );
+    }
+
+    &:hover::after {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    &::before {
+      content: "";
+      display: block;
+    }
   }
 }

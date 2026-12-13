@@ -8,9 +8,9 @@ type PokemonLayoutProps = {
 
 export default function PokemonLayout({ children }: PokemonLayoutProps) {
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <OptionsBar />
       <Suspense fallback={<Loading />}>{children}</Suspense>
-    </>
+    </div>
   );
 }

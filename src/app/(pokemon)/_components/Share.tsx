@@ -1,19 +1,15 @@
 "use client";
-import React, { useState } from "react";
-import { useAtom, useAtomValue } from "jotai";
-import {
-  guessedItemsAtom,
-  currentGameMode,
-  pokemonToGuessAtom,
-  gameOverAtom,
-  guessAtom,
-  Pokemon,
-  dailyDataAtom,
-} from "@/atoms/GameAtoms";
+import { useState } from "react";
+import { useAtomValue } from "jotai";
+import { useGameState } from "@/hooks/useGameState";
+import { guessedItemsAtom, solutionsByModeAtom } from "@/atoms/GameAtoms";
+import { classicDailyAtom, whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
 import { Button } from "@/components/ui/Button";
-import { defaultGuesses } from "@/constants";
-import { Icon } from "@/components/Icon";
-import { useSearchParams } from "next/navigation";
+import { defaultAttempts } from "@/constants";
+import { getPokemon } from "@/constants/pokedex";
+import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
+import { usePathname } from "next/navigation";
+import { Share2, ClipboardCheck } from "lucide-react";
 
 const emojis: { [key: string]: string } = {
   incorrect: "🟥",
@@ -23,16 +19,19 @@ const emojis: { [key: string]: string } = {
 };
 
 export default function Share() {
-  const mode = useAtomValue(currentGameMode);
-  const correctAnswer = useAtomValue(pokemonToGuessAtom)[
-    mode
-  ] as Pokemon | null;
-  const attempts = useAtomValue(guessAtom)[mode];
+  const { mode, isUnlimited } = useGameMode();
+  const correctAnswerId = useAtomValue(solutionsByModeAtom)[mode];
   const guesses = useAtomValue(guessedItemsAtom)[mode];
-  const gameOver = useAtomValue(gameOverAtom);
-  const [{ data }] = useAtom(dailyDataAtom);
+  // Puzzle day number for the share text (e.g. "Pokedexle classic 51"), from Dexie.
+  const dailyByMode = {
+    classic: useAtomValue(classicDailyAtom),
+    whosthatpokemon: useAtomValue(whosthatpokemonDailyAtom),
+  };
+  const dailyDay = isDailyMode(mode)
+    ? dailyByMode[mode]?.puzzle.day
+    : undefined;
   const [isCopied, setIsCopied] = useState(false);
-  const searchParams = useSearchParams();
+  const { isGameOver, hasWon } = useGameState();
 
   const comparePokemonValue = (
     correctValue: number,
@@ -51,16 +50,18 @@ export default function Share() {
     );
   };
 
-  const encodeAnswer = (answer: Pokemon | null): string => {
-    if (!answer) return "";
-    return encodeURIComponent(btoa(String(answer.id)));
+  const encodeAnswer = (answerId: number | null): string => {
+    if (answerId === null) return "";
+    return encodeURIComponent(btoa(String(answerId)));
   };
 
   const createEmojiGrid = (): string => {
-    if (!correctAnswer) return ""; // Handle null value for correctAnswer
+    if (correctAnswerId === null) return ""; // Handle null value for correctAnswerId
+    const correctAnswer = getPokemon(correctAnswerId);
 
     return guesses
-      .map((guess) => {
+      .map((guessId) => {
+        const guess = getPokemon(guessId);
         const generationEmoji = comparePokemonValue(
           correctAnswer.generation,
           guess.generation,
@@ -82,18 +83,19 @@ export default function Share() {
       .join("\n");
   };
 
-  const location = searchParams.has("mode")
-    ? `${window.location.href}&x=${encodeAnswer(correctAnswer)}`
-    : window.location.href;
+  const gamePath = window.location.origin + usePathname();
+
+  const location = isUnlimited
+    ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}`
+    : gamePath;
 
   const handleShareClick = async (): Promise<void> => {
     const grid = createEmojiGrid();
+    const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
     //! Shows X/6 if answer is guessed on 6th try
     const textToCopy = `
-Pokedexle ${mode} ${data?.day} ${
-      attempts >= 0 && guesses.some((item) => item.name === correctAnswer?.name)
-        ? `${guesses.length}/${defaultGuesses}`
-        : `X/${defaultGuesses}`
+Pokedexle ${mode}${daySuffix} ${
+      hasWon ? `${guesses.length}/${defaultAttempts}` : `X/${defaultAttempts}`
     }
 ${grid}
 ${location}
@@ -110,21 +112,21 @@ ${location}
     }
   };
 
-  // If the game is not over or if correctAnswer is null, we won't render the Share button.
-  if (!gameOver || !correctAnswer) {
+  // If the game is not over or if correctAnswerId is null, we won't render the Share button.
+  if (!isGameOver || correctAnswerId === null) {
     return null;
   }
 
   return (
-    <Button onPress={handleShareClick} variant="flat" className="flex gap-2">
+    <Button onClick={handleShareClick} variant="flat" className="flex gap-2">
       {!isCopied ? (
         <>
-          <Icon name="heroicons-share-solid" className="size-5" />
+          <Share2 className="size-5" />
           Share
         </>
       ) : (
         <>
-          <Icon name="pixelarticons-check" className="size-5" />
+          <ClipboardCheck className="size-5" />
           Copied
         </>
       )}

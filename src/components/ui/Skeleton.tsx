@@ -1,4 +1,4 @@
-import { cnBase } from "tailwind-variants";
+import { cn } from "tailwind-variants";
 
 function Skeleton({
   className,
@@ -6,7 +6,8 @@ function Skeleton({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cnBase("bg-canvas-muted animate-pulse rounded-md", className)}
+      data-slot="skeleton"
+      className={cn("animate-pulse rounded-md bg-muted", className)}
       {...props}
     />
   );

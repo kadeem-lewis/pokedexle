@@ -1,0 +1,52 @@
+"use client";
+import React from "react";
+import { useSetAtom } from "jotai";
+import { useGameState } from "@/hooks/useGameState";
+import { newGameAtom } from "@/atoms/GameAtoms";
+import Countdown from "./Countdown";
+import DailyGuessDistribution from "./DailyGuessDistribution";
+import Share from "./Share";
+import { Button } from "@/components/ui/Button";
+import { useGameMode } from "@/hooks/useGameMode";
+
+type GameOverProps = {
+  children?: React.ReactNode;
+};
+
+export default function GameOver({ children }: GameOverProps) {
+  const { mode, isUnlimited } = useGameMode();
+  const setNewGame = useSetAtom(newGameAtom);
+  const { hasWon } = useGameState();
+
+  const handleNewGameClick = () => {
+    setNewGame(mode);
+  };
+
+  return (
+    <div className="mt-6 flex flex-col items-center justify-center">
+      <div className="text-3xl">
+        {hasWon ? <p>You won!!</p> : <p>You Lost. Better luck Next Time!</p>}
+      </div>
+      <div className="text-center">{children}</div>
+      {isUnlimited ? (
+        <div className="flex justify-center gap-4 text-2xl">
+          <span>Wanna try again?</span>
+          <Button
+            variant="flat"
+            className="bg-blue-400 hover:bg-blue-500"
+            onClick={() => handleNewGameClick()}
+          >
+            New Game
+          </Button>
+        </div>
+      ) : (
+        <>
+          <DailyGuessDistribution />
+          <p className="text-2xl">New Game in:</p>
+          <Countdown />
+        </>
+      )}
+      <Share />
+    </div>
+  );
+}

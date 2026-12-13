@@ -2,19 +2,46 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client"
+  output        = "../src/app/generated/prisma"
+  runtime       = "cloudflare"
+  compilerBuild = "small"
 }
 
 datasource db {
-  provider = "postgresql"
-  url  	= env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider = "sqlite"
+}
+
+enum DailyMode {
+  classic
+  whosthatpokemon
 }
 
 model Daily {
-  id String @id @default(uuid())
-  day Int @unique
-  date DateTime @db.Date @unique
-  classicId Int @unique
-  whosThatPokemonId Int @unique
+  day       Int
+  date      String
+  mode      DailyMode
+  pokemonId Int
+  stats     DailyStats?
+
+  @@id([day, mode])
+  @@unique([date, mode])
+}
+
+model DailyStats {
+  day       Int
+  mode      DailyMode
+  plays     Int       @default(0)
+  wins      Int       @default(0)
+  guesses   Json
+  updatedAt String
+  daily     Daily     @relation(fields: [day, mode], references: [day, mode], onDelete: Cascade)
+
+  @@id([day, mode])
+}
+
+model Queue {
+  mode      DailyMode @id
+  data      Json
+  updatedAt String
 }

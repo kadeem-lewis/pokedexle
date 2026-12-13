@@ -1,0 +1,51 @@
+"use client";
+import { useEffect } from "react";
+import { useAtom, useAtomValue } from "jotai";
+import { useGameState } from "@/hooks/useGameState";
+import {
+  whosthatpokemonDailyAtom,
+  whosthatpokemonDayAtom,
+} from "@/atoms/DailyAtoms";
+import ImagePanel from "./ImagePanel";
+import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
+import { Skeleton } from "@/components/ui/Skeleton";
+import DailyCommunityStats from "@/app/(pokemon)/_components/DailyCommunityStats";
+import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
+import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
+import Attempts from "@/app/(pokemon)/_components/Attempts";
+
+type DailyGameProps = {
+  day?: number | null;
+};
+
+export default function DailyGame({ day = null }: DailyGameProps) {
+  const [currentDay, setCurrentDay] = useAtom(whosthatpokemonDayAtom);
+  const daily = useAtomValue(whosthatpokemonDailyAtom);
+  const { isGameOver } = useGameState();
+
+  useEffect(() => {
+    setCurrentDay(day);
+    return () => setCurrentDay(null);
+  }, [day, setCurrentDay]);
+
+  // Until the atom points at the day this page asked for, don't show the previous puzzle.
+  if (currentDay !== day || daily === undefined) {
+    return <Skeleton className="h-48" />;
+  }
+  if (daily === null) return <DailyUnavailable />;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Attempts />
+
+      <ImagePanel correctAnswerId={daily.puzzle.pokemonId} />
+      {!isGameOver && (
+        <div className="flex flex-col gap-0.5">
+          <PokemonSearch />
+          <DailyCommunityStats />
+        </div>
+      )}
+      <PokemonTypes />
+    </div>
+  );
+}
