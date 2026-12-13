@@ -8,9 +8,11 @@ const buttonVariants = tv(
       variant: {
         classic: "",
         flat: "border-2 border-white text-white outline outline-black",
+        menu: "rounded-md border-3 hover:bg-white hover:dark:bg-popover",
       },
       size: {
         default: "px-2 py-1",
+        square: "p-1",
         tall: "px-px py-0.5",
       },
     },

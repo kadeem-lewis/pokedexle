@@ -2,9 +2,14 @@
 import { useEffect } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { classicDailyAtom, classicDayAtom } from "@/atoms/DailyAtoms";
+import { useGameState } from "@/hooks/useGameState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
 import PokemonFeedback from "./PokemonFeedback";
+import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
+import DailyCommunityStats from "@/app/(pokemon)/_components/DailyCommunityStats";
+import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
+import Attempts from "@/app/(pokemon)/_components/Attempts";
 
 type DailyGameProps = {
   day?: number | null;
@@ -13,6 +18,7 @@ type DailyGameProps = {
 export default function DailyGame({ day = null }: DailyGameProps) {
   const [currentDay, setCurrentDay] = useAtom(classicDayAtom);
   const daily = useAtomValue(classicDailyAtom);
+  const { isGameOver } = useGameState();
 
   useEffect(() => {
     setCurrentDay(day);
@@ -25,5 +31,17 @@ export default function DailyGame({ day = null }: DailyGameProps) {
   }
   if (daily === null) return <DailyUnavailable />;
 
-  return <PokemonFeedback correctAnswerId={daily.puzzle.pokemonId} />;
+  return (
+    <div className="flex flex-col gap-4">
+      <Attempts />
+      <PokemonFeedback correctAnswerId={daily.puzzle.pokemonId} />
+      {!isGameOver && (
+        <div className="flex flex-col gap-0.5">
+          <PokemonSearch />
+          <DailyCommunityStats />
+        </div>
+      )}
+      <PokemonTypes />
+    </div>
+  );
 }

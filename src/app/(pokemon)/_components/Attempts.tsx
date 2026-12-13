@@ -18,16 +18,16 @@ export default function Attempts() {
   const guessedItems = useAtomValue(guessedItemsAtom)[mode];
 
   return (
-    <div className="my-4 flex flex-row justify-end gap-0.5">
+    <div className="flex flex-row justify-end gap-0.5">
       {[...Array(defaultAttempts)].map((value, index) => {
         const guessedId = guessedItems[defaultAttempts - 1 - index];
         return (
           <HoverCard key={index}>
-            <HoverCardTrigger delay={0}>
+            <HoverCardTrigger delay={100}>
               <Image
                 width={24}
                 height={24}
-                src="./svgs/pokeball.svg"
+                src="/svgs/pokeball.svg"
                 alt="Pokeball Icon"
                 className={index + 1 > attempts ? "grayscale" : ""}
               />

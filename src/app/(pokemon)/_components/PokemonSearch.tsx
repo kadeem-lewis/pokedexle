@@ -63,7 +63,7 @@ export default function PokemonSearch() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="my-4 flex flex-row gap-2">
+      <form onSubmit={handleSubmit} className="flex items-center gap-4">
         <Combobox
           items={filteredItems}
           filter={null}
@@ -75,6 +75,7 @@ export default function PokemonSearch() {
           isItemEqualToValue={(a, b) => a.id === b.id}
         >
           <ComboboxInput
+            variant="pokemon"
             className="flex-1"
             aria-label="Search pokémon by name or type..."
           />

@@ -80,27 +80,34 @@ export const recordStreakCompletionAtom = atom(
 );
 recordStreakCompletionAtom.debugLabel = "recordStreakCompletionAtom";
 
-export const statsModeAtom = atom<DailyMode>(DEFAULT_STATS_MODE);
-statsModeAtom.debugLabel = "statsModeAtom";
-
 const noClientDb = {
   subscribe() {
     return { unsubscribe() {} };
   },
 };
 
+const createModeStatsAtom = (mode: DailyMode) =>
+  atomWithObservable<ModeStats | undefined>(
+    (get) => {
+      const today = get(todayAtom);
+      if (today === null) return noClientDb;
+
+      return liveQuery(() => fetchModeStats(mode));
+    },
+    { initialValue: undefined },
+  );
+
 /**
- * Live view of per-mode personal stats (excluding archive plays) from Dexie `db.progress`.
+ * Live views of per-mode personal stats (excluding archive plays) from Dexie `db.progress`.
  * `undefined` = loading / not yet mounted on client.
  */
-export const modeStatsAtom = atomWithObservable<ModeStats | undefined>(
-  (get) => {
-    const today = get(todayAtom);
-    if (today === null) return noClientDb;
-
-    const mode = get(statsModeAtom);
-    return liveQuery(() => fetchModeStats(mode));
-  },
-  { initialValue: undefined },
-);
-modeStatsAtom.debugLabel = "modeStatsAtom";
+export const modeStatsAtomsByMode: Record<
+  DailyMode,
+  ReturnType<typeof createModeStatsAtom>
+> = {
+  classic: createModeStatsAtom(DailyMode.classic),
+  whosthatpokemon: createModeStatsAtom(DailyMode.whosthatpokemon),
+};
+modeStatsAtomsByMode.classic.debugLabel = "classicModeStatsAtom";
+modeStatsAtomsByMode.whosthatpokemon.debugLabel =
+  "whosthatpokemonModeStatsAtom";

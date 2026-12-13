@@ -2,13 +2,15 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import { useAtomValue } from "jotai";
-import { guessedItemsAtom } from "@/atoms/GameAtoms";
+import { guessedItemsAtom, attemptsAtom } from "@/atoms/GameAtoms";
 import FeedbackRow from "./FeedbackRow";
-import GameOverContent from "@/app/(pokemon)/_components/content/GameOver";
+import GameOver from "@/app/(pokemon)/_components/GameOver";
 import { HEADINGS } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { useGameMode } from "@/hooks/useGameMode";
 import { useGameState } from "@/hooks/useGameState";
+import { Tile } from "@/components/ui/Tile";
+import { defaultAttempts } from "@/constants";
 
 type PokemonFeedbackProps = {
   correctAnswerId: number;
@@ -19,6 +21,7 @@ export default function PokemonFeedback({
 }: PokemonFeedbackProps) {
   const { mode } = useGameMode();
   const guessedIds = useAtomValue(guessedItemsAtom)[mode];
+  const attempts = useAtomValue(attemptsAtom)[mode];
   const { isGameOver } = useGameState();
   const correctPokemon = getPokemon(correctAnswerId);
 
@@ -39,18 +42,24 @@ export default function PokemonFeedback({
             {HEADINGS.map((heading) => (
               <div
                 key={heading}
-                className="basis-1/6 text-center font-pokemon-ds font-medium uppercase"
+                className="relative basis-1/6 text-center font-pokemon-ds font-medium uppercase before:absolute before:inset-0 before:my-auto before:h-3 before:rounded-md before:border before:border-border before:bg-border"
               >
-                {heading}
+                <span className="text-shadow relative">{heading}</span>
               </div>
             ))}
-            {feedbackStatements}
+            {attempts === defaultAttempts
+              ? Array.from({ length: HEADINGS.length }).map((_, index) => (
+                  <Tile key={index} status="neutral">
+                    <span className="font-semibold">???</span>
+                  </Tile>
+                ))
+              : feedbackStatements}
           </div>
         </div>
       )}
       {isGameOver && (
         <div autoFocus>
-          <GameOverContent>
+          <GameOver>
             <p>
               The secret answer was{" "}
               <span className="font-bold capitalize">
@@ -63,7 +72,7 @@ export default function PokemonFeedback({
               width={400}
               alt={`${correctPokemon.name} sprite`}
             />
-          </GameOverContent>
+          </GameOver>
         </div>
       )}
     </>

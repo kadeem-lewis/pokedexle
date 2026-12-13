@@ -12,9 +12,8 @@ import { addGuessedItemAtom } from "../GameAtoms";
 import {
   GLOBAL_STREAK_STORAGE_KEY,
   globalStreakAtom,
-  modeStatsAtom,
+  modeStatsAtomsByMode,
   parseStatsMode,
-  statsModeAtom,
   validateStreakAtom,
 } from "../StatsAtoms";
 
@@ -78,13 +77,17 @@ describe("StatsAtoms", () => {
     );
 
     const store = createStore();
-    const unsubStats = store.sub(modeStatsAtom, () => {});
+    const unsubClassicStats = store.sub(modeStatsAtomsByMode.classic, () => {});
+    const unsubWtpStats = store.sub(
+      modeStatsAtomsByMode.whosthatpokemon,
+      () => {},
+    );
     const unsubStreak = store.sub(globalStreakAtom, () => {});
     const unsubClassic = store.sub(classicDailyAtom, () => {});
     const unsubWtp = store.sub(whosthatpokemonDailyAtom, () => {});
 
     await vi.waitFor(() => {
-      expect(store.get(modeStatsAtom)?.plays).toBe(0);
+      expect(store.get(modeStatsAtomsByMode.classic)?.plays).toBe(0);
       expect(store.get(classicDailyAtom)?.puzzle.day).toBe(5);
       expect(store.get(whosthatpokemonDailyAtom)?.puzzle.day).toBe(5);
     });
@@ -96,7 +99,7 @@ describe("StatsAtoms", () => {
     });
     await store.set(addGuessedItemAtom, MOCK_IDS[0], "classic");
 
-    expect(store.get(modeStatsAtom)?.plays).toBe(0);
+    expect(store.get(modeStatsAtomsByMode.classic)?.plays).toBe(0);
     expect(store.get(globalStreakAtom).currentStreak).toBe(0);
 
     // Switch back to today's classic daily and solve it in 1 guess
@@ -107,10 +110,10 @@ describe("StatsAtoms", () => {
     await store.set(addGuessedItemAtom, MOCK_IDS[1], "classic");
 
     await vi.waitFor(() => {
-      expect(store.get(modeStatsAtom)?.plays).toBe(1);
+      expect(store.get(modeStatsAtomsByMode.classic)?.plays).toBe(1);
     });
-    expect(store.get(modeStatsAtom)?.wins).toBe(1);
-    expect(store.get(modeStatsAtom)?.guesses["1"]).toBe(1);
+    expect(store.get(modeStatsAtomsByMode.classic)?.wins).toBe(1);
+    expect(store.get(modeStatsAtomsByMode.classic)?.guesses["1"]).toBe(1);
 
     const streakAfterClassic = store.get(globalStreakAtom);
     expect(streakAfterClassic.currentStreak).toBe(1);
@@ -129,12 +132,12 @@ describe("StatsAtoms", () => {
     await store.set(addGuessedItemAtom, MOCK_IDS[2], "whosthatpokemon");
     expect(store.get(globalStreakAtom).currentStreak).toBe(1);
 
-    store.set(statsModeAtom, "whosthatpokemon");
     await vi.waitFor(() => {
-      expect(store.get(modeStatsAtom)?.plays).toBe(1);
+      expect(store.get(modeStatsAtomsByMode.whosthatpokemon)?.plays).toBe(1);
     });
 
-    unsubStats();
+    unsubClassicStats();
+    unsubWtpStats();
     unsubStreak();
     unsubClassic();
     unsubWtp();

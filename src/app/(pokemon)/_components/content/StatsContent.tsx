@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import type { Route } from "next";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useAtom, useAtomValue } from "jotai";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useAtomValue } from "jotai";
 import { FlameIcon, SnowflakeIcon, TrophyIcon } from "lucide-react";
 import {
   Bar,
@@ -13,12 +12,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import type { DailyMode } from "@/app/generated/prisma/enums";
 import { todayAtom } from "@/atoms/DailyAtoms";
 import {
   globalStreakAtom,
-  modeStatsAtom,
+  modeStatsAtomsByMode,
   parseStatsMode,
-  statsModeAtom,
 } from "@/atoms/StatsAtoms";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
@@ -31,38 +30,24 @@ import {
 } from "@/lib/playerStats";
 
 export default function StatsContent() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
 
-  const [mode, setMode] = useAtom(statsModeAtom);
+  const [mode, setMode] = useState<DailyMode>(() => {
+    const [segment] = pathname.split("/").filter(Boolean);
+    return parseStatsMode(segment ?? null);
+  });
   const today = useAtomValue(todayAtom);
   const streak = useAtomValue(globalStreakAtom);
-  const modeStats = useAtomValue(modeStatsAtom);
-
-  const urlMode = parseStatsMode(searchParams.get("mode"));
-
-  useEffect(() => {
-    setMode(urlMode);
-  }, [urlMode, setMode]);
+  const modeStats = useAtomValue(modeStatsAtomsByMode[mode]);
 
   const handleModeChange = (nextValue: unknown) => {
     if (typeof nextValue !== "string" || !isDailyMode(nextValue)) return;
     setMode(nextValue);
-
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("mode", nextValue);
-    router.replace(`${pathname}?${params.toString()}` as Route, {
-      scroll: false,
-    });
   };
 
   if (today === null || modeStats === undefined) {
     return (
-      <section className="my-4 flex flex-col gap-4">
-        <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">
-          Stats
-        </h2>
+      <section className="flex flex-col gap-4">
         <Skeleton className="h-32 w-full rounded-lg" />
         <Skeleton className="h-64 w-full rounded-lg" />
       </section>
@@ -76,11 +61,7 @@ export default function StatsContent() {
     modeStats.plays === 0 ? "0%" : `${modeStats.winRate.toFixed(1)}%`;
 
   return (
-    <section className="my-4 flex flex-col gap-4">
-      <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">
-        Stats
-      </h2>
-
+    <section className="flex flex-col gap-4">
       <section
         aria-label="Global streak"
         className="rounded-lg border border-border bg-panel p-4 text-base"
