@@ -7,11 +7,17 @@ import { XIcon } from "lucide-react";
 
 import { CnButton as Button } from "@/components/ui/CnButton";
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+const createDialogHandle = DialogPrimitive.createHandle;
+
+function Dialog<Payload = unknown>({
+  ...props
+}: DialogPrimitive.Root.Props<Payload>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
-function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
+function DialogTrigger<Payload = unknown>({
+  ...props
+}: DialogPrimitive.Trigger.Props<Payload>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
@@ -146,6 +152,7 @@ function DialogDescription({
 }
 
 export {
+  createDialogHandle,
   Dialog,
   DialogClose,
   DialogContent,
