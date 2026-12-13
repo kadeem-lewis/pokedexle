@@ -11097,7 +11097,7 @@
     ],
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/925.png",
     "height": 3,
-    "weight": 23
+    "weight": 28
   },
   {
     "id": 926,
@@ -12129,7 +12129,7 @@
     ],
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1011.png",
     "height": 4,
-    "weight": 97
+    "weight": 44
   },
   {
     "id": 1012,
