@@ -30,7 +30,6 @@
     "@sentry/nextjs": "10.45.0",
     "date-fns": "^4.1.0",
     "dexie": "^4.4.7",
-    "dexie-react-hooks": "^4.4.0",
     "dotenv": "^17.3.1",
     "fuse.js": "^7.1.0",
     "jotai": "^3.1.0",
