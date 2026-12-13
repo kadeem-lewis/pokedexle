@@ -1,4 +1,4 @@
-export default function page() {
+export default function SettingsContent() {
   return (
     <div className="text-xl">
       <p className="text-2xl font-semibold">Unlimited</p>

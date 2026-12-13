@@ -1,13 +1,13 @@
-import { Tile } from "@/components/ui/Tile";
 import Image from "next/image";
+import { Tile } from "@/components/ui/Tile";
 import { HEADINGS, defaultAttempts } from "@/constants";
+import { pokedex } from "@/constants/pokedex";
 import {
   decimeterToImperial,
   hectogramToImperial,
 } from "@/helpers/Conversions";
-import { Pokemon } from "@/atoms/GameAtoms";
 
-export default function HowToPlayContent({ pokedex }: { pokedex: Pokemon[] }) {
+export default function HowToPlayContent() {
   return (
     <div className="space-y-2 text-2xl">
       <p>Guess the pokemon in {defaultAttempts} tries</p>
