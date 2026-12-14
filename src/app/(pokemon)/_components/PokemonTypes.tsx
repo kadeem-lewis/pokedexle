@@ -1,5 +1,4 @@
 "use client";
-import { useMemo } from "react";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { useAtomValue } from "jotai";
 import { guessedItemsAtom, solutionsByModeAtom } from "@/atoms/GameAtoms";
@@ -33,27 +32,23 @@ export default function PokemonTypes() {
   const { mode } = useGameMode();
   const guessedIds = useAtomValue(guessedItemsAtom)[mode];
   const pokemonToGuessId = useAtomValue(solutionsByModeAtom)[mode];
-  const pokemonToGuess =
-    pokemonToGuessId !== null ? getPokemon(pokemonToGuessId) : null;
-  const guessedItems = useMemo(() => guessedIds.map(getPokemon), [guessedIds]);
+  const pokemonToGuess = pokemonToGuessId !== null ? getPokemon(pokemonToGuessId) : null;
+  const guessedItems = guessedIds.map(getPokemon);
   //if the type isnt in the correct answer but it was guess disable it
   //if the type is in the guessed items array and in the correct answer then highlight it
-  const getTypeEffect = (
-    type: PokemonType,
-  ): "highlighted" | "disabled" | "default" => {
+
+  const getTypeEffect = (type: PokemonType): "highlighted" | "disabled" | "default" => {
     if (guessedItems.length) {
       if (
         guessedItems.some(
-          (item) =>
-            item.types.includes(type) && pokemonToGuess?.types.includes(type),
+          (item) => item.types.includes(type) && pokemonToGuess?.types.includes(type),
         )
       ) {
         return "highlighted";
       }
       if (
         guessedItems.some(
-          (item) =>
-            item.types.includes(type) && !pokemonToGuess?.types.includes(type),
+          (item) => item.types.includes(type) && !pokemonToGuess?.types.includes(type),
         )
       ) {
         return "disabled";

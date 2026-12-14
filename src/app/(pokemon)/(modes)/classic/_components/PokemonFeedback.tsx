@@ -1,5 +1,4 @@
 "use client";
-import { useMemo } from "react";
 import Image from "next/image";
 import { useAtomValue } from "jotai";
 import { guessedItemsAtom, attemptsAtom } from "@/atoms/GameAtoms";
@@ -16,24 +15,16 @@ type PokemonFeedbackProps = {
   correctAnswerId: number;
 };
 
-export default function PokemonFeedback({
-  correctAnswerId,
-}: PokemonFeedbackProps) {
+export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProps) {
   const { mode } = useGameMode();
   const guessedIds = useAtomValue(guessedItemsAtom)[mode];
   const attempts = useAtomValue(attemptsAtom)[mode];
   const { isGameOver } = useGameState();
   const correctPokemon = getPokemon(correctAnswerId);
 
-  const feedbackStatements = useMemo(() => {
-    return guessedIds.map((guessedId) => (
-      <FeedbackRow
-        guessedId={guessedId}
-        key={guessedId}
-        correctId={correctAnswerId}
-      />
-    ));
-  }, [guessedIds, correctAnswerId]);
+  const feedbackStatements = guessedIds.map((guessedId) => (
+    <FeedbackRow guessedId={guessedId} key={guessedId} correctId={correctAnswerId} />
+  ));
   return (
     <>
       {!isGameOver && (
@@ -62,9 +53,7 @@ export default function PokemonFeedback({
           <GameOver>
             <p>
               The secret answer was{" "}
-              <span className="font-bold capitalize">
-                {correctPokemon.name}
-              </span>
+              <span className="font-bold capitalize">{correctPokemon.name}</span>
             </p>
             <Image
               src={correctPokemon.sprite}

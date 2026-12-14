@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAtom, useAtomValue } from "jotai";
 import Fuse from "fuse.js";
 import { CheckIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react";
-import {
-  archiveAtom,
-  archiveModeAtom,
-  parseArchiveMode,
-} from "@/atoms/ArchiveAtoms";
+import { archiveAtom, archiveModeAtom, parseArchiveMode } from "@/atoms/ArchiveAtoms";
 import { CnButton } from "@/components/ui/CnButton";
 import {
   InputGroup,
@@ -79,36 +75,26 @@ export default function Archive() {
     }
   };
 
-  const fuse = useMemo(
-    () =>
-      new Fuse(archive ?? [], {
-        keys: ["dayStr", "date", "formattedDate"],
-        threshold: 0.3,
-        ignoreLocation: true,
-      }),
-    [archive],
+  const fuse = new Fuse(archive ?? [], {
+    keys: ["dayStr", "date", "formattedDate"],
+    threshold: 0.3,
+    ignoreLocation: true,
+  });
+
+  const trimmedQuery = query.trim();
+  const matched = !archive
+    ? []
+    : trimmedQuery === ""
+      ? archive
+      : fuse.search(trimmedQuery).map((result) => result.item);
+
+  const visibleItems = matched.toSorted((a, b) =>
+    sortOrder === "newest" ? b.day - a.day : a.day - b.day,
   );
 
-  const visibleItems = useMemo(() => {
-    if (!archive) return [];
-    const trimmed = query.trim();
-    const matched =
-      trimmed === ""
-        ? archive
-        : fuse.search(trimmed).map((result) => result.item);
+  const uncompletedItems = (archive ?? []).filter((item) => !item.completed);
 
-    return [...matched].sort((a, b) =>
-      sortOrder === "newest" ? b.day - a.day : a.day - b.day,
-    );
-  }, [archive, fuse, query, sortOrder]);
-
-  const uncompletedItems = useMemo(
-    () => (archive ?? []).filter((item) => !item.completed),
-    [archive],
-  );
-
-  const isLoading =
-    archive === undefined || (archive.length > 0 && archive[0].mode !== mode);
+  const isLoading = archive === undefined || (archive.length > 0 && archive[0].mode !== mode);
 
   const navigateToDay = (day: number) => {
     router.push(`/${mode}/${day}` as Route);
@@ -116,16 +102,13 @@ export default function Archive() {
 
   const handlePlayRandom = () => {
     if (uncompletedItems.length === 0) return;
-    const randomItem =
-      uncompletedItems[Math.floor(Math.random() * uncompletedItems.length)];
+    const randomItem = uncompletedItems[Math.floor(Math.random() * uncompletedItems.length)];
     navigateToDay(randomItem.day);
   };
 
   return (
     <section className="my-4 flex h-full flex-col gap-4">
-      <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">
-        Archive
-      </h2>
+      <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">Archive</h2>
 
       <Tabs value={mode} onValueChange={handleModeChange}>
         <TabsList>
@@ -160,11 +143,7 @@ export default function Archive() {
             )}
           </InputGroup>
 
-          <Select
-            items={SORT_LABELS}
-            value={sortOrder}
-            onValueChange={handleSortChange}
-          >
+          <Select items={SORT_LABELS} value={sortOrder} onValueChange={handleSortChange}>
             <SelectTrigger aria-label="Sort archive" className="w-28 bg-panel">
               <SelectValue />
             </SelectTrigger>
@@ -212,15 +191,11 @@ export default function Archive() {
                           }
                         }}
                       >
-                        <TableCell className="font-medium">
-                          Pokédexle #{item.day}
-                        </TableCell>
+                        <TableCell className="font-medium">Pokédexle #{item.day}</TableCell>
                         <TableCell>{item.formattedDate}</TableCell>
                         <TableCell className="text-center">
                           <CheckIcon
-                            aria-label={
-                              item.completed ? "Completed" : "Not completed"
-                            }
+                            aria-label={item.completed ? "Completed" : "Not completed"}
                             className={
                               item.completed
                                 ? "mx-auto size-5 text-green-500"
