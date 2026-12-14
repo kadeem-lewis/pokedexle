@@ -142,13 +142,10 @@ export default function Share() {
       attempts,
     });
     const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
-    const textToCopy = `
-Pokedexle ${mode}${daySuffix} ${
+    const headerText = `Pokedexle ${mode}${daySuffix} ${
       hasWon ? `${guesses.length}/${DEFAULT_ATTEMPTS}` : `X/${DEFAULT_ATTEMPTS}`
-    }
-${grid}
-${location}
-    `;
+    }`;
+    const textToCopy = [headerText, grid, location].join("\n");
 
     try {
       await navigator.clipboard.writeText(textToCopy);
