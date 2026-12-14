@@ -15,7 +15,7 @@ export type DailyStatsSummary = {
   guesses: GuessesDistribution;
 };
 
-export type OrderedGuessEntry = {
+type OrderedGuessEntry = {
   key: string;
   label: string;
   count: number;
@@ -36,13 +36,9 @@ export const dailyStatsSubmitSchema = z
     won: z.boolean(),
     guesses: z.number().int().min(1).max(DEFAULT_ATTEMPTS).nullable(),
   })
-  .refine(
-    (data) => (data.won ? data.guesses !== null : data.guesses === null),
-    {
-      message:
-        "Winning submissions require guesses in range; losses require null",
-    },
-  );
+  .refine((data) => (data.won ? data.guesses !== null : data.guesses === null), {
+    message: "Winning submissions require guesses in range; losses require null",
+  });
 
 export const dailyStatsSummarySchema: z.ZodType<DailyStatsSummary> = z.object({
   day: z.number().int().positive(),
@@ -58,9 +54,7 @@ export const dailyStatsSummarySchema: z.ZodType<DailyStatsSummary> = z.object({
 /**
  * Create a zeroed guess-distribution map keyed by `"1"`..`maxAttempts` and `"x"` (losses).
  */
-export function createEmptyGuesses(
-  maxAttempts: number = DEFAULT_ATTEMPTS,
-): GuessesDistribution {
+export function createEmptyGuesses(maxAttempts: number = DEFAULT_ATTEMPTS): GuessesDistribution {
   const distribution: GuessesDistribution = {};
   for (let i = 1; i <= maxAttempts; i++) {
     distribution[String(i)] = 0;
@@ -85,12 +79,7 @@ export function normalizeGuesses(
 
   for (const [key, value] of Object.entries(raw)) {
     const isValidKey = key === "x" || POSITIVE_INT_KEY_REGEX.test(key);
-    if (
-      isValidKey &&
-      typeof value === "number" &&
-      Number.isInteger(value) &&
-      value >= 0
-    ) {
+    if (isValidKey && typeof value === "number" && Number.isInteger(value) && value >= 0) {
       normalized[key] = value;
     }
   }
@@ -140,9 +129,7 @@ export function formatDailyStats(
 /**
  * Return guess distribution entries ordered numerically (`"1".."N"`) followed by `"x"` (`"X"`).
  */
-export function getOrderedGuessEntries(
-  guesses: GuessesDistribution,
-): OrderedGuessEntry[] {
+export function getOrderedGuessEntries(guesses: GuessesDistribution): OrderedGuessEntry[] {
   const numericEntries = Object.entries(guesses)
     .filter(([key]) => POSITIVE_INT_KEY_REGEX.test(key))
     .sort(([a], [b]) => Number(a) - Number(b))

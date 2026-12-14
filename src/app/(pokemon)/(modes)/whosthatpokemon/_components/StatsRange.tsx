@@ -5,7 +5,7 @@ import {
   hectogramToImperial,
 } from "@/helpers/Conversions";
 
-export type StatRange = {
+type StatRange = {
   min: number;
   max: number;
 };

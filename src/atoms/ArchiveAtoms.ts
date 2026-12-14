@@ -16,7 +16,7 @@ export function parseArchiveMode(value: string | null): DailyMode {
   return isDailyMode(value) ? value : DEFAULT_ARCHIVE_MODE;
 }
 
-export type ArchiveItem = ArchiveEntry & {
+type ArchiveItem = ArchiveEntry & {
   dayStr: string;
   formattedDate: string;
 };

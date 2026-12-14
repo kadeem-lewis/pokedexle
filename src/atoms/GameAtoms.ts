@@ -66,10 +66,8 @@ guessedItemsAtom.debugLabel = "guessedItemsAtom";
 export const attemptsAtom = atom((get) => ({
   classic: get(classicDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
   classicUnlimited: get(classicUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
-  whosthatpokemon:
-    get(whosthatpokemonDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
-  whosthatpokemonUnlimited:
-    get(whosthatpokemonUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
+  whosthatpokemon: get(whosthatpokemonDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
+  whosthatpokemonUnlimited: get(whosthatpokemonUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
 }));
 attemptsAtom.debugLabel = "attemptsAtom";
 
@@ -91,7 +89,7 @@ export const dailyAtomsByMode = {
   whosthatpokemon: whosthatpokemonDailyAtom,
 } as const;
 
-export type UnlimitedMode = keyof typeof unlimitedAtomsByMode;
+type UnlimitedMode = keyof typeof unlimitedAtomsByMode;
 
 // Initializes an unlimited round from a ?x= shared challenge or picks a random Pokemon if none is persisted
 export const initUnlimitedGameAtom = atom(
@@ -107,8 +105,7 @@ export const initUnlimitedGameAtom = atom(
         };
       }
       if (prev.solution !== null) return prev;
-      const randomPokemonId =
-        pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
+      const randomPokemonId = pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
       return {
         solution: randomPokemonId,
         guessedIds: [],
@@ -127,8 +124,7 @@ export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
   if (!isUnlimitedMode(mode)) return;
 
   // Create a new Pokemon to guess.
-  const newPokemonToGuess =
-    pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
+  const newPokemonToGuess = pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
 
   set(unlimitedAtomsByMode[mode], {
     solution: newPokemonToGuess,

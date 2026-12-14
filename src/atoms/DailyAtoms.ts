@@ -18,7 +18,7 @@ export const whosthatpokemonDayAtom = atom<number | null>(null);
 whosthatpokemonDayAtom.debugLabel = "whosthatpokemonDayAtom";
 
 /** `null` = no puzzle cached for that day/date; otherwise the puzzle and its saved progress (if any). */
-export type DailyResult = Awaited<ReturnType<typeof fetchDailyForMode>>;
+type DailyResult = Awaited<ReturnType<typeof fetchDailyForMode>>;
 
 // Never emits, so the atom stays at `initialValue` (undefined = loading) until the date is known.
 // Used on the server and on the first client render, and never touches IndexedDB.
@@ -52,8 +52,5 @@ const createDailyAtom = (mode: DailyMode, dayAtom: typeof classicDayAtom) =>
 export const classicDailyAtom = createDailyAtom("classic", classicDayAtom);
 classicDailyAtom.debugLabel = "classicDailyAtom";
 
-export const whosthatpokemonDailyAtom = createDailyAtom(
-  "whosthatpokemon",
-  whosthatpokemonDayAtom,
-);
+export const whosthatpokemonDailyAtom = createDailyAtom("whosthatpokemon", whosthatpokemonDayAtom);
 whosthatpokemonDailyAtom.debugLabel = "whosthatpokemonDailyAtom";

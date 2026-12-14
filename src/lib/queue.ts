@@ -19,10 +19,10 @@ const dailyQueueSchema = z.object({
   queue: z.array(queueItemSchema),
 });
 
-export type QueueItem = z.infer<typeof queueItemSchema>;
-export type DailyQueue = z.infer<typeof dailyQueueSchema>;
+type QueueItem = z.infer<typeof queueItemSchema>;
+type DailyQueue = z.infer<typeof dailyQueueSchema>;
 
-export type QueueSummary = {
+type QueueSummary = {
   mode: DailyMode;
   length: number;
   cycleNumber: number;
@@ -35,22 +35,12 @@ export type QueueSummary = {
  * Create a newly shuffled cycle of queue items, swapping the first element if it
  * matches `lastUsedId` so consecutive cycles never repeat back-to-back.
  */
-export function createNewQueue(
-  sourceIds: readonly number[],
-  lastUsedId?: number,
-): QueueItem[] {
+export function createNewQueue(sourceIds: readonly number[], lastUsedId?: number): QueueItem[] {
   const shuffledIds = shuffle(sourceIds);
 
-  if (
-    lastUsedId !== undefined &&
-    shuffledIds.length > 1 &&
-    shuffledIds[0] === lastUsedId
-  ) {
+  if (lastUsedId !== undefined && shuffledIds.length > 1 && shuffledIds[0] === lastUsedId) {
     const lastIndex = shuffledIds.length - 1;
-    [shuffledIds[0], shuffledIds[lastIndex]] = [
-      shuffledIds[lastIndex],
-      shuffledIds[0],
-    ];
+    [shuffledIds[0], shuffledIds[lastIndex]] = [shuffledIds[lastIndex], shuffledIds[0]];
   }
 
   return shuffledIds.map((id, index) => ({
@@ -70,8 +60,7 @@ function reindexQueue(items: readonly QueueItem[]): QueueItem[] {
 
 function getLastQueueItem(queue: readonly QueueItem[]): QueueItem | undefined {
   return queue.reduce<QueueItem | undefined>(
-    (latest, item) =>
-      !latest || item.queuePosition > latest.queuePosition ? item : latest,
+    (latest, item) => (!latest || item.queuePosition > latest.queuePosition ? item : latest),
     undefined,
   );
 }
@@ -154,12 +143,7 @@ export function parseQueueData(data: Prisma.JsonValue): DailyQueue {
 }
 
 function isUniqueConstraintError(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === "P2002"
-  );
+  return typeof error === "object" && error !== null && "code" in error && error.code === "P2002";
 }
 
 async function reconcileRecord(
@@ -170,10 +154,7 @@ async function reconcileRecord(
   updatedAt: string,
 ): Promise<DailyQueue> {
   const existingQueue = parseQueueData(rawData);
-  const { queue: reconciledQueue, changed } = reconcileExistingQueue(
-    existingQueue,
-    sourceIds,
-  );
+  const { queue: reconciledQueue, changed } = reconcileExistingQueue(existingQueue, sourceIds);
 
   if (changed) {
     await prisma.queue.update({
@@ -233,23 +214,11 @@ export async function syncQueue(
       const concurrentRecord = await prisma.queue.findUniqueOrThrow({
         where: { mode },
       });
-      return reconcileRecord(
-        prisma,
-        mode,
-        concurrentRecord.data,
-        sourceIds,
-        updatedAt,
-      );
+      return reconcileRecord(prisma, mode, concurrentRecord.data, sourceIds, updatedAt);
     }
   }
 
-  return reconcileRecord(
-    prisma,
-    mode,
-    existingRecord.data,
-    sourceIds,
-    updatedAt,
-  );
+  return reconcileRecord(prisma, mode, existingRecord.data, sourceIds, updatedAt);
 }
 
 /**
@@ -275,10 +244,7 @@ export function prepareNextFromQueue(
       throw new Error("Created queue is empty, cannot proceed");
     }
 
-    const updatedItems: QueueItem[] = [
-      { ...firstItem, used: true, usedAt },
-      ...rest,
-    ];
+    const updatedItems: QueueItem[] = [{ ...firstItem, used: true, usedAt }, ...rest];
 
     return {
       pokemonId: firstItem.id,

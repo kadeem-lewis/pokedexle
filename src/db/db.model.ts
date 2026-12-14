@@ -8,7 +8,7 @@ export const GameStatus = {
   PENDING: "pending",
 } as const;
 
-export type GameStatusType = (typeof GameStatus)[keyof typeof GameStatus];
+type GameStatusType = (typeof GameStatus)[keyof typeof GameStatus];
 export type PersistedGameStatus = Exclude<GameStatusType, "pending">;
 
 export type DailyEntry = {
