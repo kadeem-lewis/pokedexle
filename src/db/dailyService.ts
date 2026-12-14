@@ -4,10 +4,7 @@ import { DailyMode } from "@/app/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
 import { getLocalDateString } from "@/helpers/Date";
-import {
-  dailyStatsSummarySchema,
-  type DailyStatsSummary,
-} from "@/lib/dailyStats";
+import { dailyStatsSummarySchema, type DailyStatsSummary } from "@/lib/dailyStats";
 import { computeModeStats, type ModeStats } from "@/lib/playerStats";
 import {
   db,
@@ -48,10 +45,7 @@ export async function syncDailies(
 
   const latestByMode = await Promise.all(
     DAILY_MODES.map((mode) =>
-      db.dailies
-        .where("[mode+date]")
-        .between([mode, Dexie.minKey], [mode, Dexie.maxKey])
-        .last(),
+      db.dailies.where("[mode+date]").between([mode, Dexie.minKey], [mode, Dexie.maxKey]).last(),
     ),
   );
 
@@ -63,9 +57,7 @@ export async function syncDailies(
   }
 
   // Use the earliest per-mode latest date so any mode lagging behind still backfills cleanly.
-  const since = latestByMode.every(
-    (entry): entry is DailyEntry => entry !== undefined,
-  )
+  const since = latestByMode.every((entry): entry is DailyEntry => entry !== undefined)
     ? latestByMode.map((entry) => entry.date).sort()[0]
     : undefined;
 
@@ -125,9 +117,7 @@ async function hydrateDailyResult(
     puzzle,
     progress,
     prevDay: prevPuzzle?.day ?? null,
-    nextPuzzle: nextPuzzle
-      ? { day: nextPuzzle.day, date: nextPuzzle.date }
-      : null,
+    nextPuzzle: nextPuzzle ? { day: nextPuzzle.day, date: nextPuzzle.date } : null,
   };
 }
 
@@ -140,10 +130,7 @@ export async function fetchDailyForMode(
   date: string,
 ): Promise<DailyPuzzleResult | null> {
   return db.transaction("r", db.dailies, db.progress, async () => {
-    const puzzle = await db.dailies
-      .where("[date+mode]")
-      .equals([date, mode])
-      .first();
+    const puzzle = await db.dailies.where("[date+mode]").equals([date, mode]).first();
     return hydrateDailyResult(mode, puzzle);
   });
 }
@@ -185,10 +172,7 @@ export async function fetchArchiveForMode(
 
     const completedDays = new Set(
       progressRows
-        .filter(
-          (entry) =>
-            entry.state === GameStatus.WON || entry.state === GameStatus.LOST,
-        )
+        .filter((entry) => entry.state === GameStatus.WON || entry.state === GameStatus.LOST)
         .map((entry) => entry.day),
     );
 
@@ -272,11 +256,8 @@ export async function recordDailyGuess({
       countsTowardDailyStats: puzzle.date === currentDate,
     };
 
-    const isWrongGuess = guessedId !== puzzle.pokemonId;
     const nextGuessedIds = [...base.guessedIds, guessedId];
-    const nextAttempts = isWrongGuess
-      ? Math.max(0, base.attempts - 1)
-      : base.attempts;
+    const nextAttempts = Math.max(0, base.attempts - 1);
     const nextState = evaluateDailyStatus(nextGuessedIds, puzzle.pokemonId);
     const completedNow = nextState !== GameStatus.ACTIVE;
 
@@ -331,9 +312,7 @@ export async function fetchDailyStats(
  * Submit a completed daily or archive game result once and stamp `submittedAt` in Dexie.
  * Returns updated community stats from the server, or `null` if skipped.
  */
-export async function submitDailyStats(
-  entry: ProgressEntry,
-): Promise<DailyStatsSummary | null> {
+export async function submitDailyStats(entry: ProgressEntry): Promise<DailyStatsSummary | null> {
   if (entry.state === GameStatus.ACTIVE || entry.submittedAt) {
     return null;
   }
