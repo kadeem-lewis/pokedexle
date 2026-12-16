@@ -8,11 +8,9 @@ import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { PokemonType } from "@/app/(pokemon)/_components/PokemonTypes";
 import { getPokemon } from "@/constants/pokedex";
-import {
-  decimeterToImperial,
-  hectogramToImperial,
-} from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
 import { useGameMode } from "@/hooks/useGameMode";
+import { DEFAULT_ATTEMPTS } from "@/constants";
 
 type ImagePanelProps = {
   correctAnswerId: number;
@@ -30,12 +28,14 @@ const PIXEL_BLOCK_SIZES: Record<number, number> = {
   2: 10,
   3: 20,
   4: 40,
-  5: 64,
-  6: 80,
+  5: 58,
+  6: 64,
+  7: 72,
+  8: 80,
 };
 
 function getPixelBlockSize(attempts: number): number {
-  const clamped = Math.max(1, Math.min(6, Math.round(attempts)));
+  const clamped = Math.max(1, Math.min(DEFAULT_ATTEMPTS, Math.round(attempts)));
   return PIXEL_BLOCK_SIZES[clamped] ?? 100;
 }
 
@@ -98,8 +98,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
     const smallW = Math.max(1, Math.floor(CANVAS_SIZE / blockSize));
     const smallH = Math.max(1, Math.floor(CANVAS_SIZE / blockSize));
 
-    const offscreen =
-      offscreenCanvasRef.current ?? document.createElement("canvas");
+    const offscreen = offscreenCanvasRef.current ?? document.createElement("canvas");
     offscreenCanvasRef.current = offscreen;
     if (offscreen.width !== smallW) offscreen.width = smallW;
     if (offscreen.height !== smallH) offscreen.height = smallH;
@@ -110,17 +109,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
     offCtx.clearRect(0, 0, smallW, smallH);
     offCtx.drawImage(loadedSprite.image, 0, 0, smallW, smallH);
 
-    ctx.drawImage(
-      offscreen,
-      0,
-      0,
-      smallW,
-      smallH,
-      0,
-      0,
-      CANVAS_SIZE,
-      CANVAS_SIZE,
-    );
+    ctx.drawImage(offscreen, 0, 0, smallW, smallH, 0, 0, CANVAS_SIZE, CANVAS_SIZE);
   }, [isGameOver, loadedSprite, correctAnswer.sprite, attempts]);
 
   return (
@@ -132,11 +121,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
           height={CANVAS_SIZE}
           className="h-auto max-w-full"
           style={{ imageRendering: "pixelated" }}
-          aria-label={
-            isGameOver
-              ? `${correctAnswer.name} sprite`
-              : "Who's that pokemon sprite"
-          }
+          aria-label={isGameOver ? `${correctAnswer.name} sprite` : "Who's that pokemon sprite"}
         />
       </div>
 
