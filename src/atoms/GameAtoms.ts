@@ -134,19 +134,14 @@ export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
 });
 newGameAtom.debugLabel = "newGameAtom";
 
-//derived writable atom that adds the value passed into the guessed item array
-//! This atom has too many responsibilities. It should be broken up into smaller atoms
 export const addGuessedItemAtom = atom(
   null,
   async (get, set, newItemId: number, mode: GameMode) => {
     if (isUnlimitedMode(mode)) {
-      const isWrongGuess = newItemId !== get(solutionsByModeAtom)[mode];
       set(unlimitedAtomsByMode[mode], (prev) => ({
         ...prev,
         guessedIds: [...prev.guessedIds, newItemId],
-        attempts: isWrongGuess
-          ? (prev.attempts ?? DEFAULT_ATTEMPTS) - 1
-          : (prev.attempts ?? DEFAULT_ATTEMPTS),
+        attempts: (prev.attempts ?? DEFAULT_ATTEMPTS) - 1,
       }));
       return;
     }
