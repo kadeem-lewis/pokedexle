@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useAtom, useAtomValue } from "jotai";
-import Fuse from "fuse.js";
+import Fuse from "fuse.js/basic";
 import { CheckIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 
@@ -69,7 +69,7 @@ export default function Archive() {
 
   const fuse = new Fuse(archive ?? [], {
     keys: ["dayStr", "date", "formattedDate"],
-    threshold: 0.3,
+    threshold: 0.2,
     ignoreLocation: true,
   });
 
