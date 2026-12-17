@@ -7,7 +7,7 @@ export type GameMode =
   | "whosthatpokemon"
   | "whosthatpokemonUnlimited";
 
-const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
+export const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
 
 export const DAILY_MODE_LABELS: Record<DailyMode, string> = {
   classic: "Classic",
@@ -43,10 +43,12 @@ export function useGameMode() {
 
   const gameVariant = variant === "unlimited" ? "unlimited" : "daily";
 
+  const gameType = modeLookup[type] ? type as DailyMode : null;
+
   const mode = modeLookup[type]?.[gameVariant] || null;
 
   const isUnlimited = mode === modeLookup[type]?.unlimited;
   const isDaily = mode === modeLookup[type]?.daily;
 
-  return { mode, isUnlimited, isDaily };
+  return { mode, gameType, gameVariant, isUnlimited, isDaily };
 }

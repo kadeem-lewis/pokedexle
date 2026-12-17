@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { Route } from "next";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useAtom, useAtomValue } from "jotai";
-import Fuse from "fuse.js";
+import Fuse from "fuse.js/basic";
 import { CheckIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react";
-import { archiveAtom, archiveModeAtom, parseArchiveMode } from "@/atoms/ArchiveAtoms";
+import { parseAsStringLiteral, useQueryState } from "nuqs";
+
+import { archiveAtom, archiveModeAtom, archiveModeParser } from "@/atoms/ArchiveAtoms";
 import { CnButton } from "@/components/ui/CnButton";
 import {
   InputGroup,
@@ -32,61 +34,45 @@ import {
 } from "@/components/ui/Table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { DAILY_MODES } from "@/db/dailyService";
-import { DAILY_MODE_LABELS, isDailyMode } from "@/hooks/useGameMode";
+import { DAILY_MODE_LABELS } from "@/hooks/useGameMode";
 
-type SortOrder = "newest" | "oldest";
-
-const SORT_LABELS: Record<SortOrder, string> = {
-  newest: "Newest",
-  oldest: "Oldest",
-};
+const SORT_LABELS = ["newest", "oldest"] as const;
 
 export default function Archive() {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const pathname = usePathname();
 
-  const [mode, setMode] = useAtom(archiveModeAtom);
   const archive = useAtomValue(archiveAtom);
 
-  const [query, setQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+  const [query, setQuery] = useQueryState("q", {
+    defaultValue: "",
+  });
+  const [sortOrder, setSortOrder] = useQueryState(
+    "order",
+    parseAsStringLiteral(SORT_LABELS)
+      .withDefault(SORT_LABELS[0])
+      .withOptions({ clearOnDefault: false }),
+  );
 
-  const urlMode = parseArchiveMode(searchParams.get("mode"));
+  const [urlMode, setUrlMode] = useQueryState("mode", archiveModeParser);
+  const [mode, setMode] = useAtom(archiveModeAtom);
 
   useEffect(() => {
-    setMode(urlMode);
-  }, [urlMode, setMode]);
-
-  const handleModeChange = (nextValue: unknown) => {
-    if (typeof nextValue !== "string" || !isDailyMode(nextValue)) return;
-    setMode(nextValue);
-
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("mode", nextValue);
-    router.replace(`${pathname}?${params.toString()}` as Route, {
-      scroll: false,
-    });
-  };
-
-  const handleSortChange = (nextValue: SortOrder | null) => {
-    if (nextValue === "newest" || nextValue === "oldest") {
-      setSortOrder(nextValue);
+    if (urlMode !== mode) {
+      setMode(urlMode);
     }
-  };
+  }, [urlMode, mode, setMode]);
 
   const fuse = new Fuse(archive ?? [], {
     keys: ["dayStr", "date", "formattedDate"],
-    threshold: 0.3,
+    threshold: 0.2,
     ignoreLocation: true,
   });
 
-  const trimmedQuery = query.trim();
   const matched = !archive
     ? []
-    : trimmedQuery === ""
+    : query === ""
       ? archive
-      : fuse.search(trimmedQuery).map((result) => result.item);
+      : fuse.search(query).map((result) => result.item);
 
   const visibleItems = matched.toSorted((a, b) =>
     sortOrder === "newest" ? b.day - a.day : a.day - b.day,
@@ -107,10 +93,10 @@ export default function Archive() {
   };
 
   return (
-    <section className="my-4 flex h-full flex-col gap-4">
+    <section className="flex h-full flex-col gap-4">
       <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">Archive</h2>
 
-      <Tabs value={mode} onValueChange={handleModeChange}>
+      <Tabs value={urlMode} onValueChange={(value) => setUrlMode(value)}>
         <TabsList>
           {DAILY_MODES.map((dailyMode) => (
             <TabsTrigger key={dailyMode} value={dailyMode}>
@@ -143,13 +129,16 @@ export default function Archive() {
             )}
           </InputGroup>
 
-          <Select items={SORT_LABELS} value={sortOrder} onValueChange={handleSortChange}>
-            <SelectTrigger aria-label="Sort archive" className="w-28 bg-panel">
+          <Select value={sortOrder} onValueChange={(value) => setSortOrder(value)}>
+            <SelectTrigger aria-label="Sort archive" className="w-28 bg-panel capitalize">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">
-              <SelectItem value="newest">{SORT_LABELS.newest}</SelectItem>
-              <SelectItem value="oldest">{SORT_LABELS.oldest}</SelectItem>
+              {SORT_LABELS.map((label) => (
+                <SelectItem key={label} value={label} className="capitalize">
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>

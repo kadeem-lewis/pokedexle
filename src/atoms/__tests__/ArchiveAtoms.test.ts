@@ -8,7 +8,6 @@ import {
   archiveAtom,
   archiveModeAtom,
   formatArchiveDate,
-  parseArchiveMode,
 } from "../ArchiveAtoms";
 
 const MOCK_IDS = pokemonIds.slice(0, 4);
@@ -24,14 +23,6 @@ describe("ArchiveAtoms", () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  it("parseArchiveMode accepts valid daily modes and falls back to classic", () => {
-    expect(parseArchiveMode("classic")).toBe("classic");
-    expect(parseArchiveMode("whosthatpokemon")).toBe("whosthatpokemon");
-    expect(parseArchiveMode("classicUnlimited")).toBe("classic");
-    expect(parseArchiveMode("invalid")).toBe("classic");
-    expect(parseArchiveMode(null)).toBe("classic");
   });
 
   it("formatArchiveDate turns yyyy-MM-dd into a readable date string", () => {

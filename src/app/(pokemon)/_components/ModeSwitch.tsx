@@ -1,24 +1,21 @@
 "use client";
 import { Route } from "next";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { cn } from "tailwind-variants";
 import { useGameMode } from "@/hooks/useGameMode";
 
 export default function ModeSwitch() {
-  const { isUnlimited } = useGameMode();
-
-  const mode = usePathname().split("/")[1];
+  const { isUnlimited, gameType } = useGameMode();
 
   const tabs = [
     {
       label: "Daily",
-      href: `/${mode}`,
+      href: `/${gameType}`,
       isActive: !isUnlimited,
     },
     {
       label: "Unlimited",
-      href: `/${mode}/unlimited`,
+      href: `/${gameType}/unlimited`,
       isActive: isUnlimited,
     },
   ];

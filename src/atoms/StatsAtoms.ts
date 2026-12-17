@@ -5,7 +5,6 @@ import { DailyMode } from "@/app/generated/prisma/enums";
 import { GameStatus, type ProgressEntry } from "@/db/db.model";
 import { fetchModeStats } from "@/db/dailyService";
 import { getLocalDateString } from "@/helpers/Date";
-import { isDailyMode } from "@/hooks/useGameMode";
 import {
   applyDailyCompletionToStreak,
   createDefaultStreakState,
@@ -18,12 +17,7 @@ import { todayAtom } from "./DailyAtoms";
 export const GLOBAL_STREAK_STORAGE_KEY = "global_streak";
 export const DEFAULT_STATS_MODE: DailyMode = DailyMode.classic;
 
-/**
- * Validate a raw mode query string, falling back to the default daily mode.
- */
-export function parseStatsMode(value: string | null): DailyMode {
-  return isDailyMode(value) ? value : DEFAULT_STATS_MODE;
-}
+
 
 export const globalStreakAtom = atomWithStorage<StreakState>(
   GLOBAL_STREAK_STORAGE_KEY,
