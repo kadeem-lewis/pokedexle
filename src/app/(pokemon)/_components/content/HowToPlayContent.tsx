@@ -54,10 +54,10 @@ export default function HowToPlayContent() {
         <Tile status="correct">Gen {pokedex[0].generation}</Tile>
         <Tile status="incorrect">{pokedex[0].types[0]}</Tile>
         <Tile status="incorrect">{pokedex[0].types[1]}</Tile>
-        <Tile status="incorrect" difference="lower">
+        <Tile status="lower">
           {decimeterToImperial(pokedex[0].height)}
         </Tile>
-        <Tile status="incorrect" difference="lower">
+        <Tile status="lower">
           {hectogramToImperial(pokedex[0].weight)}
         </Tile>
         <Tile status="correct">
