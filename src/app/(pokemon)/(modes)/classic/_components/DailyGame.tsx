@@ -1,6 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import Image from "next/image";
 import { useAtom, useAtomValue } from "jotai";
 import { classicDailyAtom, classicDayAtom } from "@/atoms/DailyAtoms";
 import { useGameState } from "@/hooks/useGameState";
@@ -11,8 +10,7 @@ import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
 import DailyCommunityStats from "@/app/(pokemon)/_components/DailyCommunityStats";
 import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
 import Attempts from "@/app/(pokemon)/_components/Attempts";
-import GameOver from "@/app/(pokemon)/_components/GameOver";
-import { getPokemon } from "@/constants/pokedex";
+import { GameOverDetails, GameOverResult } from "@/app/(pokemon)/_components/GameOver";
 
 type DailyGameProps = {
   day?: number | null;
@@ -37,27 +35,16 @@ export default function DailyGame({ day = null }: DailyGameProps) {
   return (
     <div className="flex flex-col gap-4">
       <Attempts attempts={daily.progress?.attempts} guessedItems={daily.progress?.guessedIds} />
+      <GameOverResult correctAnswerId={daily.puzzle.pokemonId} />
       <PokemonFeedback correctAnswerId={daily.puzzle.pokemonId} />
-      {isGameOver ? (
-        <GameOver>
-          <p>
-            The secret answer was&nbsp;
-            <span className="font-bold capitalize">{getPokemon(daily.puzzle.pokemonId).name}</span>
-          </p>
-          <Image
-            src={getPokemon(daily.puzzle.pokemonId).sprite}
-            height={400}
-            width={400}
-            alt={`${getPokemon(daily.puzzle.pokemonId).name} sprite`}
-          />
-        </GameOver>
-      ) : (
+      {!isGameOver && (
         <div className="flex flex-col gap-0.5">
           <PokemonSearch />
           <DailyCommunityStats />
         </div>
       )}
       <PokemonTypes />
+      <GameOverDetails />
     </div>
   );
 }

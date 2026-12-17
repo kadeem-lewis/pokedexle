@@ -10,7 +10,7 @@ import DailyCommunityStats from "@/app/(pokemon)/_components/DailyCommunityStats
 import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
 import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
 import Attempts from "@/app/(pokemon)/_components/Attempts";
-import GameOver from "@/app/(pokemon)/_components/GameOver";
+import { GameOverDetails, GameOverResult } from "@/app/(pokemon)/_components/GameOver";
 
 type DailyGameProps = {
   day?: number | null;
@@ -35,16 +35,16 @@ export default function DailyGame({ day = null }: DailyGameProps) {
   return (
     <div className="flex flex-col gap-4">
       <Attempts attempts={daily.progress?.attempts} guessedItems={daily.progress?.guessedIds} />
+      <GameOverResult correctAnswerId={daily.puzzle.pokemonId} showReveal={false} />
       <ImagePanel correctAnswerId={daily.puzzle.pokemonId} />
-      {isGameOver ? (
-        <GameOver></GameOver>
-      ) : (
+      {!isGameOver && (
         <div className="flex flex-col gap-0.5">
           <PokemonSearch />
           <DailyCommunityStats />
         </div>
       )}
       <PokemonTypes />
+      <GameOverDetails />
     </div>
   );
 }

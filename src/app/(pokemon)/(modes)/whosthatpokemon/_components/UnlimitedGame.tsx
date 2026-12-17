@@ -9,7 +9,7 @@ import { useGameState } from "@/hooks/useGameState";
 import Attempts from "@/app/(pokemon)/_components/Attempts";
 import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
 import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
-import GameOver from "@/app/(pokemon)/_components/GameOver";
+import { GameOverDetails, GameOverResult } from "@/app/(pokemon)/_components/GameOver";
 
 export default function UnlimitedGame() {
   const unlimited = useAtomValue(whosthatpokemonUnlimitedAtom);
@@ -40,9 +40,11 @@ export default function UnlimitedGame() {
   return unlimited?.solution !== null ? (
     <div className="flex flex-col gap-4">
       <Attempts attempts={unlimited.attempts} guessedItems={unlimited.guessedIds} />
+      <GameOverResult correctAnswerId={unlimited.solution} showReveal={false} />
       <ImagePanel correctAnswerId={unlimited.solution} />
-      {isGameOver ? <GameOver></GameOver> : <PokemonSearch />}
+      {!isGameOver && <PokemonSearch />}
       <PokemonTypes />
+      <GameOverDetails />
     </div>
   ) : null;
 }
