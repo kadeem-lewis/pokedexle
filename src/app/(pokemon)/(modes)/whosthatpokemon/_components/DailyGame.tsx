@@ -2,10 +2,7 @@
 import { useEffect } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
-import {
-  whosthatpokemonDailyAtom,
-  whosthatpokemonDayAtom,
-} from "@/atoms/DailyAtoms";
+import { whosthatpokemonDailyAtom, whosthatpokemonDayAtom } from "@/atoms/DailyAtoms";
 import ImagePanel from "./ImagePanel";
 import DailyUnavailable from "@/app/(pokemon)/_components/DailyUnavailable";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -13,6 +10,7 @@ import DailyCommunityStats from "@/app/(pokemon)/_components/DailyCommunityStats
 import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
 import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
 import Attempts from "@/app/(pokemon)/_components/Attempts";
+import GameOver from "@/app/(pokemon)/_components/GameOver";
 
 type DailyGameProps = {
   day?: number | null;
@@ -36,10 +34,11 @@ export default function DailyGame({ day = null }: DailyGameProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Attempts />
-
+      <Attempts attempts={daily.progress?.attempts} guessedItems={daily.progress?.guessedIds} />
       <ImagePanel correctAnswerId={daily.puzzle.pokemonId} />
-      {!isGameOver && (
+      {isGameOver ? (
+        <GameOver></GameOver>
+      ) : (
         <div className="flex flex-col gap-0.5">
           <PokemonSearch />
           <DailyCommunityStats />

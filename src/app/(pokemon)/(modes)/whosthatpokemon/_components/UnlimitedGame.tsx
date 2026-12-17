@@ -3,18 +3,16 @@ import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAtomValue, useSetAtom } from "jotai";
 import ImagePanel from "./ImagePanel";
-import {
-  whosthatpokemonUnlimitedAtom,
-  initUnlimitedGameAtom,
-} from "@/atoms/GameAtoms";
+import { whosthatpokemonUnlimitedAtom, initUnlimitedGameAtom } from "@/atoms/GameAtoms";
 import { pokemonMap } from "@/constants/pokedex";
 import { useGameState } from "@/hooks/useGameState";
 import Attempts from "@/app/(pokemon)/_components/Attempts";
 import PokemonSearch from "@/app/(pokemon)/_components/PokemonSearch";
 import PokemonTypes from "@/app/(pokemon)/_components/PokemonTypes";
+import GameOver from "@/app/(pokemon)/_components/GameOver";
 
 export default function UnlimitedGame() {
-  const { solution } = useAtomValue(whosthatpokemonUnlimitedAtom);
+  const unlimited = useAtomValue(whosthatpokemonUnlimitedAtom);
   const { isGameOver } = useGameState();
 
   const initUnlimitedGame = useSetAtom(initUnlimitedGameAtom);
@@ -39,11 +37,11 @@ export default function UnlimitedGame() {
     initUnlimitedGame("whosthatpokemonUnlimited", challengeId);
   }, [searchParams, initUnlimitedGame]);
 
-  return solution !== null ? (
+  return unlimited?.solution !== null ? (
     <div className="flex flex-col gap-4">
-      <Attempts />
-      <ImagePanel correctAnswerId={solution} />
-      {!isGameOver && <PokemonSearch />}
+      <Attempts attempts={unlimited.attempts} guessedItems={unlimited.guessedIds} />
+      <ImagePanel correctAnswerId={unlimited.solution} />
+      {isGameOver ? <GameOver></GameOver> : <PokemonSearch />}
       <PokemonTypes />
     </div>
   ) : null;
