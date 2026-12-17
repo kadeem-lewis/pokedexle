@@ -86,24 +86,6 @@ export default function StatsContent() {
               ? "Streak freezes full (max 2)."
               : `Next streak freeze in ${daysUntilNextFreeze} active ${daysUntilNextFreeze === 1 ? "day" : "days"}.`}
         </p>
-
-        {streak.frozenDates.length > 0 && (
-          <div className="mt-3 border-t border-border pt-3">
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-              Frozen Days ({streak.frozenDates.length})
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {streak.frozenDates.map((date) => (
-                <span
-                  key={date}
-                  className="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-600 dark:text-sky-400"
-                >
-                  {date}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
       <Tabs value={mode} onValueChange={handleModeChange}>
