@@ -11,7 +11,7 @@ const tile = tv(
       status: {
         correct: "bg-green-500",
         incorrect: incorrectBg,
-        partial: "bg-amber-500",
+        partial: "bg-yellow-500",
         neutral: "bg-card",
         higher: [incorrectBg, "arrow-up"],
         lower: [incorrectBg, "arrow-down"],
