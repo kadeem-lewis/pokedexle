@@ -1,41 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import { useAtomValue } from "jotai";
 import { FlameIcon, SnowflakeIcon, TrophyIcon } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  Cell,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, Cell, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import type { DailyMode } from "@/app/generated/prisma/enums";
 import { todayAtom } from "@/atoms/DailyAtoms";
-import {
-  globalStreakAtom,
-  modeStatsAtomsByMode,
-  parseStatsMode,
-} from "@/atoms/StatsAtoms";
+import { DEFAULT_STATS_MODE, globalStreakAtom, modeStatsAtomsByMode } from "@/atoms/StatsAtoms";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { DAILY_MODES } from "@/db/dailyService";
-import { DAILY_MODE_LABELS, isDailyMode } from "@/hooks/useGameMode";
+import { DAILY_MODE_LABELS, isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { getOrderedGuessEntries } from "@/lib/dailyStats";
-import {
-  FREEZE_AWARD_INTERVAL_DAYS,
-  MAX_STREAK_FREEZES,
-} from "@/lib/playerStats";
+import { FREEZE_AWARD_INTERVAL_DAYS, MAX_STREAK_FREEZES } from "@/lib/playerStats";
 
 export default function StatsContent() {
-  const pathname = usePathname();
+  const { gameType } = useGameMode();
 
-  const [mode, setMode] = useState<DailyMode>(() => {
-    const [segment] = pathname.split("/").filter(Boolean);
-    return parseStatsMode(segment ?? null);
-  });
+  const [mode, setMode] = useState<DailyMode>(gameType ?? DEFAULT_STATS_MODE);
   const today = useAtomValue(todayAtom);
   const streak = useAtomValue(globalStreakAtom);
   const modeStats = useAtomValue(modeStatsAtomsByMode[mode]);
@@ -55,10 +37,8 @@ export default function StatsContent() {
   }
 
   const guessEntries = getOrderedGuessEntries(modeStats.guesses);
-  const daysUntilNextFreeze =
-    FREEZE_AWARD_INTERVAL_DAYS - streak.daysSinceLastFreeze;
-  const winRateLabel =
-    modeStats.plays === 0 ? "0%" : `${modeStats.winRate.toFixed(1)}%`;
+  const daysUntilNextFreeze = FREEZE_AWARD_INTERVAL_DAYS - streak.daysSinceLastFreeze;
+  const winRateLabel = modeStats.plays === 0 ? "0%" : `${modeStats.winRate.toFixed(1)}%`;
 
   return (
     <section className="flex flex-col gap-4">
@@ -174,10 +154,7 @@ export default function StatsContent() {
                   No completed daily games yet.
                 </p>
               ) : (
-                <ResponsiveContainer
-                  width="100%"
-                  height={guessEntries.length * 36}
-                >
+                <ResponsiveContainer width="100%" height={guessEntries.length * 36}>
                   <BarChart data={guessEntries} layout="vertical">
                     <XAxis type="number" hide />
                     <YAxis dataKey="label" type="category" width={24} />
@@ -187,10 +164,7 @@ export default function StatsContent() {
                       minPointSize={18}
                     >
                       {guessEntries.map((entry) => (
-                        <Cell
-                          key={entry.key}
-                          fill={entry.isLoss ? "#dc2626" : "#16a34a"}
-                        />
+                        <Cell key={entry.key} fill={entry.isLoss ? "#dc2626" : "#16a34a"} />
                       ))}
                     </Bar>
                   </BarChart>
