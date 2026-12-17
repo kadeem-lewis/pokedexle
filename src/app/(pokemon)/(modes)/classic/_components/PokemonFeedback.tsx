@@ -1,11 +1,9 @@
 "use client";
-import Image from "next/image";
 import { useAtomValue } from "jotai";
 import { guessedItemsAtom, attemptsAtom } from "@/atoms/GameAtoms";
 import FeedbackRow from "./FeedbackRow";
 import GameOver from "@/app/(pokemon)/_components/GameOver";
 import { HEADINGS } from "@/constants";
-import { getPokemon } from "@/constants/pokedex";
 import { useGameMode } from "@/hooks/useGameMode";
 import { useGameState } from "@/hooks/useGameState";
 import { Tile } from "@/components/ui/Tile";
@@ -20,7 +18,6 @@ export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProp
   const guessedIds = useAtomValue(guessedItemsAtom)[mode];
   const attempts = useAtomValue(attemptsAtom)[mode];
   const { isGameOver } = useGameState();
-  const correctPokemon = getPokemon(correctAnswerId);
 
   const feedbackStatements = guessedIds.map((guessedId) => (
     <FeedbackRow guessedId={guessedId} key={guessedId} correctId={correctAnswerId} />
@@ -50,18 +47,7 @@ export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProp
       )}
       {isGameOver && (
         <div autoFocus>
-          <GameOver>
-            <p>
-              The secret answer was{" "}
-              <span className="font-bold capitalize">{correctPokemon.name}</span>
-            </p>
-            <Image
-              src={correctPokemon.sprite}
-              height={400}
-              width={400}
-              alt={`${correctPokemon.name} sprite`}
-            />
-          </GameOver>
+          <GameOver></GameOver>
         </div>
       )}
     </>

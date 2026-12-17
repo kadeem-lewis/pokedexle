@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useGameState } from "@/hooks/useGameState";
 import { attemptsAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
 import { useAtomValue } from "jotai";
-import GameOver from "@/app/(pokemon)/_components/GameOver";
 import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { PokemonType } from "@/app/(pokemon)/_components/PokemonTypes";
@@ -157,7 +156,6 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
               <span>{hectogramToImperial(correctAnswer.weight)}</span>
             </div>
           </div>
-          <GameOver />
         </div>
       )}
     </>
