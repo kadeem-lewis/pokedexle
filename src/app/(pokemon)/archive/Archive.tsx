@@ -8,7 +8,7 @@ import Fuse from "fuse.js/basic";
 import { CheckIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 
-import { archiveAtom, archiveModeAtom } from "@/atoms/ArchiveAtoms";
+import { archiveAtom, archiveModeAtom, archiveModeParser } from "@/atoms/ArchiveAtoms";
 import { CnButton } from "@/components/ui/CnButton";
 import {
   InputGroup,
@@ -53,12 +53,7 @@ export default function Archive() {
       .withOptions({ clearOnDefault: false }),
   );
 
-  const [urlMode, setUrlMode] = useQueryState(
-    "mode",
-    parseAsStringLiteral(DAILY_MODES)
-      .withDefault(DAILY_MODES[0])
-      .withOptions({ clearOnDefault: false }),
-  );
+  const [urlMode, setUrlMode] = useQueryState("mode", archiveModeParser);
   const [mode, setMode] = useAtom(archiveModeAtom);
 
   useEffect(() => {
@@ -98,7 +93,7 @@ export default function Archive() {
   };
 
   return (
-    <section className="my-4 flex h-full flex-col gap-4">
+    <section className="flex h-full flex-col gap-4">
       <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">Archive</h2>
 
       <Tabs value={urlMode} onValueChange={(value) => setUrlMode(value)}>

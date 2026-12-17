@@ -2,11 +2,24 @@ import { format, parseISO } from "date-fns";
 import { atom } from "jotai";
 import { atomWithObservable } from "jotai/utils";
 import { liveQuery } from "dexie";
+import { createSerializer, parseAsStringLiteral } from "nuqs";
 import { DailyMode } from "@/app/generated/prisma/enums";
-import { fetchArchiveForMode, type ArchiveEntry } from "@/db/dailyService";
+import {
+  DAILY_MODES,
+  fetchArchiveForMode,
+  type ArchiveEntry,
+} from "@/db/dailyService";
 import { todayAtom } from "./DailyAtoms";
 
 export const DEFAULT_ARCHIVE_MODE: DailyMode = DailyMode.classic;
+
+export const archiveModeParser = parseAsStringLiteral(DAILY_MODES)
+  .withDefault(DEFAULT_ARCHIVE_MODE)
+  .withOptions({ clearOnDefault: false });
+
+export const serializeArchive = createSerializer({
+  mode: archiveModeParser,
+});
 
 type ArchiveItem = ArchiveEntry & {
   dayStr: string;
