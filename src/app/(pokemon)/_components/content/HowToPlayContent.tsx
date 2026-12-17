@@ -2,35 +2,28 @@ import Image from "next/image";
 import { Tile } from "@/components/ui/Tile";
 import { HEADINGS, DEFAULT_ATTEMPTS } from "@/constants";
 import { pokedex } from "@/constants/pokedex";
-import {
-  decimeterToImperial,
-  hectogramToImperial,
-} from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
 
 export default function HowToPlayContent() {
   return (
     <div className="space-y-2 text-2xl">
       <p>Guess the pokemon in {DEFAULT_ATTEMPTS} tries</p>
       <hr />
-      <p>
-        Simply type in the name of a pokemon and it will reveal its properties
-      </p>
+      <p>Simply type in the name of a pokemon and it will reveal its properties</p>
       <hr />
       <p>
-        The color of the tiles will change to show how close your guess was to
-        the pokemon to find.
+        The color of the tiles will change to show how close your guess was to the pokemon to find.
       </p>
       <p>
-        <span className="text-green-500">Green</span> indicates the property is
-        an exact match.
+        <span className="text-green-500">Green</span> indicates the property is an exact match.
       </p>
       <p>
-        <span className="text-red-700">Red</span> indicates there is no overlap
-        between your guess and the property
+        <span className="text-red-700">Red</span> indicates there is no overlap between your guess
+        and the property
       </p>
       <p>
-        <span className="text-red-700">⬆️⬇️</span> With arrows, it also
-        indicates if the answer property is above or below your guess.
+        <span className="text-red-700">⬆️⬇️</span> With arrows, it also indicates if the answer
+        property is above or below your guess.
       </p>
       <hr />
       <p>Example</p>
@@ -38,7 +31,7 @@ export default function HowToPlayContent() {
         {HEADINGS.map((heading) => (
           <div
             key={heading}
-            className="basis-1/6 text-center font-medium uppercase"
+            className="basis-1/6 text-center font-pokemon-ds font-medium uppercase"
           >
             {heading}
           </div>
@@ -54,12 +47,8 @@ export default function HowToPlayContent() {
         <Tile status="correct">Gen {pokedex[0].generation}</Tile>
         <Tile status="incorrect">{pokedex[0].types[0]}</Tile>
         <Tile status="incorrect">{pokedex[0].types[1]}</Tile>
-        <Tile status="lower">
-          {decimeterToImperial(pokedex[0].height)}
-        </Tile>
-        <Tile status="lower">
-          {hectogramToImperial(pokedex[0].weight)}
-        </Tile>
+        <Tile status="lower">{decimeterToImperial(pokedex[0].height)}</Tile>
+        <Tile status="lower">{hectogramToImperial(pokedex[0].weight)}</Tile>
         <Tile status="correct">
           <Image
             src={pokedex[51].sprite}
