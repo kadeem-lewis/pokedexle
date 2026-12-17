@@ -43,10 +43,12 @@ export function useGameMode() {
 
   const gameVariant = variant === "unlimited" ? "unlimited" : "daily";
 
+  const gameType = modeLookup[type] ? type as DailyMode : null;
+
   const mode = modeLookup[type]?.[gameVariant] || null;
 
   const isUnlimited = mode === modeLookup[type]?.unlimited;
   const isDaily = mode === modeLookup[type]?.daily;
 
-  return { mode, isUnlimited, isDaily };
+  return { mode, gameType, gameVariant, isUnlimited, isDaily };
 }
