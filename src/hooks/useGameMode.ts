@@ -7,7 +7,7 @@ export type GameMode =
   | "whosthatpokemon"
   | "whosthatpokemonUnlimited";
 
-const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
+export const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
 
 export const DAILY_MODE_LABELS: Record<DailyMode, string> = {
   classic: "Classic",

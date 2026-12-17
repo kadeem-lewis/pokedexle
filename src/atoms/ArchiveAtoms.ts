@@ -4,17 +4,9 @@ import { atomWithObservable } from "jotai/utils";
 import { liveQuery } from "dexie";
 import { DailyMode } from "@/app/generated/prisma/enums";
 import { fetchArchiveForMode, type ArchiveEntry } from "@/db/dailyService";
-import { isDailyMode } from "@/hooks/useGameMode";
 import { todayAtom } from "./DailyAtoms";
 
 export const DEFAULT_ARCHIVE_MODE: DailyMode = DailyMode.classic;
-
-/**
- * Validate a raw mode query string, falling back to the default daily mode.
- */
-export function parseArchiveMode(value: string | null): DailyMode {
-  return isDailyMode(value) ? value : DEFAULT_ARCHIVE_MODE;
-}
 
 type ArchiveItem = ArchiveEntry & {
   dayStr: string;
