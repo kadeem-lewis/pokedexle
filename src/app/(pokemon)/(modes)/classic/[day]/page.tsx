@@ -5,6 +5,10 @@ import DailyGame from "../_components/DailyGame";
 export const metadata: Metadata = {
   title: "Classic",
   description: "Guess the Pokémon based on hints from previous guesses",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 type ClassicArchiveProps = {
