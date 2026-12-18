@@ -4,6 +4,10 @@ import Archive from "./Archive";
 export const metadata: Metadata = {
   title: "Archive",
   description: "Play past daily Pokédexle puzzles from the very first day.",
+  openGraph: {
+    title: "Pokédexle Archive",
+    description: "Play past daily Pokédexle puzzles from the very first day.",
+  },
   alternates: {
     canonical: "/archive",
   },

@@ -3,6 +3,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description: "Learn more about Pokedexle, a fan-made Pokémon guessing game.",
+  openGraph: {
+    title: "About Pokedexle",
+    description: "Learn more about Pokedexle, a fan-made Pokémon guessing game.",
+  },
   alternates: {
     canonical: "/about",
   },
