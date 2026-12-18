@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const aggregate = vi.fn();
-const disconnect = vi.fn();
+const aggregate = vi.fn<
+  (args: { _sum: { plays: boolean } }) => Promise<{
+    _sum: { plays: number | null };
+  }>
+>();
+const disconnect = vi.fn<() => Promise<void>>();
 
 vi.mock("@/lib/prisma", () => ({
   getPrisma: () => ({

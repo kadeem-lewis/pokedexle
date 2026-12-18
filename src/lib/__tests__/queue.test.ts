@@ -16,12 +16,8 @@ describe("createNewQueue", () => {
 
     expect(queue).toHaveLength(sourceIds.length);
     expect(queue.map((item) => item.queuePosition)).toEqual([0, 1, 2, 3, 4]);
-    expect([...queue.map((item) => item.id)].sort((a, b) => a - b)).toEqual(
-      sourceIds,
-    );
-    expect(queue.every((item) => !item.used && item.usedAt === null)).toBe(
-      true,
-    );
+    expect([...queue.map((item) => item.id)].sort((a, b) => a - b)).toEqual(sourceIds);
+    expect(queue.every((item) => !item.used && item.usedAt === null)).toBe(true);
   });
 
   it("never places lastUsedId first when length > 1", () => {
@@ -61,18 +57,13 @@ describe("reconcileExistingQueue", () => {
       ],
     };
 
-    const { queue, changed } = reconcileExistingQueue(
-      existing,
-      [10, 20, 30, 40, 50],
-    );
+    const { queue, changed } = reconcileExistingQueue(existing, [10, 20, 30, 40, 50]);
 
     expect(changed).toBe(true);
     expect(queue.cycleNumber).toBe(1);
     expect(queue.length).toBe(5);
     expect(queue.queue[0]).toEqual(existing.queue[0]);
-    expect(queue.queue.map((item) => item.queuePosition)).toEqual([
-      0, 1, 2, 3, 4,
-    ]);
+    expect(queue.queue.map((item) => item.queuePosition)).toEqual([0, 1, 2, 3, 4]);
     expect(
       queue.queue
         .slice(1)
@@ -126,20 +117,12 @@ describe("prepareNextFromQueue", () => {
     expect(currentQueue.cycleNumber).toBe(1);
 
     const lastCycle1Id = cycle1Picked[cycle1Picked.length - 1];
-    const nextCycle = prepareNextFromQueue(
-      currentQueue,
-      sourceIds,
-      "2026-01-05T00:00:00.000Z",
-    );
+    const nextCycle = prepareNextFromQueue(currentQueue, sourceIds, "2026-01-05T00:00:00.000Z");
 
     expect(nextCycle.updatedQueue.cycleNumber).toBe(2);
     expect(nextCycle.pokemonId).not.toBe(lastCycle1Id);
 
-    const summary = summarizeQueue(
-      "classic",
-      nextCycle.updatedQueue,
-      "2026-01-05",
-    );
+    const summary = summarizeQueue("classic", nextCycle.updatedQueue, "2026-01-05");
     expect(summary).toEqual({
       mode: "classic",
       length: 4,
@@ -153,11 +136,13 @@ describe("prepareNextFromQueue", () => {
 
 describe("syncQueue", () => {
   it("creates a new queue on first initialization without calling update", async () => {
-    const create = vi.fn().mockResolvedValue({});
-    const update = vi.fn();
+    const create = vi
+      .fn<(args: unknown) => Promise<Record<string, unknown>>>()
+      .mockResolvedValue({});
+    const update = vi.fn<(args: unknown) => Promise<unknown>>();
     const mockPrisma = {
       queue: {
-        findUnique: vi.fn().mockResolvedValue(null),
+        findUnique: vi.fn<(args: unknown) => Promise<unknown>>().mockResolvedValue(null),
         create,
         update,
       },
@@ -182,16 +167,24 @@ describe("syncQueue", () => {
       ],
     };
 
-    const update = vi.fn();
-    const findUniqueOrThrow = vi.fn().mockResolvedValue({
-      mode: "classic",
-      data: winningQueue,
-      updatedAt: "2026-01-01",
-    });
+    const update = vi.fn<(args: unknown) => Promise<unknown>>();
+    const findUniqueOrThrow = vi
+      .fn<
+        (args: unknown) => Promise<{
+          mode: string;
+          data: DailyQueue;
+          updatedAt: string;
+        }>
+      >()
+      .mockResolvedValue({
+        mode: "classic",
+        data: winningQueue,
+        updatedAt: "2026-01-01",
+      });
     const mockPrisma = {
       queue: {
-        findUnique: vi.fn().mockResolvedValue(null),
-        create: vi.fn().mockRejectedValue({ code: "P2002" }),
+        findUnique: vi.fn<(args: unknown) => Promise<unknown>>().mockResolvedValue(null),
+        create: vi.fn<(args: unknown) => Promise<unknown>>().mockRejectedValue({ code: "P2002" }),
         findUniqueOrThrow,
         update,
       },

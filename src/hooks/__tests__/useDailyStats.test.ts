@@ -63,7 +63,7 @@ describe("useDailyStats", () => {
     });
 
     let resolveFetch!: (res: Response) => void;
-    const mockFetch = vi.fn().mockImplementation(
+    const mockFetch = vi.fn<typeof fetch>().mockImplementation(
       () =>
         new Promise<Response>((resolve) => {
           resolveFetch = resolve;
@@ -101,7 +101,7 @@ describe("useDailyStats", () => {
       pokemonId: pokemonIds[0],
     });
 
-    const mockFetch = vi.fn();
+    const mockFetch = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", mockFetch);
 
     const store = createStore();

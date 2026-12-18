@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const findMany = vi.fn();
-const disconnect = vi.fn();
+type DailyRow = {
+  day: number;
+  date: string;
+  mode: string;
+  pokemonId: number;
+};
+
+const findMany = vi.fn<(args: unknown) => Promise<DailyRow[]>>();
+const disconnect = vi.fn<() => Promise<void>>();
 
 vi.mock("@/lib/prisma", () => ({
   getPrisma: () => ({
@@ -22,21 +29,15 @@ describe("GET /api/dailies", () => {
     const res = await GET(new Request("http://localhost/api/dailies"));
     expect(res.status).toBe(400);
 
-    const legacyRes = await GET(
-      new Request("http://localhost/api/dailies?date=2026-12-08"),
-    );
+    const legacyRes = await GET(new Request("http://localhost/api/dailies?date=2026-12-08"));
     expect(legacyRes.status).toBe(400);
     expect(findMany).not.toHaveBeenCalled();
   });
 
   it("queries all dailies up to until when since is omitted", async () => {
-    findMany.mockResolvedValue([
-      { day: 1, date: "2026-12-07", mode: "classic", pokemonId: 1 },
-    ]);
+    findMany.mockResolvedValue([{ day: 1, date: "2026-12-07", mode: "classic", pokemonId: 1 }]);
 
-    const res = await GET(
-      new Request("http://localhost/api/dailies?until=2026-12-08"),
-    );
+    const res = await GET(new Request("http://localhost/api/dailies?until=2026-12-08"));
 
     expect(res.status).toBe(200);
     expect(findMany).toHaveBeenCalledWith({
@@ -50,9 +51,7 @@ describe("GET /api/dailies", () => {
     findMany.mockResolvedValue([]);
 
     const res = await GET(
-      new Request(
-        "http://localhost/api/dailies?since=2026-12-05&until=2026-12-08",
-      ),
+      new Request("http://localhost/api/dailies?since=2026-12-05&until=2026-12-08"),
     );
 
     expect(res.status).toBe(200);
@@ -64,9 +63,7 @@ describe("GET /api/dailies", () => {
 
   it("short-circuits without hitting Prisma when since >= until", async () => {
     const res = await GET(
-      new Request(
-        "http://localhost/api/dailies?since=2026-12-08&until=2026-12-08",
-      ),
+      new Request("http://localhost/api/dailies?since=2026-12-08&until=2026-12-08"),
     );
 
     expect(res.status).toBe(200);

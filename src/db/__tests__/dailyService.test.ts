@@ -22,7 +22,7 @@ describe("dailyService", () => {
   });
 
   it("fetches all dailies up to currentDate when Dexie is empty and stores them", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify([
           {
@@ -76,7 +76,7 @@ describe("dailyService", () => {
       },
     ]);
 
-    const mockFetch = vi.fn();
+    const mockFetch = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", mockFetch);
 
     const result = await syncDailies("2026-12-08");
@@ -97,7 +97,7 @@ describe("dailyService", () => {
       },
     ]);
 
-    const mockFetch = vi.fn().mockResolvedValue(
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify([
           {
@@ -127,14 +127,13 @@ describe("dailyService", () => {
     const result = await syncDailies("2026-12-08");
 
     expect(result).toEqual({ synced: true, added: 3 });
-    expect(mockFetch).toHaveBeenCalledWith(
-      "/api/dailies?until=2026-12-08&since=2026-12-06",
-      { signal: undefined },
-    );
+    expect(mockFetch).toHaveBeenCalledWith("/api/dailies?until=2026-12-08&since=2026-12-06", {
+      signal: undefined,
+    });
   });
 
   it("drops rows that fail schema validation and keeps valid ones", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify([
           {
@@ -178,16 +177,14 @@ describe("dailyService", () => {
     const controller = new AbortController();
     controller.abort();
 
-    const mockFetch = vi.fn((_url: string, init?: RequestInit) =>
+    const mockFetch = vi.fn<typeof fetch>((_url, init) =>
       init?.signal?.aborted
         ? Promise.reject(new DOMException("Aborted", "AbortError"))
         : Promise.resolve(new Response("[]", { status: 200 })),
     );
     vi.stubGlobal("fetch", mockFetch);
 
-    await expect(
-      syncDailies("2026-12-08", controller.signal),
-    ).rejects.toThrow();
+    await expect(syncDailies("2026-12-08", controller.signal)).rejects.toThrow("Aborted");
     expect(mockFetch).toHaveBeenCalledWith("/api/dailies?until=2026-12-08", {
       signal: controller.signal,
     });
@@ -207,9 +204,7 @@ describe("dailyService", () => {
     });
 
     expect(await db.progress.count()).toBe(0);
-    expect(
-      (await fetchDailyForMode("classic", "2026-12-08"))?.progress,
-    ).toBeUndefined();
+    expect((await fetchDailyForMode("classic", "2026-12-08"))?.progress).toBeUndefined();
 
     const firstResult = await recordDailyGuess({
       mode: "classic",
@@ -222,9 +217,7 @@ describe("dailyService", () => {
       completedNow: false,
     });
 
-    expect(
-      (await fetchDailyForMode("classic", "2026-12-08"))?.progress,
-    ).toMatchObject({
+    expect((await fetchDailyForMode("classic", "2026-12-08"))?.progress).toMatchObject({
       day: 2,
       date: "2026-12-08",
       mode: "classic",
@@ -242,9 +235,9 @@ describe("dailyService", () => {
       currentDate: "2026-12-08",
     });
     expect(duplicateResult).toEqual({ recorded: false, completedNow: false });
-    expect(
-      (await fetchDailyForMode("classic", "2026-12-08"))?.progress?.guessedIds,
-    ).toEqual([MOCK_IDS[1]]);
+    expect((await fetchDailyForMode("classic", "2026-12-08"))?.progress?.guessedIds).toEqual([
+      MOCK_IDS[1],
+    ]);
 
     // Winning guess keeps attempts from decrementing further and marks WON
     const winResult = await recordDailyGuess({
@@ -258,8 +251,7 @@ describe("dailyService", () => {
       completedNow: true,
     });
 
-    const afterWin = (await fetchDailyForMode("classic", "2026-12-08"))
-      ?.progress;
+    const afterWin = (await fetchDailyForMode("classic", "2026-12-08"))?.progress;
     expect(afterWin).toMatchObject({
       guessedIds: [MOCK_IDS[1], MOCK_IDS[0]],
       attempts: DEFAULT_ATTEMPTS - 1,
@@ -276,10 +268,7 @@ describe("dailyService", () => {
     });
     expect(postWinResult).toEqual({ recorded: false, completedNow: false });
     expect(
-      await db.progress
-        .where("[date+mode]")
-        .equals(["2026-12-08", "classic"])
-        .first(),
+      await db.progress.where("[date+mode]").equals(["2026-12-08", "classic"]).first(),
     ).toEqual(afterWin);
   });
 
@@ -300,9 +289,7 @@ describe("dailyService", () => {
       });
     }
 
-    expect(
-      (await fetchDailyForMode("whosthatpokemon", "2026-12-08"))?.progress,
-    ).toMatchObject({
+    expect((await fetchDailyForMode("whosthatpokemon", "2026-12-08"))?.progress).toMatchObject({
       attempts: 0,
       state: GameStatus.LOST,
       completedAt: expect.any(String),
@@ -479,10 +466,7 @@ describe("dailyService", () => {
       },
     ]);
 
-    const wtpArchive = await fetchArchiveForMode(
-      "whosthatpokemon",
-      "2026-12-08",
-    );
+    const wtpArchive = await fetchArchiveForMode("whosthatpokemon", "2026-12-08");
     expect(wtpArchive).toEqual([
       {
         day: 1,
@@ -522,10 +506,8 @@ describe("dailyService", () => {
     };
 
     const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(serverSummary), { status: 200 }),
-      );
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(JSON.stringify(serverSummary), { status: 200 }));
     vi.stubGlobal("fetch", mockFetch);
 
     const result = await submitDailyStats(entry!);

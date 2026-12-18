@@ -1,12 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createEmptyGuesses, type DailyStatsSummary } from "@/lib/dailyStats";
 
-const dailyFindUnique = vi.fn();
-const statsFindUnique = vi.fn();
-const statsFindUniqueOrThrow = vi.fn();
-const statsCreate = vi.fn();
-const executeRaw = vi.fn();
-const disconnect = vi.fn();
+type DailyStatsRow = {
+  day: number;
+  mode: string;
+  plays: number;
+  wins: number;
+  guesses: Record<string, number>;
+  updatedAt: string;
+};
+
+const dailyFindUnique = vi.fn<(args: unknown) => Promise<{ day: number } | null>>();
+const statsFindUnique = vi.fn<(args: unknown) => Promise<DailyStatsRow | null>>();
+const statsFindUniqueOrThrow = vi.fn<(args: unknown) => Promise<DailyStatsRow>>();
+const statsCreate = vi.fn<(args: { data: Record<string, unknown> }) => Promise<{ day: number }>>();
+const executeRaw =
+  vi.fn<(strings: TemplateStringsArray, ...values: unknown[]) => Promise<number>>();
+const disconnect = vi.fn<() => Promise<void>>();
 
 vi.mock("@/lib/prisma", () => ({
   getPrisma: () => ({
@@ -35,9 +45,7 @@ describe("/api/daily-stats", () => {
 
   describe("GET", () => {
     it("returns 400 when mode or day is invalid or missing", async () => {
-      const missingRes = await GET(
-        new Request("http://localhost/api/daily-stats"),
-      );
+      const missingRes = await GET(new Request("http://localhost/api/daily-stats"));
       expect(missingRes.status).toBe(400);
 
       const badModeRes = await GET(
@@ -55,9 +63,7 @@ describe("/api/daily-stats", () => {
     it("returns 404 when the puzzle does not exist", async () => {
       dailyFindUnique.mockResolvedValue(null);
 
-      const res = await GET(
-        new Request("http://localhost/api/daily-stats?mode=classic&day=99"),
-      );
+      const res = await GET(new Request("http://localhost/api/daily-stats?mode=classic&day=99"));
 
       expect(res.status).toBe(404);
       expect(disconnect).toHaveBeenCalledTimes(1);
@@ -67,9 +73,7 @@ describe("/api/daily-stats", () => {
       dailyFindUnique.mockResolvedValue({ day: 5 });
       statsFindUnique.mockResolvedValue(null);
 
-      const res = await GET(
-        new Request("http://localhost/api/daily-stats?mode=classic&day=5"),
-      );
+      const res = await GET(new Request("http://localhost/api/daily-stats?mode=classic&day=5"));
 
       expect(res.status).toBe(200);
       expect(res.headers.get("Cache-Control")).toBe("no-store");
@@ -96,9 +100,7 @@ describe("/api/daily-stats", () => {
         updatedAt: "2026-12-10T00:00:00.000Z",
       });
 
-      const res = await GET(
-        new Request("http://localhost/api/daily-stats?mode=classic&day=5"),
-      );
+      const res = await GET(new Request("http://localhost/api/daily-stats?mode=classic&day=5"));
 
       expect(res.status).toBe(200);
       const body = (await res.json()) as DailyStatsSummary;

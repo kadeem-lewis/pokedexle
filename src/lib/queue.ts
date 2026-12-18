@@ -20,7 +20,7 @@ const dailyQueueSchema = z.object({
 });
 
 type QueueItem = z.infer<typeof queueItemSchema>;
-type DailyQueue = z.infer<typeof dailyQueueSchema>;
+export type DailyQueue = z.infer<typeof dailyQueueSchema>;
 
 type QueueSummary = {
   mode: DailyMode;
