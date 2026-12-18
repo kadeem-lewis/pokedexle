@@ -1,5 +1,23 @@
+import { Metadata } from "next";
 import LinkCard from "@/components/ui/LinkCard";
 import TotalPlaysItem from "@/components/TotalPlaysItem";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Pokédexle - Daily Pokémon Puzzles",
+  },
+  description: "A variety of different game modes themed around guessing all things pokemon",
+  openGraph: {
+    title: "Pokédexle - Daily Pokémon Puzzles",
+    description: "A variety of different game modes themed around guessing all things pokemon",
+    url: "/",
+    siteName: "Pokédexle",
+  },
+  alternates: {
+    canonical: "/",
+  },
+};
+
 const NAV_LINKS = [
   {
     title: "Classic",
