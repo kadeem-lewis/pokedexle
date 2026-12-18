@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import DailyGame from "../_components/DailyGame";
 
 export const metadata: Metadata = {
-  title: "Who's That Pokémon",
-  description: "Guess the Pokémon based on the image",
+  title: "Who's That Pokémon Archive",
+  description: "Complete past daily Pokédexle Who's That Pokémon puzzles",
   robots: {
     index: false,
     follow: true,
