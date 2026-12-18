@@ -16,24 +16,19 @@ export const metadata: Metadata = {
     default: "Pokédexle",
     template: "Pokédexle | %s",
   },
-  description:
-    "A variety of different game modes themed around guessing all things pokemon",
+  description: "A variety of different game modes themed around guessing all things pokemon",
   metadataBase: new URL("https://pokedexle.com"),
   openGraph: {
     title: "Pokédexle",
-    description:
-      "A variety of different game modes themed around guessing all things pokemon",
+    description: "A variety of different game modes themed around guessing all things pokemon",
     siteName: "Pokédexle",
     url: "https://pokedexle.com",
     locale: "en_US",
     type: "website",
   },
+  creator: "Redeemr",
 };
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
@@ -52,9 +47,7 @@ export default function RootLayout({
           <StreakSync />
           <div className="mx-auto flex min-h-screen flex-col items-center justify-between gap-y-2 overflow-y-hidden">
             <Navbar />
-            <main className="w-full max-w-md grow px-4 text-2xl">
-              {children}
-            </main>
+            <main className="w-full max-w-md grow px-4 text-2xl">{children}</main>
             <Footer />
           </div>
         </Providers>
