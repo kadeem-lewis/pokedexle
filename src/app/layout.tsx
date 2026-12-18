@@ -12,19 +12,19 @@ import StreakSync from "@/components/StreakSync";
 
 //add an icon and also set a favicon if thats different
 export const metadata: Metadata = {
+  applicationName: "Pokédexle",
   title: {
     default: "Pokédexle",
     template: "Pokédexle | %s",
   },
-  description: "A variety of different game modes themed around guessing all things pokemon",
   metadataBase: new URL("https://pokedexle.com"),
   openGraph: {
-    title: "Pokédexle",
-    description: "A variety of different game modes themed around guessing all things pokemon",
     siteName: "Pokédexle",
-    url: "https://pokedexle.com",
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
   },
   creator: "Redeemr",
 };
