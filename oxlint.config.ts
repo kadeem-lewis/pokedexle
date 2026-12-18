@@ -8,6 +8,12 @@ export default defineConfig({
   },
   rules: {
     "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        allow: ["**/*.css", "dotenv/config", "fake-indexeddb/auto"],
+      },
+    ],
   },
   ignorePatterns: ["cloudflare-env.d.ts"],
   overrides: [
