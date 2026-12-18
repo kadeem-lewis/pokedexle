@@ -7,8 +7,8 @@
     "build": "prisma generate && next build",
     "dev": "next dev -p 3001",
     "test": "vitest",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "typecheck": "tsc --noEmit",
@@ -20,9 +20,6 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
-  },
-  "engines": {
-    "node": "24.x"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -63,6 +60,7 @@
     "fallow": "^3.53.0",
     "jsdom": "^31.0.1",
     "oxfmt": "^0.82.0",
+    "oxlint": "^1.98.0",
     "postcss": "^8.5.8",
     "prisma": "^7.5.0",
     "tailwindcss": "^4.2.2",
@@ -71,5 +69,8 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2",
     "wrangler": "^4.169.1"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
