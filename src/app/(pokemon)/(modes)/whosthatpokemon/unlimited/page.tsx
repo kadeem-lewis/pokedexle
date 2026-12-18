@@ -5,8 +5,10 @@ export const metadata: Metadata = {
   title: "Who's That Pokémon Unlimited",
   description: "Guess the Pokémon based on the image",
   openGraph: {
-    title: "Pokedéxle Who's That Pokémon Unlimited",
+    title: "Pokédexle Who's That Pokémon Unlimited",
     description: "Guess the Pokémon based on the image",
+    url: "/whosthatpokemon/unlimited",
+    siteName: "Pokédexle",
   },
   alternates: {
     canonical: "/whosthatpokemon/unlimited",

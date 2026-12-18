@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pokédexle Classic",
     description: "Guess the Pokémon based on hints from previous guesses",
+    url: "/classic",
+    siteName: "Pokédexle",
   },
   alternates: {
     canonical: "/classic",

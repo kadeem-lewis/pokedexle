@@ -4,8 +4,10 @@ export const metadata: Metadata = {
   title: "About",
   description: "Learn more about Pokedexle, a fan-made Pokémon guessing game.",
   openGraph: {
-    title: "About Pokedexle",
+    title: "About Pokédexle",
     description: "Learn more about Pokedexle, a fan-made Pokémon guessing game.",
+    url: "/about",
+    siteName: "Pokédexle",
   },
   alternates: {
     canonical: "/about",
