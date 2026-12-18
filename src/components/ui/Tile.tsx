@@ -28,10 +28,9 @@ interface TileProps extends ComponentProps<"div">, VariantProps<typeof tile> {
 
 //TODO: Tailwind variant will probably allow me to have this as one component. I need to make the two divs different slots
 //TODO: I also need to use react-aria to make this focusable or at least the image ones.
-//TODO: I need to make a variant for images
 export function Tile({ className, status, difference, children, ...props }: TileProps) {
   return (
-    <div className={tile({ status, difference, className })} {...props} tabIndex={0}>
+    <div className={tile({ status, difference, className })} {...props}>
       <div className="flex h-full items-center justify-center text-center">{children}</div>
     </div>
   );

@@ -2,7 +2,6 @@
 import React from "react";
 import { ThemeProvider } from "next-themes";
 import { Provider as JotaiProvider } from "jotai";
-import "jotai-devtools/styles.css";
 import { TooltipProvider } from "@/components/ui/Tooltip";
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
