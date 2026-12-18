@@ -17,8 +17,7 @@ export default function About() {
       </p>
       <hr />
       <p>
-        Created by Kadeem Lewis. Special thanks to PokeApi for supplying all the pokemon data and
-        sprites
+        Created by Redeemr. Special thanks to PokeApi for supplying all the pokemon data and sprites
       </p>
     </div>
   );
