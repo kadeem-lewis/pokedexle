@@ -4,6 +4,9 @@ import DailyGame from "./_components/DailyGame";
 export const metadata: Metadata = {
   title: "Classic",
   description: "Guess the Pokémon based on hints from previous guesses",
+  alternates: {
+    canonical: "/classic",
+  },
 };
 
 export default function Classic() {
