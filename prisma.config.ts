@@ -1,5 +1,5 @@
-import "dotenv/config";
 import { defineConfig } from "prisma/config";
+import "./envConfig";
 
 const databaseUrl = process.env.DATABASE_URL?.startsWith("file:")
   ? process.env.DATABASE_URL
