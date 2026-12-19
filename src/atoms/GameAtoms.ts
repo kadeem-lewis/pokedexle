@@ -1,8 +1,10 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
+import type { PokemonType } from "@/features/game/PokemonTypes";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
-import { GameMode, isUnlimitedMode } from "@/hooks/useGameMode";
+import type { GameMode } from "@/hooks/useGameMode";
+import { isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
 import { submitDailyStatsAtom } from "./DailyStatsAtoms";
@@ -11,7 +13,7 @@ import { recordStreakCompletionAtom } from "./StatsAtoms";
 export type Pokemon = {
   id: number;
   name: string;
-  types: string[];
+  types: PokemonType[];
   height: number;
   weight: number;
   generation: number;

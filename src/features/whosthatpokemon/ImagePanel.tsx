@@ -5,7 +5,6 @@ import { attemptsAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
 import { useAtomValue } from "jotai";
 import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
-import { PokemonType } from "@/features/game/PokemonTypes";
 import { getPokemon } from "@/constants/pokedex";
 import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
 import { useGameMode } from "@/hooks/useGameMode";
@@ -133,11 +132,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
             {correctAnswer.types
               .filter((type) => type !== "none")
               .map((type) => (
-                <TypeBadge
-                  type={type as PokemonType}
-                  key={type}
-                  className="px-2 text-base text-white md:text-lg"
-                >
+                <TypeBadge type={type} key={type} className="px-2 text-base text-white md:text-lg">
                   {type}
                 </TypeBadge>
               ))}

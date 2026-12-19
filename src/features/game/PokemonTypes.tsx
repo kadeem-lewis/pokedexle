@@ -26,7 +26,7 @@ export const TYPES = [
   "fairy",
 ] as const;
 
-export type PokemonType = (typeof TYPES)[number];
+export type PokemonType = (typeof TYPES)[number] | "none";
 
 export default function PokemonTypes() {
   const { mode } = useGameMode();
