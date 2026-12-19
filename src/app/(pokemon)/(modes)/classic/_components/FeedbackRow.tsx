@@ -27,8 +27,8 @@ export default function FeedbackRow({ guessedId, correctId }: FeedbackTileProps)
               height={100}
             />
           </Tile>
-          <TooltipContent>{guessedItem.name}</TooltipContent>
         </TooltipTrigger>
+        <TooltipContent>{guessedItem.name}</TooltipContent>
       </Tooltip>
       <Tile
         status={checkGuess({ correct: correctItem.generation, guessed: guessedItem.generation })}
