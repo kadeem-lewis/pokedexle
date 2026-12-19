@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DailyMode } from "@/app/generated/prisma/enums";
+import { DailyMode } from "@/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 
 export type GuessesDistribution = Record<string, number>;

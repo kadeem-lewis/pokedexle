@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
-import type { DailyMode } from "@/app/generated/prisma/enums";
+import type { DailyMode } from "@/generated/prisma/enums";
 import {
   dailyStatsLoadingAtom,
   dailyStatsMapAtom,

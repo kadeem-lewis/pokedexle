@@ -3,7 +3,7 @@ import React from "react";
 import { renderHook, waitFor } from "@testing-library/react";
 import { createStore, Provider } from "jotai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DailyMode } from "@/app/generated/prisma/enums";
+import { DailyMode } from "@/generated/prisma/enums";
 import { classicDayAtom } from "@/atoms/DailyAtoms";
 import { dailyStatsMapAtom, getDailyStatsKey } from "@/atoms/DailyStatsAtoms";
 import { pokemonIds } from "@/constants/pokedex";

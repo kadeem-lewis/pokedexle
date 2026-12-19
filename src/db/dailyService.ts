@@ -1,6 +1,6 @@
 import Dexie from "dexie";
 import { z } from "zod";
-import { DailyMode } from "@/app/generated/prisma/enums";
+import { DailyMode } from "@/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
 import { getLocalDateString } from "@/helpers/Date";

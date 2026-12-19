@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { TYPES, PokemonType } from "@/app/(pokemon)/_components/PokemonTypes";
+import { TYPES, PokemonType } from "@/features/game/PokemonTypes";
 import { TypeBadge } from "./TypeBadge";
 import { Pokemon } from "@/atoms/GameAtoms";
 import {
@@ -16,11 +15,13 @@ export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
     <div className="block h-24 truncate">
       {/*TODO:Change to a non pixelated font to improve readability or remove the text-border if it has any */}
       <div className="flex h-full items-center justify-center gap-4">
-        <Image
+        <img
           src={pokemon.sprite}
           width={80}
           height={80}
           alt={`${pokemon.name} sprite`}
+          decoding="async"
+          loading="lazy"
         />
         <div className="grid grid-cols-2 text-xl">
           <div className="font-pokemon-ds text-xl font-bold capitalize">

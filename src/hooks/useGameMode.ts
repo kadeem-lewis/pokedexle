@@ -1,5 +1,5 @@
-import { usePathname } from "next/navigation";
-import { DailyMode } from "@/app/generated/prisma/enums";
+import { useLocation } from "@tanstack/react-router";
+import { DailyMode } from "@/generated/prisma/enums";
 
 export type GameMode =
   | "classic"
@@ -37,7 +37,7 @@ const modeLookup: Record<string, Record<string, GameMode>> = {
 
 //TODO: This needs to be stricter but I can't implement that until I refactor routing
 export function useGameMode() {
-  const currentPath = usePathname();
+  const currentPath = useLocation({ select: (l) => l.pathname });
 
   const [type, variant] = currentPath.split("/").filter(Boolean);
 

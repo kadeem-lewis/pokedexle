@@ -1,7 +1,7 @@
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
-  plugins: ["oxc", "react", "jsx-a11y", "nextjs", "import", "typescript", "promise"],
+  plugins: ["oxc", "react", "jsx-a11y", "import", "typescript", "promise"],
   categories: {
     correctness: "error",
     suspicious: "warn",
@@ -17,7 +17,7 @@ export default defineConfig({
     "jsx-a11y/prefer-tag-over-role": "off", // temporarily disabling this until I know how to change shadcn components to use semantic tags instead of divs with roles
     "react/purity": "off", // similar reason to above, not sure how to solve it yet
   },
-  ignorePatterns: ["cloudflare-env.d.ts"],
+  ignorePatterns: ["cloudflare-env.d.ts", "src/routeTree.gen.ts"],
   overrides: [
     {
       files: ["**/*.{test,spec}.{ts,tsx}"],

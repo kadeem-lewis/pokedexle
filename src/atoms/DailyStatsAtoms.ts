@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import type { DailyMode } from "@/app/generated/prisma/enums";
+import type { DailyMode } from "@/generated/prisma/enums";
 import { GameStatus, type ProgressEntry } from "@/db/db.model";
 import { fetchDailyStats, submitDailyStats } from "@/db/dailyService";
 import type { DailyStatsSummary } from "@/lib/dailyStats";

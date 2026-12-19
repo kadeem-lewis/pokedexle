@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DailyMode } from "@/app/generated/prisma/enums";
+import { DailyMode } from "@/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import {
   createEmptyGuesses,

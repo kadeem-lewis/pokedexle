@@ -1,7 +1,7 @@
 import { atom } from "jotai";
 import { atomWithObservable } from "jotai/utils";
 import { liveQuery } from "dexie";
-import type { DailyMode } from "@/app/generated/prisma/enums";
+import type { DailyMode } from "@/generated/prisma/enums";
 import { fetchDailyByDay, fetchDailyForMode } from "@/db/dailyService";
 import { getLocalDateString } from "@/helpers/Date";
 

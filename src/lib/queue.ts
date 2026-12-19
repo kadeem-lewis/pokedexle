@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { DailyMode } from "@/app/generated/prisma/enums";
-import type { Prisma, PrismaClient } from "@/app/generated/prisma/client";
+import { DailyMode } from "@/generated/prisma/enums";
+import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { getUtcTodayDateString } from "@/helpers/Date";
 import { shuffle } from "./shuffle";
 
