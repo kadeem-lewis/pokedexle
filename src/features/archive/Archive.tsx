@@ -37,7 +37,7 @@ export default function Archive() {
   const navigate = useNavigate({ from: "/archive" });
   const { q = "", order: sortOrder = "newest", mode: urlMode = "classic" } =
     useSearch({
-      from: "/_pokemon/archive",
+      from: "/archive",
     });
   const query = q;
 

@@ -18,7 +18,7 @@ export default function UnlimitedGame() {
   const initUnlimitedGame = useSetAtom(initUnlimitedGameAtom);
 
   const { x: rawChallenge } = useSearch({
-    from: "/_pokemon/_modes/classic/unlimited",
+    from: "/_modes/classic/unlimited",
   });
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import DailyGame from "@/features/whosthatpokemon/DailyGame";
 
-export const Route = createFileRoute("/_pokemon/_modes/whosthatpokemon/")({
+export const Route = createFileRoute("/_modes/whosthatpokemon/")({
   head: () => ({
     meta: [
       { title: "Pokédexle | Who's That Pokémon" },

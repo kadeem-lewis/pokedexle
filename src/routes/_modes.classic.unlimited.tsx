@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import UnlimitedGame from "@/features/classic/UnlimitedGame";
 import { unlimitedSearchSchema } from "@/lib/searchSchemas";
 
-export const Route = createFileRoute("/_pokemon/_modes/classic/unlimited")({
+export const Route = createFileRoute("/_modes/classic/unlimited")({
   validateSearch: unlimitedSearchSchema,
   head: () => ({
     meta: [

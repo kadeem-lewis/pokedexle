@@ -10,31 +10,40 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PokemonRouteImport } from './routes/_pokemon'
+import { Route as ModesRouteImport } from './routes/_modes'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as PokemonModesRouteImport } from './routes/_pokemon._modes'
-import { Route as PokemonAboutRouteImport } from './routes/_pokemon.about'
-import { Route as PokemonArchiveRouteImport } from './routes/_pokemon.archive'
 import { Route as ApiDailiesRouteImport } from './routes/api/dailies'
 import { Route as ApiDailyRouteImport } from './routes/api/daily'
 import { Route as ApiDailyStatsRouteImport } from './routes/api/daily-stats'
 import { Route as ApiQueueRouteImport } from './routes/api/queue'
+import { Route as ModesClassicIndexRouteImport } from './routes/_modes.classic.index'
+import { Route as ModesClassicDayRouteImport } from './routes/_modes.classic.$day'
+import { Route as ModesClassicUnlimitedRouteImport } from './routes/_modes.classic.unlimited'
+import { Route as ModesWhosthatpokemonIndexRouteImport } from './routes/_modes.whosthatpokemon.index'
+import { Route as ModesWhosthatpokemonDayRouteImport } from './routes/_modes.whosthatpokemon.$day'
+import { Route as ModesWhosthatpokemonUnlimitedRouteImport } from './routes/_modes.whosthatpokemon.unlimited'
 import { Route as ApiDailyStatsTotalRouteImport } from './routes/api/daily-stats.total'
-import { Route as PokemonModesClassicIndexRouteImport } from './routes/_pokemon._modes.classic.index'
-import { Route as PokemonModesClassicDayRouteImport } from './routes/_pokemon._modes.classic.$day'
-import { Route as PokemonModesClassicUnlimitedRouteImport } from './routes/_pokemon._modes.classic.unlimited'
-import { Route as PokemonModesWhosthatpokemonIndexRouteImport } from './routes/_pokemon._modes.whosthatpokemon.index'
-import { Route as PokemonModesWhosthatpokemonDayRouteImport } from './routes/_pokemon._modes.whosthatpokemon.$day'
-import { Route as PokemonModesWhosthatpokemonUnlimitedRouteImport } from './routes/_pokemon._modes.whosthatpokemon.unlimited'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PokemonRoute = PokemonRouteImport.update({
-  id: '/_pokemon',
+const ModesRoute = ModesRouteImport.update({
+  id: '/_modes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -46,20 +55,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
-} as any)
-const PokemonModesRoute = PokemonModesRouteImport.update({
-  id: '/_modes',
-  getParentRoute: () => PokemonRoute,
-} as any)
-const PokemonAboutRoute = PokemonAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => PokemonRoute,
-} as any)
-const PokemonArchiveRoute = PokemonArchiveRouteImport.update({
-  id: '/archive',
-  path: '/archive',
-  getParentRoute: () => PokemonRoute,
 } as any)
 const ApiDailiesRoute = ApiDailiesRouteImport.update({
   id: '/api/dailies',
@@ -81,166 +76,163 @@ const ApiQueueRoute = ApiQueueRouteImport.update({
   path: '/api/queue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ModesClassicIndexRoute = ModesClassicIndexRouteImport.update({
+  id: '/classic/',
+  path: '/classic/',
+  getParentRoute: () => ModesRoute,
+} as any)
+const ModesClassicDayRoute = ModesClassicDayRouteImport.update({
+  id: '/classic/$day',
+  path: '/classic/$day',
+  getParentRoute: () => ModesRoute,
+} as any)
+const ModesClassicUnlimitedRoute = ModesClassicUnlimitedRouteImport.update({
+  id: '/classic/unlimited',
+  path: '/classic/unlimited',
+  getParentRoute: () => ModesRoute,
+} as any)
+const ModesWhosthatpokemonIndexRoute =
+  ModesWhosthatpokemonIndexRouteImport.update({
+    id: '/whosthatpokemon/',
+    path: '/whosthatpokemon/',
+    getParentRoute: () => ModesRoute,
+  } as any)
+const ModesWhosthatpokemonDayRoute = ModesWhosthatpokemonDayRouteImport.update({
+  id: '/whosthatpokemon/$day',
+  path: '/whosthatpokemon/$day',
+  getParentRoute: () => ModesRoute,
+} as any)
+const ModesWhosthatpokemonUnlimitedRoute =
+  ModesWhosthatpokemonUnlimitedRouteImport.update({
+    id: '/whosthatpokemon/unlimited',
+    path: '/whosthatpokemon/unlimited',
+    getParentRoute: () => ModesRoute,
+  } as any)
 const ApiDailyStatsTotalRoute = ApiDailyStatsTotalRouteImport.update({
   id: '/total',
   path: '/total',
   getParentRoute: () => ApiDailyStatsRoute,
 } as any)
-const PokemonModesClassicIndexRoute =
-  PokemonModesClassicIndexRouteImport.update({
-    id: '/classic/',
-    path: '/classic/',
-    getParentRoute: () => PokemonModesRoute,
-  } as any)
-const PokemonModesClassicDayRoute = PokemonModesClassicDayRouteImport.update({
-  id: '/classic/$day',
-  path: '/classic/$day',
-  getParentRoute: () => PokemonModesRoute,
-} as any)
-const PokemonModesClassicUnlimitedRoute =
-  PokemonModesClassicUnlimitedRouteImport.update({
-    id: '/classic/unlimited',
-    path: '/classic/unlimited',
-    getParentRoute: () => PokemonModesRoute,
-  } as any)
-const PokemonModesWhosthatpokemonIndexRoute =
-  PokemonModesWhosthatpokemonIndexRouteImport.update({
-    id: '/whosthatpokemon/',
-    path: '/whosthatpokemon/',
-    getParentRoute: () => PokemonModesRoute,
-  } as any)
-const PokemonModesWhosthatpokemonDayRoute =
-  PokemonModesWhosthatpokemonDayRouteImport.update({
-    id: '/whosthatpokemon/$day',
-    path: '/whosthatpokemon/$day',
-    getParentRoute: () => PokemonModesRoute,
-  } as any)
-const PokemonModesWhosthatpokemonUnlimitedRoute =
-  PokemonModesWhosthatpokemonUnlimitedRouteImport.update({
-    id: '/whosthatpokemon/unlimited',
-    path: '/whosthatpokemon/unlimited',
-    getParentRoute: () => PokemonModesRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/about': typeof PokemonAboutRoute
-  '/archive': typeof PokemonArchiveRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
   '/api/daily-stats': typeof ApiDailyStatsRouteWithChildren
   '/api/queue': typeof ApiQueueRoute
+  '/classic/$day': typeof ModesClassicDayRoute
+  '/classic/unlimited': typeof ModesClassicUnlimitedRoute
+  '/whosthatpokemon/$day': typeof ModesWhosthatpokemonDayRoute
+  '/whosthatpokemon/unlimited': typeof ModesWhosthatpokemonUnlimitedRoute
   '/api/daily-stats/total': typeof ApiDailyStatsTotalRoute
-  '/classic/$day': typeof PokemonModesClassicDayRoute
-  '/classic/unlimited': typeof PokemonModesClassicUnlimitedRoute
-  '/whosthatpokemon/$day': typeof PokemonModesWhosthatpokemonDayRoute
-  '/whosthatpokemon/unlimited': typeof PokemonModesWhosthatpokemonUnlimitedRoute
-  '/classic/': typeof PokemonModesClassicIndexRoute
-  '/whosthatpokemon/': typeof PokemonModesWhosthatpokemonIndexRoute
+  '/classic/': typeof ModesClassicIndexRoute
+  '/whosthatpokemon/': typeof ModesWhosthatpokemonIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/about': typeof PokemonAboutRoute
-  '/archive': typeof PokemonArchiveRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
   '/api/daily-stats': typeof ApiDailyStatsRouteWithChildren
   '/api/queue': typeof ApiQueueRoute
+  '/classic/$day': typeof ModesClassicDayRoute
+  '/classic/unlimited': typeof ModesClassicUnlimitedRoute
+  '/whosthatpokemon/$day': typeof ModesWhosthatpokemonDayRoute
+  '/whosthatpokemon/unlimited': typeof ModesWhosthatpokemonUnlimitedRoute
   '/api/daily-stats/total': typeof ApiDailyStatsTotalRoute
-  '/classic/$day': typeof PokemonModesClassicDayRoute
-  '/classic/unlimited': typeof PokemonModesClassicUnlimitedRoute
-  '/whosthatpokemon/$day': typeof PokemonModesWhosthatpokemonDayRoute
-  '/whosthatpokemon/unlimited': typeof PokemonModesWhosthatpokemonUnlimitedRoute
-  '/classic': typeof PokemonModesClassicIndexRoute
-  '/whosthatpokemon': typeof PokemonModesWhosthatpokemonIndexRoute
+  '/classic': typeof ModesClassicIndexRoute
+  '/whosthatpokemon': typeof ModesWhosthatpokemonIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_pokemon': typeof PokemonRouteWithChildren
+  '/_modes': typeof ModesRouteWithChildren
+  '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/_pokemon/_modes': typeof PokemonModesRouteWithChildren
-  '/_pokemon/about': typeof PokemonAboutRoute
-  '/_pokemon/archive': typeof PokemonArchiveRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
   '/api/daily-stats': typeof ApiDailyStatsRouteWithChildren
   '/api/queue': typeof ApiQueueRoute
+  '/_modes/classic/$day': typeof ModesClassicDayRoute
+  '/_modes/classic/unlimited': typeof ModesClassicUnlimitedRoute
+  '/_modes/whosthatpokemon/$day': typeof ModesWhosthatpokemonDayRoute
+  '/_modes/whosthatpokemon/unlimited': typeof ModesWhosthatpokemonUnlimitedRoute
   '/api/daily-stats/total': typeof ApiDailyStatsTotalRoute
-  '/_pokemon/_modes/classic/$day': typeof PokemonModesClassicDayRoute
-  '/_pokemon/_modes/classic/unlimited': typeof PokemonModesClassicUnlimitedRoute
-  '/_pokemon/_modes/whosthatpokemon/$day': typeof PokemonModesWhosthatpokemonDayRoute
-  '/_pokemon/_modes/whosthatpokemon/unlimited': typeof PokemonModesWhosthatpokemonUnlimitedRoute
-  '/_pokemon/_modes/classic/': typeof PokemonModesClassicIndexRoute
-  '/_pokemon/_modes/whosthatpokemon/': typeof PokemonModesWhosthatpokemonIndexRoute
+  '/_modes/classic/': typeof ModesClassicIndexRoute
+  '/_modes/whosthatpokemon/': typeof ModesWhosthatpokemonIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/robots.txt'
-    | '/sitemap.xml'
     | '/about'
     | '/archive'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
     | '/api/daily-stats'
     | '/api/queue'
-    | '/api/daily-stats/total'
     | '/classic/$day'
     | '/classic/unlimited'
     | '/whosthatpokemon/$day'
     | '/whosthatpokemon/unlimited'
+    | '/api/daily-stats/total'
     | '/classic/'
     | '/whosthatpokemon/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/robots.txt'
-    | '/sitemap.xml'
     | '/about'
     | '/archive'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
     | '/api/daily-stats'
     | '/api/queue'
-    | '/api/daily-stats/total'
     | '/classic/$day'
     | '/classic/unlimited'
     | '/whosthatpokemon/$day'
     | '/whosthatpokemon/unlimited'
+    | '/api/daily-stats/total'
     | '/classic'
     | '/whosthatpokemon'
   id:
     | '__root__'
     | '/'
-    | '/_pokemon'
+    | '/_modes'
+    | '/about'
+    | '/archive'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/_pokemon/_modes'
-    | '/_pokemon/about'
-    | '/_pokemon/archive'
     | '/api/dailies'
     | '/api/daily'
     | '/api/daily-stats'
     | '/api/queue'
+    | '/_modes/classic/$day'
+    | '/_modes/classic/unlimited'
+    | '/_modes/whosthatpokemon/$day'
+    | '/_modes/whosthatpokemon/unlimited'
     | '/api/daily-stats/total'
-    | '/_pokemon/_modes/classic/$day'
-    | '/_pokemon/_modes/classic/unlimited'
-    | '/_pokemon/_modes/whosthatpokemon/$day'
-    | '/_pokemon/_modes/whosthatpokemon/unlimited'
-    | '/_pokemon/_modes/classic/'
-    | '/_pokemon/_modes/whosthatpokemon/'
+    | '/_modes/classic/'
+    | '/_modes/whosthatpokemon/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  PokemonRoute: typeof PokemonRouteWithChildren
+  ModesRoute: typeof ModesRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  ArchiveRoute: typeof ArchiveRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiDailiesRoute: typeof ApiDailiesRoute
@@ -258,11 +250,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_pokemon': {
-      id: '/_pokemon'
+    '/_modes': {
+      id: '/_modes'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof PokemonRouteImport
+      preLoaderRoute: typeof ModesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -278,27 +284,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_pokemon/_modes': {
-      id: '/_pokemon/_modes'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof PokemonModesRouteImport
-      parentRoute: typeof PokemonRoute
-    }
-    '/_pokemon/about': {
-      id: '/_pokemon/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof PokemonAboutRouteImport
-      parentRoute: typeof PokemonRoute
-    }
-    '/_pokemon/archive': {
-      id: '/_pokemon/archive'
-      path: '/archive'
-      fullPath: '/archive'
-      preLoaderRoute: typeof PokemonArchiveRouteImport
-      parentRoute: typeof PokemonRoute
     }
     '/api/dailies': {
       id: '/api/dailies'
@@ -328,6 +313,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiQueueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_modes/classic/': {
+      id: '/_modes/classic/'
+      path: '/classic'
+      fullPath: '/classic/'
+      preLoaderRoute: typeof ModesClassicIndexRouteImport
+      parentRoute: typeof ModesRoute
+    }
+    '/_modes/classic/$day': {
+      id: '/_modes/classic/$day'
+      path: '/classic/$day'
+      fullPath: '/classic/$day'
+      preLoaderRoute: typeof ModesClassicDayRouteImport
+      parentRoute: typeof ModesRoute
+    }
+    '/_modes/classic/unlimited': {
+      id: '/_modes/classic/unlimited'
+      path: '/classic/unlimited'
+      fullPath: '/classic/unlimited'
+      preLoaderRoute: typeof ModesClassicUnlimitedRouteImport
+      parentRoute: typeof ModesRoute
+    }
+    '/_modes/whosthatpokemon/': {
+      id: '/_modes/whosthatpokemon/'
+      path: '/whosthatpokemon'
+      fullPath: '/whosthatpokemon/'
+      preLoaderRoute: typeof ModesWhosthatpokemonIndexRouteImport
+      parentRoute: typeof ModesRoute
+    }
+    '/_modes/whosthatpokemon/$day': {
+      id: '/_modes/whosthatpokemon/$day'
+      path: '/whosthatpokemon/$day'
+      fullPath: '/whosthatpokemon/$day'
+      preLoaderRoute: typeof ModesWhosthatpokemonDayRouteImport
+      parentRoute: typeof ModesRoute
+    }
+    '/_modes/whosthatpokemon/unlimited': {
+      id: '/_modes/whosthatpokemon/unlimited'
+      path: '/whosthatpokemon/unlimited'
+      fullPath: '/whosthatpokemon/unlimited'
+      preLoaderRoute: typeof ModesWhosthatpokemonUnlimitedRouteImport
+      parentRoute: typeof ModesRoute
+    }
     '/api/daily-stats/total': {
       id: '/api/daily-stats/total'
       path: '/total'
@@ -335,88 +362,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDailyStatsTotalRouteImport
       parentRoute: typeof ApiDailyStatsRoute
     }
-    '/_pokemon/_modes/classic/': {
-      id: '/_pokemon/_modes/classic/'
-      path: '/classic'
-      fullPath: '/classic/'
-      preLoaderRoute: typeof PokemonModesClassicIndexRouteImport
-      parentRoute: typeof PokemonModesRoute
-    }
-    '/_pokemon/_modes/classic/$day': {
-      id: '/_pokemon/_modes/classic/$day'
-      path: '/classic/$day'
-      fullPath: '/classic/$day'
-      preLoaderRoute: typeof PokemonModesClassicDayRouteImport
-      parentRoute: typeof PokemonModesRoute
-    }
-    '/_pokemon/_modes/classic/unlimited': {
-      id: '/_pokemon/_modes/classic/unlimited'
-      path: '/classic/unlimited'
-      fullPath: '/classic/unlimited'
-      preLoaderRoute: typeof PokemonModesClassicUnlimitedRouteImport
-      parentRoute: typeof PokemonModesRoute
-    }
-    '/_pokemon/_modes/whosthatpokemon/': {
-      id: '/_pokemon/_modes/whosthatpokemon/'
-      path: '/whosthatpokemon'
-      fullPath: '/whosthatpokemon/'
-      preLoaderRoute: typeof PokemonModesWhosthatpokemonIndexRouteImport
-      parentRoute: typeof PokemonModesRoute
-    }
-    '/_pokemon/_modes/whosthatpokemon/$day': {
-      id: '/_pokemon/_modes/whosthatpokemon/$day'
-      path: '/whosthatpokemon/$day'
-      fullPath: '/whosthatpokemon/$day'
-      preLoaderRoute: typeof PokemonModesWhosthatpokemonDayRouteImport
-      parentRoute: typeof PokemonModesRoute
-    }
-    '/_pokemon/_modes/whosthatpokemon/unlimited': {
-      id: '/_pokemon/_modes/whosthatpokemon/unlimited'
-      path: '/whosthatpokemon/unlimited'
-      fullPath: '/whosthatpokemon/unlimited'
-      preLoaderRoute: typeof PokemonModesWhosthatpokemonUnlimitedRouteImport
-      parentRoute: typeof PokemonModesRoute
-    }
   }
 }
 
-interface PokemonModesRouteChildren {
-  PokemonModesClassicDayRoute: typeof PokemonModesClassicDayRoute
-  PokemonModesClassicUnlimitedRoute: typeof PokemonModesClassicUnlimitedRoute
-  PokemonModesWhosthatpokemonDayRoute: typeof PokemonModesWhosthatpokemonDayRoute
-  PokemonModesWhosthatpokemonUnlimitedRoute: typeof PokemonModesWhosthatpokemonUnlimitedRoute
-  PokemonModesClassicIndexRoute: typeof PokemonModesClassicIndexRoute
-  PokemonModesWhosthatpokemonIndexRoute: typeof PokemonModesWhosthatpokemonIndexRoute
+interface ModesRouteChildren {
+  ModesClassicDayRoute: typeof ModesClassicDayRoute
+  ModesClassicUnlimitedRoute: typeof ModesClassicUnlimitedRoute
+  ModesWhosthatpokemonDayRoute: typeof ModesWhosthatpokemonDayRoute
+  ModesWhosthatpokemonUnlimitedRoute: typeof ModesWhosthatpokemonUnlimitedRoute
+  ModesClassicIndexRoute: typeof ModesClassicIndexRoute
+  ModesWhosthatpokemonIndexRoute: typeof ModesWhosthatpokemonIndexRoute
 }
 
-const PokemonModesRouteChildren: PokemonModesRouteChildren = {
-  PokemonModesClassicDayRoute: PokemonModesClassicDayRoute,
-  PokemonModesClassicUnlimitedRoute: PokemonModesClassicUnlimitedRoute,
-  PokemonModesWhosthatpokemonDayRoute: PokemonModesWhosthatpokemonDayRoute,
-  PokemonModesWhosthatpokemonUnlimitedRoute:
-    PokemonModesWhosthatpokemonUnlimitedRoute,
-  PokemonModesClassicIndexRoute: PokemonModesClassicIndexRoute,
-  PokemonModesWhosthatpokemonIndexRoute: PokemonModesWhosthatpokemonIndexRoute,
+const ModesRouteChildren: ModesRouteChildren = {
+  ModesClassicDayRoute: ModesClassicDayRoute,
+  ModesClassicUnlimitedRoute: ModesClassicUnlimitedRoute,
+  ModesWhosthatpokemonDayRoute: ModesWhosthatpokemonDayRoute,
+  ModesWhosthatpokemonUnlimitedRoute: ModesWhosthatpokemonUnlimitedRoute,
+  ModesClassicIndexRoute: ModesClassicIndexRoute,
+  ModesWhosthatpokemonIndexRoute: ModesWhosthatpokemonIndexRoute,
 }
 
-const PokemonModesRouteWithChildren = PokemonModesRoute._addFileChildren(
-  PokemonModesRouteChildren,
-)
-
-interface PokemonRouteChildren {
-  PokemonModesRoute: typeof PokemonModesRouteWithChildren
-  PokemonAboutRoute: typeof PokemonAboutRoute
-  PokemonArchiveRoute: typeof PokemonArchiveRoute
-}
-
-const PokemonRouteChildren: PokemonRouteChildren = {
-  PokemonModesRoute: PokemonModesRouteWithChildren,
-  PokemonAboutRoute: PokemonAboutRoute,
-  PokemonArchiveRoute: PokemonArchiveRoute,
-}
-
-const PokemonRouteWithChildren =
-  PokemonRoute._addFileChildren(PokemonRouteChildren)
+const ModesRouteWithChildren = ModesRoute._addFileChildren(ModesRouteChildren)
 
 interface ApiDailyStatsRouteChildren {
   ApiDailyStatsTotalRoute: typeof ApiDailyStatsTotalRoute
@@ -432,7 +399,9 @@ const ApiDailyStatsRouteWithChildren = ApiDailyStatsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  PokemonRoute: PokemonRouteWithChildren,
+  ModesRoute: ModesRouteWithChildren,
+  AboutRoute: AboutRoute,
+  ArchiveRoute: ArchiveRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiDailiesRoute: ApiDailiesRoute,

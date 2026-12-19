@@ -3,7 +3,7 @@ import UnlimitedGame from "@/features/whosthatpokemon/UnlimitedGame";
 import { unlimitedSearchSchema } from "@/lib/searchSchemas";
 
 export const Route = createFileRoute(
-  "/_pokemon/_modes/whosthatpokemon/unlimited",
+  "/_modes/whosthatpokemon/unlimited",
 )({
   validateSearch: unlimitedSearchSchema,
   head: () => ({

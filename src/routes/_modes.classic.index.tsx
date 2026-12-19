@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import DailyGame from "@/features/classic/DailyGame";
 
-export const Route = createFileRoute("/_pokemon/_modes/classic/")({
+export const Route = createFileRoute("/_modes/classic/")({
   head: () => ({
     meta: [
       { title: "Pokédexle | Classic" },

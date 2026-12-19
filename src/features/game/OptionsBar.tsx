@@ -67,7 +67,7 @@ const DIALOG_ITEMS = [
 
 export default function OptionsBar() {
   const { gameType } = useGameMode();
-  const { dialog } = useSearch({ from: "/_pokemon/_modes" });
+  const { dialog } = useSearch({ from: "/_modes" });
   const navigate = useNavigate();
 
   return (

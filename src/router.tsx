@@ -1,5 +1,6 @@
-import { createRouter, Link } from "@tanstack/react-router";
+import { Link, createRouter } from "@tanstack/react-router";
 import * as Sentry from "@sentry/tanstackstart-react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { routeTree } from "./routeTree.gen";
 
 function DefaultErrorComponent({ error }: { error: unknown }) {
@@ -27,11 +28,16 @@ function DefaultNotFoundComponent() {
   );
 }
 
+function DefaultPendingComponent() {
+  return <Skeleton className="h-48" />;
+}
+
 export function getRouter() {
   const router = createRouter({
     routeTree,
     scrollRestoration: true,
     defaultPreload: "intent",
+    defaultPendingComponent: DefaultPendingComponent,
     defaultErrorComponent: DefaultErrorComponent,
     defaultNotFoundComponent: DefaultNotFoundComponent,
   });

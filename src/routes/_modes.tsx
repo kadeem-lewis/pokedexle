@@ -16,7 +16,7 @@ function OptionsBarFallback() {
   );
 }
 
-export const Route = createFileRoute("/_pokemon/_modes")({
+export const Route = createFileRoute("/_modes")({
   validateSearch: modesSearchSchema,
   component: ModesLayout,
 });

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import Archive from "@/features/archive/Archive";
 import { archiveSearchSchema } from "@/lib/searchSchemas";
 
-export const Route = createFileRoute("/_pokemon/archive")({
+export const Route = createFileRoute("/archive")({
   validateSearch: archiveSearchSchema,
   head: () => ({
     meta: [

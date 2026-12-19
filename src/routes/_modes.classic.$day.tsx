@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import DailyGame from "@/features/whosthatpokemon/DailyGame";
+import DailyGame from "@/features/classic/DailyGame";
 
-export const Route = createFileRoute("/_pokemon/_modes/whosthatpokemon/$day")({
+export const Route = createFileRoute("/_modes/classic/$day")({
   beforeLoad: ({ params }) => {
     const dayNumber = Number(params.day);
     if (!/^\d+$/.test(params.day) || dayNumber < 1) {
@@ -11,30 +11,29 @@ export const Route = createFileRoute("/_pokemon/_modes/whosthatpokemon/$day")({
   },
   head: ({ params }) => {
     const dayNumber = Number(params.day);
-    const description =
-      "Complete past daily Pokédexle Who's That Pokémon puzzles";
+    const description = "Complete past daily Pokédexle Classic puzzles";
     return {
       meta: [
-        { title: `Pokédexle | Who's That Pokémon Day #${dayNumber}` },
+        { title: `Pokédexle | Classic Day #${dayNumber}` },
         { name: "description", content: description },
         {
           property: "og:title",
-          content: `Pokédexle Who's That Pokémon — Day #${dayNumber}`,
+          content: `Pokédexle Classic — Day #${dayNumber}`,
         },
         { property: "og:description", content: description },
         {
           property: "og:url",
-          content: `https://pokedexle.com/whosthatpokemon/${dayNumber}`,
+          content: `https://pokedexle.com/classic/${dayNumber}`,
         },
         { property: "og:site_name", content: "Pokédexle" },
         { name: "robots", content: "noindex, follow" },
       ],
     };
   },
-  component: WhosThatPokemonArchive,
+  component: ClassicArchive,
 });
 
-function WhosThatPokemonArchive() {
+function ClassicArchive() {
   const { dayNumber } = Route.useRouteContext();
   return <DailyGame day={dayNumber} />;
 }
