@@ -1,10 +1,5 @@
-import {
-  HeadContent,
-  Outlet,
-  Scripts,
-  createRootRoute,
-} from "@tanstack/react-router";
-import appCss from "@/styles/globals.css?url";
+import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import appCss from "@/styles.css?url";
 import Providers from "@/components/Providers";
 import SiteBackground from "@/components/SiteBackground";
 import Navbar from "@/components/layout/Navbar";
