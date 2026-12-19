@@ -15,7 +15,7 @@ export default function Attempts({ attempts, guessedItems }: AttemptsProps) {
 
   return (
     <div className="flex flex-row justify-end gap-0.5">
-      {[...Array(DEFAULT_ATTEMPTS)].map((value, index) => {
+      {[...Array(DEFAULT_ATTEMPTS)].map((_, index) => {
         const guessedId = guessedItems?.[DEFAULT_ATTEMPTS - 1 - index];
         return (
           <HoverCard key={index}>

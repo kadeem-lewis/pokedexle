@@ -1,5 +1,5 @@
 import { tv, type VariantProps } from "tailwind-variants";
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 
 const badge = tv(
   {

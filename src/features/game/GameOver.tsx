@@ -1,5 +1,3 @@
-"use client";
-import React from "react";
 import { useSetAtom } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import { newGameAtom } from "@/atoms/GameAtoms";
