@@ -1,3 +1,4 @@
+import { createServerOnlyFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 
 type EnvWithCron = CloudflareEnv & {
@@ -16,8 +17,8 @@ export function getCronSecret(): string | undefined {
 /**
  * Check whether an incoming request carries the expected `Bearer <CRON_SECRET>` header.
  */
-export function isAuthorizedCronRequest(request: Request): boolean {
+export const isAuthorizedCronRequest = createServerOnlyFn((request: Request): boolean => {
   const cronSecret = getCronSecret();
   const authHeader = request.headers.get("authorization");
   return Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
-}
+});
