@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LinkCard from "@/components/ui/LinkCard";
 import TotalPlaysItem from "@/components/TotalPlaysItem";
+import { getTotalPlays } from "@/helpers/dailyStats.functions";
 
 const NAV_LINKS = [
   {
@@ -23,30 +24,30 @@ export const Route = createFileRoute("/")({
       { title: "Pokédexle - Daily Pokémon Puzzles" },
       {
         name: "description",
-        content:
-          "A variety of different game modes themed around guessing all things pokemon",
+        content: "A variety of different game modes themed around guessing all things pokemon",
       },
       { property: "og:title", content: "Pokédexle - Daily Pokémon Puzzles" },
       {
         property: "og:description",
-        content:
-          "A variety of different game modes themed around guessing all things pokemon",
+        content: "A variety of different game modes themed around guessing all things pokemon",
       },
       { property: "og:url", content: "https://pokedexle.com/" },
       { property: "og:site_name", content: "Pokédexle" },
     ],
     links: [{ rel: "canonical", href: "https://pokedexle.com/" }],
   }),
+  loader: () => getTotalPlays(),
   component: Home,
 });
 
 function Home() {
+  const { plays } = Route.useLoaderData();
   return (
     <div className="flex flex-col gap-4">
       <h2 className="border-opacity-75 bg-opacity-75 border-y-8 border-double border-y-primary-accent bg-primary-accent bg-clip-padding py-2 text-center font-pokemon-ds text-3xl text-white">
         Test your Pokémon Knowledge
       </h2>
-      <TotalPlaysItem />
+      <TotalPlaysItem plays={plays} />
       <div className="flex flex-col gap-4">
         {NAV_LINKS.map((link) => (
           <LinkCard
