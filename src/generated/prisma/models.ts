@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Daily'
-export type * from './models/DailyStats'
-export type * from './models/Queue'
-export type * from './commonInputTypes'
+export type * from './models/Daily.ts'
+export type * from './models/DailyStats.ts'
+export type * from './models/Queue.ts'
+export type * from './commonInputTypes.ts'
