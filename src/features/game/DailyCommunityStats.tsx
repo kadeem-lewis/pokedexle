@@ -1,23 +1,14 @@
-"use client";
-
+import { useQuery } from "@tanstack/react-query";
 import type { DailyMode } from "@/generated/prisma/enums";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { useDailyStats } from "@/hooks/useDailyStats";
-import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { Separator } from "@/components/ui/Separator";
+import { dailyQueryOptions } from "@/helpers/dailyStats.functions";
 
-function DailyCommunityStatsContent({ mode }: { mode: DailyMode }) {
-  const { day, stats, isLoading } = useDailyStats(mode);
+export default function DailyCommunityStats({ day, mode }: { day: number; mode: DailyMode }) {
+  const { data: stats, isPending } = useQuery(dailyQueryOptions({ mode, day }));
 
-  if (day === undefined) return null;
-
-  if (!stats && isLoading) {
-    return (
-      <Skeleton
-        className="mt-2 h-8 w-full rounded-lg"
-        aria-label="Loading community stats"
-      />
-    );
+  if (!stats && isPending) {
+    return <Skeleton className="mt-2 h-8 w-full rounded-lg" aria-label="Loading community stats" />;
   }
 
   if (!stats) return null;
@@ -30,25 +21,15 @@ function DailyCommunityStatsContent({ mode }: { mode: DailyMode }) {
       <p>
         <span className="font-semibold text-primary">{stats.wins}</span>
         &nbsp;of&nbsp;
-        <span className="font-semibold text-primary">{stats.plays}</span>{" "}
-        trainers solved
+        <span className="font-semibold text-primary">{stats.plays}</span> trainers solved
       </p>
       <Separator orientation="vertical" />
       <p>
         <span className="font-semibold text-foreground">
-          {stats.averageGuesses !== null
-            ? stats.averageGuesses.toFixed(1)
-            : "—"}
+          {stats.averageGuesses !== null ? stats.averageGuesses.toFixed(1) : "—"}
         </span>
         &nbsp;average attempts
       </p>
     </div>
   );
-}
-
-export default function DailyCommunityStats() {
-  const { mode } = useGameMode();
-  if (!isDailyMode(mode)) return null;
-
-  return <DailyCommunityStatsContent mode={mode} />;
 }

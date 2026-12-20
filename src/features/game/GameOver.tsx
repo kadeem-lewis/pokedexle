@@ -3,7 +3,6 @@ import { useGameState } from "@/hooks/useGameState";
 import { newGameAtom } from "@/atoms/GameAtoms";
 import { getPokemon } from "@/constants/pokedex";
 import Countdown from "./Countdown";
-import DailyGuessDistribution from "./DailyGuessDistribution";
 import Share from "./Share";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
@@ -51,7 +50,7 @@ export function GameOverResult({ correctAnswerId, showReveal = true }: GameOverR
  * Renders post-game stats, replay/countdown controls, and share actions below
  * the board and type tracker so additional content never pushes them down.
  */
-export function GameOverDetails() {
+export function GameOverDetails({ children }: { children?: React.ReactNode }) {
   const { mode, isUnlimited } = useGameMode();
   const setNewGame = useSetAtom(newGameAtom);
   const { isGameOver } = useGameState();
@@ -77,11 +76,11 @@ export function GameOverDetails() {
         </div>
       ) : (
         <>
-          <DailyGuessDistribution />
           <p className="text-2xl">New Game in:</p>
           <Countdown />
         </>
       )}
+      {children}
       <Share />
     </div>
   );

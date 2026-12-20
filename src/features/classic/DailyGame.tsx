@@ -11,6 +11,7 @@ import DailyCommunityStats from "@/features/game/DailyCommunityStats";
 import PokemonTypes from "@/features/game/PokemonTypes";
 import Attempts from "@/features/game/Attempts";
 import { GameOverDetails, GameOverResult } from "@/features/game/GameOver";
+import DailyGuessDistribution from "@/features/game/DailyGuessDistribution";
 
 type DailyGameProps = {
   day?: number | null;
@@ -40,11 +41,13 @@ export default function DailyGame({ day = null }: DailyGameProps) {
       {!isGameOver && (
         <div className="flex flex-col gap-0.5">
           <PokemonSearch />
-          <DailyCommunityStats />
+          <DailyCommunityStats day={daily.puzzle.day} mode="classic" />
         </div>
       )}
       <PokemonTypes />
-      <GameOverDetails />
+      <GameOverDetails>
+        <DailyGuessDistribution day={daily.puzzle.day} mode="classic" />
+      </GameOverDetails>
     </div>
   );
 }
