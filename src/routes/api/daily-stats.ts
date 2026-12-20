@@ -1,11 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { Prisma } from "@/generated/prisma/client";
-import {
-  createEmptyGuesses,
-  dailyStatsQuerySchema,
-  dailyStatsSubmitSchema,
-  formatDailyStats,
-} from "@/lib/dailyStats";
+import { createEmptyGuesses, dailyStatsSubmitSchema, formatDailyStats } from "@/lib/dailyStats";
 import { getPrisma } from "@/lib/prisma";
 
 const NO_STORE_HEADERS = {
@@ -13,58 +8,7 @@ const NO_STORE_HEADERS = {
 };
 
 function isUniqueConstraintError(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === "P2002"
-  );
-}
-
-export async function GET(request: Request): Promise<Response> {
-  const { searchParams } = new URL(request.url);
-  const parsed = dailyStatsQuerySchema.safeParse(
-    Object.fromEntries(searchParams),
-  );
-
-  if (!parsed.success) {
-    return Response.json(
-      { error: "Invalid or missing mode/day query parameter" },
-      { status: 400 },
-    );
-  }
-
-  const { mode, day } = parsed.data;
-  const prisma = getPrisma();
-
-  try {
-    const daily = await prisma.daily.findUnique({
-      where: { day_mode: { day, mode } },
-      select: { day: true },
-    });
-
-    if (!daily) {
-      return Response.json(
-        { error: "Daily puzzle not found" },
-        { status: 404 },
-      );
-    }
-
-    const stats = await prisma.dailyStats.findUnique({
-      where: { day_mode: { day, mode } },
-    });
-
-    return Response.json(formatDailyStats(day, mode, stats), {
-      status: 200,
-      headers: NO_STORE_HEADERS,
-    });
-  } catch (error) {
-    console.error("Failed to fetch daily stats:", error);
-    const message = error instanceof Error ? error.message : "Unknown error";
-    return Response.json({ error: message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
-  }
+  return typeof error === "object" && error !== null && "code" in error && error.code === "P2002";
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -77,10 +21,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const parsed = dailyStatsSubmitSchema.safeParse(rawBody);
   if (!parsed.success) {
-    return Response.json(
-      { error: "Invalid daily stats payload" },
-      { status: 400 },
-    );
+    return Response.json({ error: "Invalid daily stats payload" }, { status: 400 });
   }
 
   const { day, mode, won, guesses } = parsed.data;
@@ -93,10 +34,7 @@ export async function POST(request: Request): Promise<Response> {
     });
 
     if (!daily) {
-      return Response.json(
-        { error: "Daily puzzle not found" },
-        { status: 404 },
-      );
+      return Response.json({ error: "Daily puzzle not found" }, { status: 404 });
     }
 
     const now = new Date().toISOString();
@@ -164,7 +102,6 @@ export async function POST(request: Request): Promise<Response> {
 export const Route = createFileRoute("/api/daily-stats")({
   server: {
     handlers: {
-      GET: ({ request }) => GET(request),
       POST: ({ request }) => POST(request),
     },
   },
