@@ -30,8 +30,10 @@ export type PokemonType = (typeof TYPES)[number] | "none";
 
 export default function PokemonTypes() {
   const { mode } = useGameMode();
-  const guessedIds = useAtomValue(guessedItemsAtom)[mode];
-  const pokemonToGuessId = useAtomValue(solutionsByModeAtom)[mode];
+  const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const solutionsByMode = useAtomValue(solutionsByModeAtom);
+  const guessedIds = mode ? guessedItemsByMode[mode] : [];
+  const pokemonToGuessId = mode ? solutionsByMode[mode] : null;
   const pokemonToGuess = pokemonToGuessId !== null ? getPokemon(pokemonToGuessId) : null;
   const guessedItems = guessedIds.map(getPokemon);
   //if the type isnt in the correct answer but it was guess disable it

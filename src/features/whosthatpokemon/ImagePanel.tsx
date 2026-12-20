@@ -40,8 +40,10 @@ function getPixelBlockSize(attempts: number): number {
 export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
   const { mode } = useGameMode();
   const correctAnswer = getPokemon(correctAnswerId);
-  const attempts = useAtomValue(attemptsAtom)[mode];
-  const guessedIds = useAtomValue(guessedItemsAtom)[mode];
+  const attemptsByMode = useAtomValue(attemptsAtom);
+  const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const attempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
+  const guessedIds = mode ? guessedItemsByMode[mode] : [];
   const { isGameOver } = useGameState();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const offscreenCanvasRef = useRef<HTMLCanvasElement | null>(null);

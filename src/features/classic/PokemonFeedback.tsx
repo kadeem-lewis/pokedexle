@@ -13,8 +13,10 @@ type PokemonFeedbackProps = {
 
 export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProps) {
   const { mode } = useGameMode();
-  const guessedIds = useAtomValue(guessedItemsAtom)[mode];
-  const attempts = useAtomValue(attemptsAtom)[mode];
+  const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const attemptsByMode = useAtomValue(attemptsAtom);
+  const guessedIds = mode ? guessedItemsByMode[mode] : [];
+  const attempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
 
   const feedbackStatements = guessedIds.map((guessedId) => (
     <FeedbackRow guessedId={guessedId} key={guessedId} correctId={correctAnswerId} />

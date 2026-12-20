@@ -24,7 +24,8 @@ export default function PokemonSearch() {
   const [selected, setSelected] = useState<Pokemon | null>(null);
   const [query, setQuery] = useState("");
   const { mode } = useGameMode();
-  const guessedItems = useAtomValue(guessedItemsAtom)[mode];
+  const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const guessedItems = mode ? guessedItemsByMode[mode] : [];
   const addNewGuess = useSetAtom(addGuessedItemAtom);
 
   const fuse = new Fuse(pokedex, {
@@ -54,7 +55,7 @@ export default function PokemonSearch() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (selected && selected.name === query) {
+    if (mode && selected && selected.name === query) {
       addNewGuess(selected.id, mode);
       setSelected(null);
       setQuery("");

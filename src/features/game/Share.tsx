@@ -94,9 +94,12 @@ const encodeAnswer = (answerId: number | null): string => {
 
 export default function Share() {
   const { mode, isUnlimited } = useGameMode();
-  const correctAnswerId = useAtomValue(solutionsByModeAtom)[mode];
-  const guesses = useAtomValue(guessedItemsAtom)[mode];
-  const attempts = useAtomValue(attemptsAtom)[mode];
+  const solutionsByMode = useAtomValue(solutionsByModeAtom);
+  const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const attemptsByMode = useAtomValue(attemptsAtom);
+  const correctAnswerId = mode ? solutionsByMode[mode] : null;
+  const guesses = mode ? guessedItemsByMode[mode] : [];
+  const attempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
   // Puzzle day number for the share text (e.g. "Pokedexle classic 51"), from Dexie.
   const dailyByMode = {
     classic: useAtomValue(classicDailyAtom),
