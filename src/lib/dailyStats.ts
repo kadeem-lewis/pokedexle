@@ -24,11 +24,6 @@ type OrderedGuessEntry = {
 
 const POSITIVE_INT_KEY_REGEX = /^[1-9]\d*$/;
 
-export const dailyStatsQuerySchema = z.object({
-  mode: z.enum(DailyMode),
-  day: z.coerce.number().int().positive(),
-});
-
 export const dailyStatsSubmitSchema = z
   .object({
     day: z.number().int().positive(),

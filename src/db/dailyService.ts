@@ -290,25 +290,6 @@ export async function markDailyProgressSubmitted(
 }
 
 /**
- * Fetch aggregated community stats for `(mode, day)` from the server.
- */
-export async function fetchDailyStats(
-  mode: DailyMode,
-  day: number,
-  signal?: AbortSignal,
-): Promise<DailyStatsSummary> {
-  const params = new URLSearchParams({ mode, day: String(day) });
-  const response = await fetch(`/api/daily-stats?${params.toString()}`, {
-    signal,
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to fetch daily stats (${response.status})`);
-  }
-  const raw: unknown = await response.json();
-  return dailyStatsSummarySchema.parse(raw);
-}
-
-/**
  * Submit a completed daily or archive game result once and stamp `submittedAt` in Dexie.
  * Returns updated community stats from the server, or `null` if skipped.
  */
