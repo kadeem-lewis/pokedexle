@@ -1,4 +1,6 @@
 import { Link, createRouter } from "@tanstack/react-router";
+import { QueryClient } from "@tanstack/react-query";
+import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import * as Sentry from "@sentry/tanstackstart-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { routeTree } from "./routeTree.gen";
@@ -33,8 +35,13 @@ function DefaultPendingComponent() {
 }
 
 export function getRouter() {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { staleTime: 30_000 } },
+  });
+
   const router = createRouter({
     routeTree,
+    context: { queryClient },
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPendingComponent: DefaultPendingComponent,
@@ -51,6 +58,7 @@ export function getRouter() {
     });
   }
 
+  setupRouterSsrQueryIntegration({ router, queryClient });
   return router;
 }
 
