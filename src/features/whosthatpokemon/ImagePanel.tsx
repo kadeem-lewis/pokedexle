@@ -6,7 +6,7 @@ import { useAtomValue } from "jotai";
 import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { getPokemon } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
 import { useGameMode } from "@/hooks/useGameMode";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 

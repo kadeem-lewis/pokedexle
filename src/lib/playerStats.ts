@@ -1,6 +1,6 @@
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import type { ProgressEntry } from "@/db/db.model";
-import { getDatesBetweenExclusive, isValidDateString } from "@/helpers/Date";
+import { getDatesBetweenExclusive, isValidDateString } from "@/utils/Date";
 import { createEmptyGuesses, type GuessesDistribution } from "@/lib/dailyStats";
 
 export const MAX_STREAK_FREEZES = 2;
@@ -166,10 +166,7 @@ export function applyDailyCompletionToStreak(
   const { nextState: validated } = validateStreakState(state, completedDate);
 
   // At most one streak increment / active-day credit per calendar day across all modes.
-  if (
-    validated.lastPlayedDate !== null &&
-    completedDate <= validated.lastPlayedDate
-  ) {
+  if (validated.lastPlayedDate !== null && completedDate <= validated.lastPlayedDate) {
     return validated;
   }
 

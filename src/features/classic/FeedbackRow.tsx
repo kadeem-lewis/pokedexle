@@ -1,9 +1,9 @@
 "use client";
 import { Tile } from "@/components/ui/Tile";
 import { getPokemon } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
-import { checkTypeGuess, checkGuess } from "@/helpers/Guess";
+import { checkTypeGuess, checkGuess } from "@/utils/Guess";
 
 type FeedbackTileProps = {
   guessedId: number;

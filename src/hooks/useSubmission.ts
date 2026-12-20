@@ -4,8 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { z } from "zod";
 import { GameStatus, type ProgressEntry } from "@/db/db.model";
 import { markDailyProgressSubmitted } from "@/db/dailyService";
-import { dailyQueryOptions, submitDailyStats } from "@/helpers/dailyStats.functions";
-import type { dailyStatsSubmitSchema } from "@/helpers/dailyStats.schema";
+import { dailyQueryOptions, submitDailyStats } from "@/utils/dailyStats.functions";
+import type { dailyStatsSubmitSchema } from "@/utils/dailyStats.schema";
 
 type DailyStatsSubmit = z.infer<typeof dailyStatsSubmitSchema>;
 

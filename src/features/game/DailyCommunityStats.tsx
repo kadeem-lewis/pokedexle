@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { DailyMode } from "@/generated/prisma/enums";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Separator } from "@/components/ui/Separator";
-import { dailyQueryOptions } from "@/helpers/dailyStats.functions";
+import { dailyQueryOptions } from "@/utils/dailyStats.functions";
 
 export default function DailyCommunityStats({ day, mode }: { day: number; mode: DailyMode }) {
   const { data: stats, isPending } = useQuery(dailyQueryOptions({ mode, day }));

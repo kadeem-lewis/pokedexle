@@ -3,7 +3,7 @@ import { atomWithObservable } from "jotai/utils";
 import { liveQuery } from "dexie";
 import type { DailyMode } from "@/generated/prisma/enums";
 import { fetchDailyByDay, fetchDailyForMode } from "@/db/dailyService";
-import { getLocalDateString } from "@/helpers/Date";
+import { getLocalDateString } from "@/utils/Date";
 
 // Local "yyyy-MM-dd". null until mounted in the browser, so the server never touches IndexedDB.
 export const todayAtom = atom<string | null>(null);

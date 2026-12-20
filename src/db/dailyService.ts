@@ -3,7 +3,7 @@ import { z } from "zod";
 import { DailyMode } from "@/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
-import { getLocalDateString } from "@/helpers/Date";
+import { getLocalDateString } from "@/utils/Date";
 import { computeModeStats, type ModeStats } from "@/lib/playerStats";
 import {
   db,

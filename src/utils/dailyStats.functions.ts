@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getPrisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
-import { dailyStatsQuerySchema, dailyStatsSubmitSchema } from "@/helpers/dailyStats.schema";
-import type { DailyStatsQuery } from "@/helpers/dailyStats.schema";
+import { dailyStatsQuerySchema, dailyStatsSubmitSchema } from "@/utils/dailyStats.schema";
+import type { DailyStatsQuery } from "@/utils/dailyStats.schema";
 import { createEmptyGuesses, formatDailyStats } from "@/lib/dailyStats";
 import { queryOptions } from "@tanstack/react-query";
 

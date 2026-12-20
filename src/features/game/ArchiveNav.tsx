@@ -8,12 +8,8 @@ import { todayAtom } from "@/atoms/DailyAtoms";
 import { dailyAtomsByMode } from "@/atoms/GameAtoms";
 import { CnButton } from "@/components/ui/CnButton";
 import { Separator } from "@/components/ui/Separator";
-import { DATE_FORMAT } from "@/helpers/Date";
-import {
-  DAILY_MODE_LABELS,
-  isDailyMode,
-  useGameMode,
-} from "@/hooks/useGameMode";
+import { DATE_FORMAT } from "@/utils/Date";
+import { DAILY_MODE_LABELS, isDailyMode, useGameMode } from "@/hooks/useGameMode";
 
 type NavArrowButtonProps = {
   href: string | null;
@@ -27,11 +23,7 @@ function ArchiveNavLink({ href }: { href: string }) {
   const day = parts[1];
 
   if (mode === "classic") {
-    return day ? (
-      <Link to="/classic/$day" params={{ day }} />
-    ) : (
-      <Link to="/classic" />
-    );
+    return day ? <Link to="/classic/$day" params={{ day }} /> : <Link to="/classic" />;
   }
 
   return day ? (
@@ -99,10 +91,7 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
     return null;
   }
 
-  const formattedDate = format(
-    parse(daily.puzzle.date, DATE_FORMAT, new Date()),
-    "MMM. d, yyyy",
-  );
+  const formattedDate = format(parse(daily.puzzle.date, DATE_FORMAT, new Date()), "MMM. d, yyyy");
 
   const { prevHref, nextHref } = getArchiveNavHrefs(daily, mode, today);
 

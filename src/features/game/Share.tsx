@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/Button";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
-import { checkGuess, checkTypeGuess } from "@/helpers/Guess";
+import { checkGuess, checkTypeGuess } from "@/utils/Guess";
 
 const EMOJIS: { [key: string]: string } = {
   unused: "⬜",

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { DailyMode } from "@/generated/prisma/enums";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
-import { getUtcTodayDateString } from "@/helpers/Date";
+import { getUtcTodayDateString } from "@/utils/Date";
 import { shuffle } from "./shuffle";
 
 export const DAILY_MODES: readonly DailyMode[] = Object.values(DailyMode);

@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Prisma, type Daily } from "@/generated/prisma/client";
 import { pokemonIds } from "@/constants/pokedex";
-import {
-  getUtcTodayDateString,
-  getUtcTomorrowDateString,
-} from "@/helpers/Date";
+import { getUtcTodayDateString, getUtcTomorrowDateString } from "@/utils/Date";
 import { isAuthorizedCronRequest } from "@/lib/cronAuth";
 import { getPrisma } from "@/lib/prisma";
 import { DAILY_MODES, prepareNextFromQueue, syncQueue } from "@/lib/queue";
@@ -25,9 +22,7 @@ export async function GET(request: Request): Promise<Response> {
     });
 
     const existingModes = new Set(existingDailies.map((entry) => entry.mode));
-    const missingModes = DAILY_MODES.filter(
-      (mode) => !existingModes.has(mode),
-    );
+    const missingModes = DAILY_MODES.filter((mode) => !existingModes.has(mode));
 
     if (missingModes.length === 0) {
       return Response.json(
@@ -57,10 +52,7 @@ export async function GET(request: Request): Promise<Response> {
 
     for (const mode of missingModes) {
       const syncedQueue = await syncQueue(prisma, mode, pokemonIds);
-      const { pokemonId, updatedQueue } = prepareNextFromQueue(
-        syncedQueue,
-        pokemonIds,
-      );
+      const { pokemonId, updatedQueue } = prepareNextFromQueue(syncedQueue, pokemonIds);
       const nextDay = (lastDayMap.get(mode) ?? 0) + 1;
 
       try {
@@ -85,13 +77,8 @@ export async function GET(request: Request): Promise<Response> {
         created.push(newDaily);
         console.log("New daily entry added:", newDaily);
       } catch (error) {
-        if (
-          error instanceof Prisma.PrismaClientKnownRequestError &&
-          error.code === "P2002"
-        ) {
-          console.log(
-            `Daily entry for ${targetDate} (${mode}) already exists; skipping.`,
-          );
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+          console.log(`Daily entry for ${targetDate} (${mode}) already exists; skipping.`);
           continue;
         }
         throw error;
@@ -110,10 +97,7 @@ export async function GET(request: Request): Promise<Response> {
   } catch (error) {
     console.error("Failed to create daily entries:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
-    return Response.json(
-      { error: `Error adding new daily entry: ${message}` },
-      { status: 500 },
-    );
+    return Response.json({ error: `Error adding new daily entry: ${message}` }, { status: 500 });
   } finally {
     await prisma.$disconnect();
   }

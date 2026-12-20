@@ -1,4 +1,4 @@
-import { updatePokemonData } from "@/helpers/DataProcessing";
+import { updatePokemonData } from "@/utils/DataProcessing";
 import { promises as fs } from "fs";
 
 const query = `
@@ -35,10 +35,7 @@ async function fetchPokemonData() {
 
     if (data && data.pokemon) {
       const transformedData = updatePokemonData(data.pokemon);
-      await fs.writeFile(
-        "./src/data/pokedex.json",
-        JSON.stringify(transformedData, null, 2),
-      );
+      await fs.writeFile("./src/data/pokedex.json", JSON.stringify(transformedData, null, 2));
 
       console.log("Pokemon data added");
     } else {

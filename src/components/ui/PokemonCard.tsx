@@ -1,7 +1,7 @@
 import { TYPES } from "@/features/game/PokemonTypes";
 import { TypeBadge } from "./TypeBadge";
 import type { Pokemon } from "@/atoms/GameAtoms";
-import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
 
 type PokemonCard = {
   pokemon: Pokemon;

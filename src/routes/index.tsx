@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LinkCard from "@/components/ui/LinkCard";
 import TotalPlaysItem from "@/components/TotalPlaysItem";
-import { getTotalPlays } from "@/helpers/dailyStats.functions";
+import { getTotalPlays } from "@/utils/dailyStats.functions";
 
 const NAV_LINKS = [
   {

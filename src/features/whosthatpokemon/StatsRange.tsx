@@ -1,9 +1,6 @@
 "use client";
 import { getPokemon } from "@/constants/pokedex";
-import {
-  decimeterToImperial,
-  hectogramToImperial,
-} from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
 
 type StatRange = {
   min: number;
@@ -14,10 +11,7 @@ type StatRange = {
  * Computes the narrowed [min, max] range for a numeric stat given previous
  * guessed values and the target answer's stat value.
  */
-export function computeStatRange(
-  guessedValues: number[],
-  targetValue: number,
-): StatRange {
+export function computeStatRange(guessedValues: number[], targetValue: number): StatRange {
   let min = -Infinity;
   let max = Infinity;
 

@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useGameState } from "@/hooks/useGameState";
 import { getOrderedGuessEntries, type DailyStatsSummary } from "@/lib/dailyStats";
 import { useQuery } from "@tanstack/react-query";
-import { dailyQueryOptions } from "@/helpers/dailyStats.functions";
+import { dailyQueryOptions } from "@/utils/dailyStats.functions";
 
 function DailyGuessDistributionChart({
   stats,

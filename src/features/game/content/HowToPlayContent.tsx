@@ -1,7 +1,7 @@
 import { Tile } from "@/components/ui/Tile";
 import { HEADINGS, DEFAULT_ATTEMPTS } from "@/constants";
 import { pokedex } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/helpers/Conversions";
+import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
 
 export default function HowToPlayContent() {
   return (

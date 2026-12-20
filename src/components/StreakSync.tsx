@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { globalStreakAtom, validateStreakAtom } from "@/atoms/StatsAtoms";
-import { getLocalDateString } from "@/helpers/Date";
+import { getLocalDateString } from "@/utils/Date";
 
 /**
  * Validates the persisted global streak against today's date on site load

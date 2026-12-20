@@ -4,7 +4,7 @@ import { liveQuery } from "dexie";
 import { DailyMode } from "@/generated/prisma/enums";
 import { GameStatus, type ProgressEntry } from "@/db/db.model";
 import { fetchModeStats } from "@/db/dailyService";
-import { getLocalDateString } from "@/helpers/Date";
+import { getLocalDateString } from "@/utils/Date";
 import {
   applyDailyCompletionToStreak,
   createDefaultStreakState,
@@ -16,8 +16,6 @@ import { todayAtom } from "./DailyAtoms";
 
 export const GLOBAL_STREAK_STORAGE_KEY = "global_streak";
 export const DEFAULT_STATS_MODE: DailyMode = DailyMode.classic;
-
-
 
 export const globalStreakAtom = atomWithStorage<StreakState>(
   GLOBAL_STREAK_STORAGE_KEY,
@@ -51,12 +49,7 @@ validateStreakAtom.debugLabel = "validateStreakAtom";
  */
 export const recordStreakCompletionAtom = atom(
   null,
-  (
-    get,
-    set,
-    entry: ProgressEntry,
-    currentDate: string = getLocalDateString(),
-  ) => {
+  (get, set, entry: ProgressEntry, currentDate: string = getLocalDateString()) => {
     if (
       entry.state === GameStatus.ACTIVE ||
       !entry.countsTowardDailyStats ||
@@ -95,13 +88,9 @@ const createModeStatsAtom = (mode: DailyMode) =>
  * Live views of per-mode personal stats (excluding archive plays) from Dexie `db.progress`.
  * `undefined` = loading / not yet mounted on client.
  */
-export const modeStatsAtomsByMode: Record<
-  DailyMode,
-  ReturnType<typeof createModeStatsAtom>
-> = {
+export const modeStatsAtomsByMode: Record<DailyMode, ReturnType<typeof createModeStatsAtom>> = {
   classic: createModeStatsAtom(DailyMode.classic),
   whosthatpokemon: createModeStatsAtom(DailyMode.whosthatpokemon),
 };
 modeStatsAtomsByMode.classic.debugLabel = "classicModeStatsAtom";
-modeStatsAtomsByMode.whosthatpokemon.debugLabel =
-  "whosthatpokemonModeStatsAtom";
+modeStatsAtomsByMode.whosthatpokemon.debugLabel = "whosthatpokemonModeStatsAtom";
