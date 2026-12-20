@@ -1,6 +1,7 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import appCss from "@/styles.css?url";
 import Providers from "@/components/Providers";
 import SiteBackground from "@/components/SiteBackground";
@@ -67,8 +68,18 @@ function RootDocument() {
               <Outlet />
             </main>
             <Footer />
-            <TanStackRouterDevtools />
-            <TanStackDevtools />
+            <TanStackDevtools
+              plugins={[
+                {
+                  name: "React Query",
+                  render: <ReactQueryDevtools />,
+                },
+                {
+                  name: "TanStack Router",
+                  render: <TanStackRouterDevtools />,
+                },
+              ]}
+            />
           </div>
         </Providers>
         <Scripts />
