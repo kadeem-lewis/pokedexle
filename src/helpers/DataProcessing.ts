@@ -1,4 +1,4 @@
-import { Pokemon } from "@/atoms/GameAtoms";
+import type { Pokemon } from "@/atoms/GameAtoms";
 
 export function updatePokemonData(pokemonData: Array<any>): Pokemon[] {
   return pokemonData
