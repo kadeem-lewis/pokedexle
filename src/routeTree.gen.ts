@@ -17,7 +17,6 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiDailiesRouteImport } from './routes/api/dailies'
 import { Route as ApiDailyRouteImport } from './routes/api/daily'
-import { Route as ApiDailyStatsRouteImport } from './routes/api/daily-stats'
 import { Route as ApiQueueRouteImport } from './routes/api/queue'
 import { Route as ModesClassicIndexRouteImport } from './routes/_modes.classic.index'
 import { Route as ModesClassicDayRouteImport } from './routes/_modes.classic.$day'
@@ -25,7 +24,6 @@ import { Route as ModesClassicUnlimitedRouteImport } from './routes/_modes.class
 import { Route as ModesWhosthatpokemonIndexRouteImport } from './routes/_modes.whosthatpokemon.index'
 import { Route as ModesWhosthatpokemonDayRouteImport } from './routes/_modes.whosthatpokemon.$day'
 import { Route as ModesWhosthatpokemonUnlimitedRouteImport } from './routes/_modes.whosthatpokemon.unlimited'
-import { Route as ApiDailyStatsTotalRouteImport } from './routes/api/daily-stats.total'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,11 +64,6 @@ const ApiDailyRoute = ApiDailyRouteImport.update({
   path: '/api/daily',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiDailyStatsRoute = ApiDailyStatsRouteImport.update({
-  id: '/api/daily-stats',
-  path: '/api/daily-stats',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiQueueRoute = ApiQueueRouteImport.update({
   id: '/api/queue',
   path: '/api/queue',
@@ -108,11 +101,6 @@ const ModesWhosthatpokemonUnlimitedRoute =
     path: '/whosthatpokemon/unlimited',
     getParentRoute: () => ModesRoute,
   } as any)
-const ApiDailyStatsTotalRoute = ApiDailyStatsTotalRouteImport.update({
-  id: '/total',
-  path: '/total',
-  getParentRoute: () => ApiDailyStatsRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -122,13 +110,11 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
-  '/api/daily-stats': typeof ApiDailyStatsRouteWithChildren
   '/api/queue': typeof ApiQueueRoute
   '/classic/$day': typeof ModesClassicDayRoute
   '/classic/unlimited': typeof ModesClassicUnlimitedRoute
   '/whosthatpokemon/$day': typeof ModesWhosthatpokemonDayRoute
   '/whosthatpokemon/unlimited': typeof ModesWhosthatpokemonUnlimitedRoute
-  '/api/daily-stats/total': typeof ApiDailyStatsTotalRoute
   '/classic/': typeof ModesClassicIndexRoute
   '/whosthatpokemon/': typeof ModesWhosthatpokemonIndexRoute
 }
@@ -140,13 +126,11 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
-  '/api/daily-stats': typeof ApiDailyStatsRouteWithChildren
   '/api/queue': typeof ApiQueueRoute
   '/classic/$day': typeof ModesClassicDayRoute
   '/classic/unlimited': typeof ModesClassicUnlimitedRoute
   '/whosthatpokemon/$day': typeof ModesWhosthatpokemonDayRoute
   '/whosthatpokemon/unlimited': typeof ModesWhosthatpokemonUnlimitedRoute
-  '/api/daily-stats/total': typeof ApiDailyStatsTotalRoute
   '/classic': typeof ModesClassicIndexRoute
   '/whosthatpokemon': typeof ModesWhosthatpokemonIndexRoute
 }
@@ -160,13 +144,11 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
-  '/api/daily-stats': typeof ApiDailyStatsRouteWithChildren
   '/api/queue': typeof ApiQueueRoute
   '/_modes/classic/$day': typeof ModesClassicDayRoute
   '/_modes/classic/unlimited': typeof ModesClassicUnlimitedRoute
   '/_modes/whosthatpokemon/$day': typeof ModesWhosthatpokemonDayRoute
   '/_modes/whosthatpokemon/unlimited': typeof ModesWhosthatpokemonUnlimitedRoute
-  '/api/daily-stats/total': typeof ApiDailyStatsTotalRoute
   '/_modes/classic/': typeof ModesClassicIndexRoute
   '/_modes/whosthatpokemon/': typeof ModesWhosthatpokemonIndexRoute
 }
@@ -180,13 +162,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
-    | '/api/daily-stats'
     | '/api/queue'
     | '/classic/$day'
     | '/classic/unlimited'
     | '/whosthatpokemon/$day'
     | '/whosthatpokemon/unlimited'
-    | '/api/daily-stats/total'
     | '/classic/'
     | '/whosthatpokemon/'
   fileRoutesByTo: FileRoutesByTo
@@ -198,13 +178,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
-    | '/api/daily-stats'
     | '/api/queue'
     | '/classic/$day'
     | '/classic/unlimited'
     | '/whosthatpokemon/$day'
     | '/whosthatpokemon/unlimited'
-    | '/api/daily-stats/total'
     | '/classic'
     | '/whosthatpokemon'
   id:
@@ -217,13 +195,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
-    | '/api/daily-stats'
     | '/api/queue'
     | '/_modes/classic/$day'
     | '/_modes/classic/unlimited'
     | '/_modes/whosthatpokemon/$day'
     | '/_modes/whosthatpokemon/unlimited'
-    | '/api/daily-stats/total'
     | '/_modes/classic/'
     | '/_modes/whosthatpokemon/'
   fileRoutesById: FileRoutesById
@@ -237,7 +213,6 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiDailiesRoute: typeof ApiDailiesRoute
   ApiDailyRoute: typeof ApiDailyRoute
-  ApiDailyStatsRoute: typeof ApiDailyStatsRouteWithChildren
   ApiQueueRoute: typeof ApiQueueRoute
 }
 
@@ -299,13 +274,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDailyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/daily-stats': {
-      id: '/api/daily-stats'
-      path: '/api/daily-stats'
-      fullPath: '/api/daily-stats'
-      preLoaderRoute: typeof ApiDailyStatsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/queue': {
       id: '/api/queue'
       path: '/api/queue'
@@ -355,13 +323,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ModesWhosthatpokemonUnlimitedRouteImport
       parentRoute: typeof ModesRoute
     }
-    '/api/daily-stats/total': {
-      id: '/api/daily-stats/total'
-      path: '/total'
-      fullPath: '/api/daily-stats/total'
-      preLoaderRoute: typeof ApiDailyStatsTotalRouteImport
-      parentRoute: typeof ApiDailyStatsRoute
-    }
   }
 }
 
@@ -385,18 +346,6 @@ const ModesRouteChildren: ModesRouteChildren = {
 
 const ModesRouteWithChildren = ModesRoute._addFileChildren(ModesRouteChildren)
 
-interface ApiDailyStatsRouteChildren {
-  ApiDailyStatsTotalRoute: typeof ApiDailyStatsTotalRoute
-}
-
-const ApiDailyStatsRouteChildren: ApiDailyStatsRouteChildren = {
-  ApiDailyStatsTotalRoute: ApiDailyStatsTotalRoute,
-}
-
-const ApiDailyStatsRouteWithChildren = ApiDailyStatsRoute._addFileChildren(
-  ApiDailyStatsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ModesRoute: ModesRouteWithChildren,
@@ -406,7 +355,6 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiDailiesRoute: ApiDailiesRoute,
   ApiDailyRoute: ApiDailyRoute,
-  ApiDailyStatsRoute: ApiDailyStatsRouteWithChildren,
   ApiQueueRoute: ApiQueueRoute,
 }
 export const routeTree = rootRouteImport
