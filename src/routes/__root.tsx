@@ -1,7 +1,7 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import appCss from "@/styles.css?url";
 import Providers from "@/components/Providers";
 import SiteBackground from "@/components/SiteBackground";
@@ -72,11 +72,11 @@ function RootDocument() {
               plugins={[
                 {
                   name: "React Query",
-                  render: <ReactQueryDevtools />,
+                  render: <ReactQueryDevtoolsPanel />,
                 },
                 {
                   name: "TanStack Router",
-                  render: <TanStackRouterDevtools />,
+                  render: <TanStackRouterDevtoolsPanel />,
                 },
               ]}
             />
