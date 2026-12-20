@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { getRouteApi } from "@tanstack/react-router";
 import { useAtom, useAtomValue } from "jotai";
 import Fuse from "fuse.js/basic";
 import { CheckIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react";
@@ -33,12 +33,15 @@ import { DAILY_MODES } from "@/db/dailyService";
 import { DAILY_MODE_LABELS } from "@/hooks/useGameMode";
 import { SORT_LABELS } from "@/lib/searchSchemas";
 
+const archiveRoute = getRouteApi("/archive");
+
 export default function Archive() {
-  const navigate = useNavigate({ from: "/archive" });
-  const { q = "", order: sortOrder = "newest", mode: urlMode = "classic" } =
-    useSearch({
-      from: "/archive",
-    });
+  const navigate = archiveRoute.useNavigate();
+  const {
+    q = "",
+    order: sortOrder = "newest",
+    mode: urlMode = "classic",
+  } = archiveRoute.useSearch();
   const query = q;
 
   const archive = useAtomValue(archiveAtom);

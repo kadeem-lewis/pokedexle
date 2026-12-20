@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, getRouteApi } from "@tanstack/react-router";
 import { z } from "zod";
 import {
   CalendarDays,
@@ -58,17 +58,18 @@ const DIALOG_ITEMS = [
   },
   {
     title: "settings",
-    icon: (
-      <Settings className="mx-auto size-6 transition-transform hover:-rotate-45" />
-    ),
+    icon: <Settings className="mx-auto size-6 transition-transform hover:-rotate-45" />,
     content: <SettingsContent />,
   },
 ] as const;
 
+const routeApi = getRouteApi("/_modes");
+
 export default function OptionsBar() {
   const { gameType } = useGameMode();
-  const { dialog } = useSearch({ from: "/_modes" });
-  const navigate = useNavigate();
+
+  const { dialog } = routeApi.useSearch();
+  const navigate = routeApi.useNavigate();
 
   return (
     <>
