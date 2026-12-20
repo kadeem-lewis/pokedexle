@@ -12,6 +12,7 @@ import PokemonTypes from "@/features/game/PokemonTypes";
 import Attempts from "@/features/game/Attempts";
 import { GameOverDetails, GameOverResult } from "@/features/game/GameOver";
 import DailyGuessDistribution from "@/features/game/DailyGuessDistribution";
+import { useSubmission } from "@/hooks/useSubmission";
 
 type DailyGameProps = {
   day?: number | null;
@@ -26,6 +27,8 @@ export default function DailyGame({ day = null }: DailyGameProps) {
     setCurrentDay(day);
     return () => setCurrentDay(null);
   }, [day, setCurrentDay]);
+
+  useSubmission(daily?.progress);
 
   // Until the atom points at the day this page asked for, don't show the previous puzzle.
   if (currentDay !== day || daily === undefined) {
