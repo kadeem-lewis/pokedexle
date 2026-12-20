@@ -7,7 +7,6 @@ import type { GameMode } from "@/hooks/useGameMode";
 import { isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
-import { submitDailyStatsAtom } from "./DailyStatsAtoms";
 import { recordStreakCompletionAtom } from "./StatsAtoms";
 
 export type Pokemon = {
@@ -160,7 +159,6 @@ export const addGuessedItemAtom = atom(
       });
       if (result.completedNow && result.entry) {
         set(recordStreakCompletionAtom, result.entry);
-        await set(submitDailyStatsAtom, result.entry);
       }
     } catch (error) {
       console.error("Failed to record daily guess", error);

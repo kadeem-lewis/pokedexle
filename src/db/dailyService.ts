@@ -4,7 +4,6 @@ import { DailyMode } from "@/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
 import { getLocalDateString } from "@/helpers/Date";
-import { dailyStatsSummarySchema, type DailyStatsSummary } from "@/lib/dailyStats";
 import { computeModeStats, type ModeStats } from "@/lib/playerStats";
 import {
   db,
@@ -287,37 +286,4 @@ export async function markDailyProgressSubmitted(
     if (!existing || existing.submittedAt) return;
     await db.progress.put({ ...existing, submittedAt });
   });
-}
-
-/**
- * Submit a completed daily or archive game result once and stamp `submittedAt` in Dexie.
- * Returns updated community stats from the server, or `null` if skipped.
- */
-export async function submitDailyStats(entry: ProgressEntry): Promise<DailyStatsSummary | null> {
-  if (entry.state === GameStatus.ACTIVE || entry.submittedAt) {
-    return null;
-  }
-
-  const won = entry.state === GameStatus.WON;
-  const guesses = won ? entry.guessedIds.length : null;
-
-  const response = await fetch("/api/daily-stats", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      day: entry.day,
-      mode: entry.mode,
-      won,
-      guesses,
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to submit daily stats (${response.status})`);
-  }
-
-  const raw: unknown = await response.json();
-  const summary = dailyStatsSummarySchema.parse(raw);
-  await markDailyProgressSubmitted(entry.day, entry.mode);
-  return summary;
 }
