@@ -44,7 +44,7 @@ function Home() {
   const { plays } = Route.useLoaderData();
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="border-opacity-75 bg-opacity-75 border-y-8 border-double border-y-primary-accent bg-primary-accent bg-clip-padding py-2 text-center font-pokemon-ds text-3xl text-white">
+      <h2 className="border-y-8 border-double border-y-primary-accent/75 bg-primary-accent/75 bg-clip-padding py-2 text-center font-pokemon-ds text-3xl text-white">
         Test your Pokémon Knowledge
       </h2>
       <TotalPlaysItem plays={plays} />
