@@ -117,9 +117,6 @@ export const initUnlimitedGameAtom = atom(
 );
 initUnlimitedGameAtom.debugLabel = "initUnlimitedGameAtom";
 
-//?maybe use enum for types or some other typescript feature
-//! the mode that is the default is unable to save localStorage stats on reset
-
 //derived writable atom that is attempting to reset all values back to their defaults
 export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
   if (!isUnlimitedMode(mode)) return;
@@ -168,5 +165,3 @@ export const addGuessedItemAtom = atom(
 addGuessedItemAtom.debugLabel = "addGuessedItemAtom";
 
 //TODO: Localstorage stat to track if it's the first time the user is playing the game
-//! The way framed does stats is it saves guesses as an array and it increments the value in the array correspondent to the guess. makes it easy to add into a chart
-// The other values can just be incremented. If the user loses then reset streak and if they win increment streak. If streak is greater than max streak then set max streak to streak
