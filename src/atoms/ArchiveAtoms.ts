@@ -5,6 +5,7 @@ import { liveQuery } from "dexie";
 import { DailyMode } from "@/generated/prisma/enums";
 import { fetchArchiveForMode, type ArchiveEntry } from "@/db/dailyService";
 import { todayAtom } from "./DailyAtoms";
+import { noClientDb } from "@/utils/jotai";
 
 export const DEFAULT_ARCHIVE_MODE: DailyMode = DailyMode.classic;
 
@@ -22,12 +23,6 @@ export function formatArchiveDate(dateStr: string): string {
 
 export const archiveModeAtom = atom<DailyMode>(DEFAULT_ARCHIVE_MODE);
 archiveModeAtom.debugLabel = "archiveModeAtom";
-
-const noClientDb = {
-  subscribe() {
-    return { unsubscribe() {} };
-  },
-};
 
 /**
  * Live view of all archived daily puzzles (strictly before today) for the active `archiveModeAtom`.

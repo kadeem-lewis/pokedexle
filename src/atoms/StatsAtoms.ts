@@ -13,6 +13,7 @@ import {
   type StreakState,
 } from "@/lib/playerStats";
 import { todayAtom } from "./DailyAtoms";
+import { noClientDb } from "@/utils/jotai";
 
 export const GLOBAL_STREAK_STORAGE_KEY = "global_streak";
 export const DEFAULT_STATS_MODE: DailyMode = DailyMode.classic;
@@ -66,12 +67,6 @@ export const recordStreakCompletionAtom = atom(
   },
 );
 recordStreakCompletionAtom.debugLabel = "recordStreakCompletionAtom";
-
-const noClientDb = {
-  subscribe() {
-    return { unsubscribe() {} };
-  },
-};
 
 const createModeStatsAtom = (mode: DailyMode) =>
   atomWithObservable<ModeStats | undefined>(
