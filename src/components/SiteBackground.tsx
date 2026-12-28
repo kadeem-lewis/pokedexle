@@ -103,7 +103,7 @@ const CLOUD_VARIANTS = [
     <path d="M23.205 14.026h27.094v18.037H23.205z" />
     <path d="M15.687 18.489h19.159v13.573H15.687z" />
   </svg>,
-  <svg key="md" viewBox="0 0 15 7" shapeRendering="crispEdges" className="pixel-cloud-svg">
+  <svg key="md" viewBox="0 0 15 7" shapeRendering="crispEdges" className="block h-auto w-full">
     <rect x="4" y="0" width="6" height="2" fill="#ffffff" />
     <rect x="2" y="2" width="11" height="2" fill="#ffffff" />
     <rect x="0" y="4" width="15" height="2" fill="#ffffff" />
