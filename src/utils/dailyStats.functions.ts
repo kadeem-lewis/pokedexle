@@ -1,10 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
+import { queryOptions } from "@tanstack/react-query";
 import { getPrisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
+import { isUniqueConstraintError } from "@/utils/prisma";
 import { dailyStatsQuerySchema, dailyStatsSubmitSchema } from "@/utils/dailyStats.schema";
 import type { DailyStatsQuery } from "@/utils/dailyStats.schema";
 import { createEmptyGuesses, formatDailyStats } from "@/lib/dailyStats";
-import { queryOptions } from "@tanstack/react-query";
 
 export const getTotalPlays = createServerFn({ method: "GET" }).handler(async () => {
   const prisma = getPrisma();
@@ -50,10 +51,6 @@ export const dailyQueryOptions = (query: DailyStatsQuery) =>
     queryKey: ["dailyStats", query],
     queryFn: () => getDailyStats({ data: query }),
   });
-
-export function isUniqueConstraintError(error: unknown): boolean {
-  return typeof error === "object" && error !== null && "code" in error && error.code === "P2002";
-}
 
 export const submitDailyStats = createServerFn({ method: "POST" })
   .validator(dailyStatsSubmitSchema)
