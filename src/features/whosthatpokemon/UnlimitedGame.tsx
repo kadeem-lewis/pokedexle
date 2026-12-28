@@ -38,7 +38,7 @@ export default function UnlimitedGame() {
     initUnlimitedGame("whosthatpokemonUnlimited", challengeId);
   }, [rawChallenge, initUnlimitedGame]);
 
-  return unlimited?.solution !== null ? (
+  return unlimited && unlimited.solution !== null ? (
     <div className="flex flex-col gap-4">
       <Attempts attempts={unlimited.attempts} guessedItems={unlimited.guessedIds} />
       <GameOverResult correctAnswerId={unlimited.solution} showReveal={false} />
