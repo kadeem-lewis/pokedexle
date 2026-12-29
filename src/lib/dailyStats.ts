@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DailyMode } from "@/app/generated/prisma/enums";
+import { DailyMode } from "@/generated/prisma/enums";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 
 export type GuessesDistribution = Record<string, number>;
@@ -23,22 +23,6 @@ type OrderedGuessEntry = {
 };
 
 const POSITIVE_INT_KEY_REGEX = /^[1-9]\d*$/;
-
-export const dailyStatsQuerySchema = z.object({
-  mode: z.enum(DailyMode),
-  day: z.coerce.number().int().positive(),
-});
-
-export const dailyStatsSubmitSchema = z
-  .object({
-    day: z.number().int().positive(),
-    mode: z.enum(DailyMode),
-    won: z.boolean(),
-    guesses: z.number().int().min(1).max(DEFAULT_ATTEMPTS).nullable(),
-  })
-  .refine((data) => (data.won ? data.guesses !== null : data.guesses === null), {
-    message: "Winning submissions require guesses in range; losses require null",
-  });
 
 export const dailyStatsSummarySchema: z.ZodType<DailyStatsSummary> = z.object({
   day: z.number().int().positive(),

@@ -1,5 +1,5 @@
 import ThemeSwitch from "../ThemeSwitch";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 export default function Navbar() {
   return (
@@ -7,7 +7,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-md items-center justify-between px-4 py-1">
         <h1 className="text-4xl">
           <Link
-            href="/"
+            to="/"
             className="text-shadow font-pokemon-ds text-5xl font-extrabold"
           >
             POKéDEXLE

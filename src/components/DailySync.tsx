@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { syncDailies } from "@/db/dailyService";
-import { getLocalDateString } from "@/helpers/Date";
+import { getLocalDateString } from "@/utils/Date";
 
 /**
  * Copies missing daily puzzles from the server into Dexie once on app load. Renders nothing.

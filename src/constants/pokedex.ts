@@ -1,13 +1,11 @@
 import type { Pokemon } from "@/atoms/GameAtoms";
 import pokedexData from "@/data/pokedex.json";
 
-export const pokedex: readonly Pokemon[] = pokedexData;
+export const pokedex = pokedexData as readonly Pokemon[];
 
 export const pokemonIds: readonly number[] = pokedex.map((p) => p.id);
 
-export const pokemonMap: ReadonlyMap<number, Pokemon> = new Map(
-  pokedex.map((p) => [p.id, p]),
-);
+export const pokemonMap: ReadonlyMap<number, Pokemon> = new Map(pokedex.map((p) => [p.id, p]));
 
 const idsByGeneration: ReadonlyMap<number, number[]> = new Map(
   pokedex.reduce((acc, p) => {

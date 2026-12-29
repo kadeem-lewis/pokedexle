@@ -3,7 +3,7 @@
 
 generator client {
   provider      = "prisma-client"
-  output        = "../src/app/generated/prisma"
+  output        = "../src/generated/prisma"
   runtime       = "cloudflare"
   compilerBuild = "small"
 }

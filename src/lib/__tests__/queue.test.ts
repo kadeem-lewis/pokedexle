@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { PrismaClient } from "@/app/generated/prisma/client";
+import type { PrismaClient } from "@/generated/prisma/client";
 import {
   createNewQueue,
   prepareNextFromQueue,

@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { DailyMode } from "@/app/generated/prisma/enums";
-import type { Prisma, PrismaClient } from "@/app/generated/prisma/client";
-import { getUtcTodayDateString } from "@/helpers/Date";
+import { DailyMode } from "@/generated/prisma/enums";
+import { isUniqueConstraintError } from "@/utils/prisma";
+import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import { getUtcTodayDateString } from "@/utils/Date";
 import { shuffle } from "./shuffle";
 
 export const DAILY_MODES: readonly DailyMode[] = Object.values(DailyMode);
@@ -140,10 +141,6 @@ export function reconcileExistingQueue(
  */
 export function parseQueueData(data: Prisma.JsonValue): DailyQueue {
   return dailyQueueSchema.parse(data);
-}
-
-function isUniqueConstraintError(error: unknown): boolean {
-  return typeof error === "object" && error !== null && "code" in error && error.code === "P2002";
 }
 
 async function reconcileRecord(

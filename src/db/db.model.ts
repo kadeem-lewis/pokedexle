@@ -1,5 +1,5 @@
 import Dexie, { type Table } from "dexie";
-import type { DailyMode } from "@/app/generated/prisma/enums";
+import type { DailyMode } from "@/generated/prisma/enums";
 
 export const GameStatus = {
   ACTIVE: "active",

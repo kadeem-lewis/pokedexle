@@ -3,17 +3,12 @@ import { createStore } from "jotai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pokemonIds } from "@/constants/pokedex";
 import { db } from "@/db/db.model";
-import {
-  classicDailyAtom,
-  classicDayAtom,
-  whosthatpokemonDailyAtom,
-} from "../DailyAtoms";
+import { classicDailyAtom, classicDayAtom, whosthatpokemonDailyAtom } from "../DailyAtoms";
 import { addGuessedItemAtom } from "../GameAtoms";
 import {
   GLOBAL_STREAK_STORAGE_KEY,
   globalStreakAtom,
   modeStatsAtomsByMode,
-  parseStatsMode,
   validateStreakAtom,
 } from "../StatsAtoms";
 
@@ -47,41 +42,9 @@ describe("StatsAtoms", () => {
       },
     ]);
 
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockImplementation(() =>
-        Promise.resolve(
-          new Response(
-            JSON.stringify({
-              day: 5,
-              mode: "classic",
-              plays: 1,
-              wins: 1,
-              losses: 0,
-              winRate: 100,
-              averageGuesses: 1,
-              guesses: {
-                "1": 1,
-                "2": 0,
-                "3": 0,
-                "4": 0,
-                "5": 0,
-                "6": 0,
-                x: 0,
-              },
-            }),
-            { status: 200 },
-          ),
-        ),
-      ),
-    );
-
     const store = createStore();
     const unsubClassicStats = store.sub(modeStatsAtomsByMode.classic, () => {});
-    const unsubWtpStats = store.sub(
-      modeStatsAtomsByMode.whosthatpokemon,
-      () => {},
-    );
+    const unsubWtpStats = store.sub(modeStatsAtomsByMode.whosthatpokemon, () => {});
     const unsubStreak = store.sub(globalStreakAtom, () => {});
     const unsubClassic = store.sub(classicDailyAtom, () => {});
     const unsubWtp = store.sub(whosthatpokemonDailyAtom, () => {});
@@ -170,13 +133,5 @@ describe("StatsAtoms", () => {
     expect(updated.lastValidatedDate).toBe(TODAY);
 
     unsubStreak();
-  });
-
-  it("parseStatsMode accepts valid daily modes and falls back to classic", () => {
-    expect(parseStatsMode("classic")).toBe("classic");
-    expect(parseStatsMode("whosthatpokemon")).toBe("whosthatpokemon");
-    expect(parseStatsMode("classicUnlimited")).toBe("classic");
-    expect(parseStatsMode("invalid")).toBe("classic");
-    expect(parseStatsMode(null)).toBe("classic");
   });
 });

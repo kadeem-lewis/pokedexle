@@ -5,8 +5,11 @@ import { DEFAULT_ATTEMPTS } from "@/constants";
 
 export function useGameState() {
   const { mode } = useGameMode();
-  const guessedItems = useAtomValue(guessedItemsAtom)[mode];
-  const pokemonToGuess = useAtomValue(solutionsByModeAtom)[mode];
+  const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const solutionsByMode = useAtomValue(solutionsByModeAtom);
+
+  const guessedItems = mode ? guessedItemsByMode[mode] : [];
+  const pokemonToGuess = mode ? solutionsByMode[mode] : null;
 
   const hasWon =
     pokemonToGuess !== null && guessedItems.includes(pokemonToGuess);

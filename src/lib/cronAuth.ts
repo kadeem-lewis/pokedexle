@@ -1,5 +1,5 @@
-import { NextRequest } from "next/server";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { createServerOnlyFn } from "@tanstack/react-start";
+import { env } from "cloudflare:workers";
 
 type EnvWithCron = CloudflareEnv & {
   CRON_SECRET?: string;
@@ -9,21 +9,16 @@ type EnvWithCron = CloudflareEnv & {
  * Resolve `CRON_SECRET` from Cloudflare Worker bindings or Node `process.env`.
  */
 export function getCronSecret(): string | undefined {
-  try {
-    const { env } = getCloudflareContext();
-    const secret = (env as EnvWithCron).CRON_SECRET;
-    if (secret) return secret;
-  } catch {
-    // Outside Cloudflare request context.
-  }
+  const secret = (env as EnvWithCron).CRON_SECRET;
+  if (secret) return secret;
   return process.env.CRON_SECRET;
 }
 
 /**
  * Check whether an incoming request carries the expected `Bearer <CRON_SECRET>` header.
  */
-export function isAuthorizedCronRequest(request: NextRequest): boolean {
+export const isAuthorizedCronRequest = createServerOnlyFn((request: Request): boolean => {
   const cronSecret = getCronSecret();
   const authHeader = request.headers.get("authorization");
   return Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
-}
+});

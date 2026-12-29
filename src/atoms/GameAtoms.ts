@@ -1,17 +1,18 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
+import type { PokemonType } from "@/features/game/PokemonTypes";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
-import { GameMode, isUnlimitedMode } from "@/hooks/useGameMode";
+import type { GameMode } from "@/hooks/useGameMode";
+import { isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
-import { submitDailyStatsAtom } from "./DailyStatsAtoms";
 import { recordStreakCompletionAtom } from "./StatsAtoms";
 
 export type Pokemon = {
   id: number;
   name: string;
-  types: string[];
+  types: PokemonType[];
   height: number;
   weight: number;
   generation: number;
@@ -34,9 +35,6 @@ export const classicUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
     attempts: DEFAULT_ATTEMPTS,
   },
   undefined,
-  {
-    getOnInit: true,
-  },
 );
 classicUnlimitedAtom.debugLabel = "classicUnlimitedAtom";
 
@@ -48,9 +46,6 @@ export const whosthatpokemonUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
     attempts: DEFAULT_ATTEMPTS,
   },
   undefined,
-  {
-    getOnInit: true,
-  },
 );
 whosthatpokemonUnlimitedAtom.debugLabel = "whosthatpokemonUnlimitedAtom";
 
@@ -116,9 +111,6 @@ export const initUnlimitedGameAtom = atom(
 );
 initUnlimitedGameAtom.debugLabel = "initUnlimitedGameAtom";
 
-//?maybe use enum for types or some other typescript feature
-//! the mode that is the default is unable to save localStorage stats on reset
-
 //derived writable atom that is attempting to reset all values back to their defaults
 export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
   if (!isUnlimitedMode(mode)) return;
@@ -158,7 +150,6 @@ export const addGuessedItemAtom = atom(
       });
       if (result.completedNow && result.entry) {
         set(recordStreakCompletionAtom, result.entry);
-        await set(submitDailyStatsAtom, result.entry);
       }
     } catch (error) {
       console.error("Failed to record daily guess", error);
@@ -168,5 +159,3 @@ export const addGuessedItemAtom = atom(
 addGuessedItemAtom.debugLabel = "addGuessedItemAtom";
 
 //TODO: Localstorage stat to track if it's the first time the user is playing the game
-//! The way framed does stats is it saves guesses as an array and it increments the value in the array correspondent to the guess. makes it easy to add into a chart
-// The other values can just be incremented. If the user loses then reset streak and if they win increment streak. If streak is greater than max streak then set max streak to streak

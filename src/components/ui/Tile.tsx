@@ -1,8 +1,8 @@
 import { tv, type VariantProps } from "tailwind-variants";
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 //proposed reusable component that would be responsible for showing the titles in the FeedbackRow?
 
-const incorrectBg = "bg-opacity-50 bg-red-700";
+const incorrectBg = "bg-red-700";
 
 const tile = tv(
   {
