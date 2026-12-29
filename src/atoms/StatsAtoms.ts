@@ -22,9 +22,6 @@ export const globalStreakAtom = atomWithStorage<StreakState>(
   GLOBAL_STREAK_STORAGE_KEY,
   createDefaultStreakState(),
   undefined,
-  {
-    getOnInit: true,
-  },
 );
 globalStreakAtom.debugLabel = "globalStreakAtom";
 

@@ -9,7 +9,8 @@ import { getLocalDateString } from "@/utils/Date";
  * and whenever the browser tab becomes visible again. Renders nothing.
  */
 export default function StreakSync() {
-  // Keep globalStreakAtom mounted so atomWithStorage stays synced with localStorage across tabs.
+  // Must stay above the effect below so atomWithStorage hydrates from localStorage before
+  // validateStreak runs (and stays synced across tabs).
   useAtomValue(globalStreakAtom);
   const validateStreak = useSetAtom(validateStreakAtom);
 

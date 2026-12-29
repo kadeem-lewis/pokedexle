@@ -35,9 +35,6 @@ export const classicUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
     attempts: DEFAULT_ATTEMPTS,
   },
   undefined,
-  {
-    getOnInit: true,
-  },
 );
 classicUnlimitedAtom.debugLabel = "classicUnlimitedAtom";
 
@@ -49,9 +46,6 @@ export const whosthatpokemonUnlimitedAtom = atomWithStorage<UnlimitedStorage>(
     attempts: DEFAULT_ATTEMPTS,
   },
   undefined,
-  {
-    getOnInit: true,
-  },
 );
 whosthatpokemonUnlimitedAtom.debugLabel = "whosthatpokemonUnlimitedAtom";
 
