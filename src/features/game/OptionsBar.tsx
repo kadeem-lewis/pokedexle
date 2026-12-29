@@ -1,14 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { z } from "zod";
-import {
-  CalendarDays,
-  ChartNoAxesColumnIncreasing,
-  CircleExclamationPoint,
-  CircleQuestionMark,
-  Heart,
-  Settings,
-} from "lucide-react";
+import { CircleExclamationPoint } from "lucide-react";
+import { Heart, QuestionCircle, SettingsCog, Calendar, Chart } from "@/components/icons";
 import { DEFAULT_ARCHIVE_MODE } from "@/atoms/ArchiveAtoms";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import {
@@ -38,7 +32,7 @@ const dialogTitleSchema = z.enum(DIALOG_TITLES);
 const DIALOG_ITEMS = [
   {
     title: "rules",
-    icon: <CircleQuestionMark className="mx-auto size-6" />,
+    icon: <QuestionCircle className="mx-auto size-6" />,
     content: <HowToPlayContent />,
   },
   {
@@ -48,7 +42,7 @@ const DIALOG_ITEMS = [
   },
   {
     title: "stats",
-    icon: <ChartNoAxesColumnIncreasing className="mx-auto size-6" />,
+    icon: <Chart className="mx-auto size-6" />,
     content: <StatsContent />,
   },
   {
@@ -58,7 +52,7 @@ const DIALOG_ITEMS = [
   },
   {
     title: "settings",
-    icon: <Settings className="mx-auto size-6 transition-transform hover:-rotate-45" />,
+    icon: <SettingsCog className="mx-auto size-6 transition-transform hover:-rotate-45" />,
     content: <SettingsContent />,
   },
 ] as const;
@@ -100,7 +94,7 @@ export default function OptionsBar() {
           className={buttonVariants({ variant: "menu", size: "square" })}
           aria-label="archive link"
         >
-          <CalendarDays className="mx-auto size-6" />
+          <Calendar className="mx-auto size-6" />
         </Link>
       </nav>
 

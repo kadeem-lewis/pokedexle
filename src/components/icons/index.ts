@@ -8,3 +8,8 @@ export { ChevronRight } from "./ChevronRight";
 export { Whatsapp } from "./Whatsapp";
 export { Bluesky } from "./Bluesky";
 export { X } from "./X";
+export { Heart } from "./Heart";
+export { Chart } from "./Chart";
+export { QuestionCircle } from "./QuestionCircle";
+export { SettingsCog } from "./SettingsCog";
+export { Calendar } from "./Calendar";
