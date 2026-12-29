@@ -80,8 +80,8 @@ function createWhosthatpokemonEmojiGrid({
     (guessed) =>
       EMOJIS[
         checkGuess({
-          correct: correct.id,
-          guessed: guessed.id,
+          correct: String(correct.id),
+          guessed: String(guessed.id),
         })
       ],
   );
