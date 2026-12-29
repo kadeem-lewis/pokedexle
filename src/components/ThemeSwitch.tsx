@@ -1,5 +1,4 @@
 "use client";
-import { useTheme } from "next-themes";
 import { CnButton } from "@/components/ui/CnButton";
 import {
   DropdownMenu,
@@ -8,6 +7,7 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/DropdownMenu";
 import { PokemonMoon, PokemonSun } from "@/components/icons";
+import { useTheme } from "@/components/ThemeProvider";
 
 export default function ThemeSwitch() {
   const { setTheme } = useTheme();
@@ -24,15 +24,9 @@ export default function ThemeSwitch() {
         }
       ></DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
-        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
