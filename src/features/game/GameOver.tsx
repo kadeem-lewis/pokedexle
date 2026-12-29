@@ -6,6 +6,7 @@ import Countdown from "./Countdown";
 import Share from "./Share";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
+import { Card, CardContent } from "#/components/ui/Card";
 
 type GameOverResultProps = {
   correctAnswerId: number;
@@ -75,10 +76,12 @@ export function GameOverDetails({ children }: { children?: React.ReactNode }) {
           </Button>
         </div>
       ) : (
-        <>
-          <p className="text-2xl">New Game in:</p>
-          <Countdown />
-        </>
+        <Card className="w-full bg-panel">
+          <CardContent className="flex flex-col items-center">
+            <p className="text-2xl">New Game in:</p>
+            <Countdown />
+          </CardContent>
+        </Card>
       )}
       {children}
       <Share />
