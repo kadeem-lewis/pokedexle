@@ -59,8 +59,8 @@ function RootDocument() {
       </head>
       <body>
         <SiteBackground />
-        <DailySync />
         <Providers>
+          <DailySync />
           <StreakSync />
           <div className="mx-auto flex min-h-screen flex-col items-center justify-between gap-y-2 overflow-y-hidden">
             <Navbar />
