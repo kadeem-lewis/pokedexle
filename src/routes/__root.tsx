@@ -53,7 +53,7 @@ export const Route = createRootRoute({
 
 function RootDocument() {
   return (
-    <html lang="en" suppressHydrationWarning className="antialiased">
+    <html lang="en" className="antialiased">
       <head>
         <HeadContent />
       </head>
