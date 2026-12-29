@@ -2,7 +2,7 @@
 import { useLocation } from "@tanstack/react-router";
 
 import { useAtomValue } from "jotai";
-import { Share2, ClipboardCheck } from "lucide-react";
+import { Share as ShareIcon, ClipboardCheck, Copy } from "lucide-react";
 
 import { useGameState } from "@/hooks/useGameState";
 import {
@@ -13,11 +13,14 @@ import {
 } from "@/atoms/GameAtoms";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
 import { Button } from "@/components/ui/Button";
+import type { GameMode } from "@/hooks/useGameMode";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { checkGuess, checkTypeGuess } from "@/utils/Guess";
 import { useClipboard } from "@/hooks/common/useClipboard";
+import { useWebShare } from "@/hooks/common/useWebShare";
+import { Card, CardHeader, CardTitle, CardContent } from "#/components/ui/Card";
 
 const EMOJIS: { [key: string]: string } = {
   unused: "⬜",
@@ -87,6 +90,26 @@ function createWhosthatpokemonEmojiGrid({
   return [...filledGrid, ...emptyGrid].join("");
 }
 
+function createEmojiGrid({
+  correct,
+  guessedItems,
+  attempts,
+  mode,
+}: {
+  correct: Pokemon;
+  guessedItems: Pokemon[];
+  attempts: number;
+  mode: GameMode | null;
+}) {
+  if (mode === "classic" || mode === "classicUnlimited") {
+    return guessedItems
+      .map((guessed) => createClassicEmojiGrid({ correct, guessed: guessed }))
+      .join("\n");
+  } else if (mode === "whosthatpokemon" || mode === "whosthatpokemonUnlimited") {
+    return createWhosthatpokemonEmojiGrid({ correct, guessedItems, attempts });
+  }
+}
+
 const encodeAnswer = (answerId: number | null): string => {
   if (answerId === null) return "";
   return encodeURIComponent(btoa(String(answerId)));
@@ -110,38 +133,23 @@ export default function Share() {
   const { isGameOver, hasWon } = useGameState();
 
   const { copy, copied } = useClipboard();
+  const { isSupported, share } = useWebShare();
   // If the game is not over or if correctAnswerId is null, we won't render the Share button.
   if (!isGameOver || correctAnswerId === null) {
     return null;
   }
 
-  function createEmojiGrid({
-    correct,
-    guessedItems,
-    attempts,
-  }: {
-    correct: Pokemon;
-    guessedItems: Pokemon[];
-    attempts: number;
-  }) {
-    if (mode === "classic" || mode === "classicUnlimited") {
-      return guessedItems
-        .map((guessed) => createClassicEmojiGrid({ correct, guessed: guessed }))
-        .join("\n");
-    } else if (mode === "whosthatpokemon" || mode === "whosthatpokemonUnlimited") {
-      return createWhosthatpokemonEmojiGrid({ correct, guessedItems, attempts });
-    }
-  }
+  const gamePath = window.location.origin + pathname;
+  const location = isUnlimited ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}` : gamePath;
 
   const shareText = () => {
-    const gamePath = window.location.origin + pathname;
-    const location = isUnlimited ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}` : gamePath;
     const correctAnswer = getPokemon(correctAnswerId)!;
     const guessedItems = guesses.map((guess) => getPokemon(guess));
     const grid = createEmojiGrid({
       correct: correctAnswer,
       guessedItems,
       attempts: currentAttempts,
+      mode,
     });
     const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
     const headerText = `Pokedexle ${mode}${daySuffix} ${
@@ -152,19 +160,40 @@ export default function Share() {
     return textToCopy;
   };
 
+  function handleShare() {
+    share({ title: "Pokedexle", text: shareText(), url: location });
+  }
+
   return (
-    <Button onClick={() => copy(shareText())} variant="flat" className="flex gap-2">
-      {!copied ? (
-        <>
-          <Share2 className="size-5" />
-          Share
-        </>
-      ) : (
-        <>
-          <ClipboardCheck className="size-5" />
-          Copied
-        </>
-      )}
-    </Button>
+    <Card className="w-full bg-panel">
+      <CardHeader>
+        <CardTitle>
+          <p className="font-pokemon-ds text-2xl font-semibold uppercase">Share</p>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center justify-center gap-4 text-xl">
+          <Button onClick={() => copy(shareText())} variant="flat" className="flex gap-2">
+            {!copied ? (
+              <>
+                <Copy className="size-5" />
+                Copy
+              </>
+            ) : (
+              <>
+                <ClipboardCheck className="size-5" />
+                Copied
+              </>
+            )}
+          </Button>
+          {isSupported ? (
+            <Button onClick={handleShare} variant="flat" className="flex gap-2">
+              <ShareIcon />
+              Share
+            </Button>
+          ) : null}
+        </div>
+      </CardContent>
+    </Card>
   );
 }
