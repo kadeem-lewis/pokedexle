@@ -168,7 +168,9 @@ export default function Share() {
     <Card className="w-full bg-panel">
       <CardHeader>
         <CardTitle>
-          <p className="font-pokemon-ds text-2xl font-semibold uppercase">Share</p>
+          <p className="text-center font-pokemon-ds text-2xl font-semibold uppercase">
+            Share Your Result
+          </p>
         </CardTitle>
       </CardHeader>
       <CardContent>
