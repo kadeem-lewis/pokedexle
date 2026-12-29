@@ -42,35 +42,6 @@ describe("StatsAtoms", () => {
       },
     ]);
 
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockImplementation(() =>
-        Promise.resolve(
-          new Response(
-            JSON.stringify({
-              day: 5,
-              mode: "classic",
-              plays: 1,
-              wins: 1,
-              losses: 0,
-              winRate: 100,
-              averageGuesses: 1,
-              guesses: {
-                "1": 1,
-                "2": 0,
-                "3": 0,
-                "4": 0,
-                "5": 0,
-                "6": 0,
-                x: 0,
-              },
-            }),
-            { status: 200 },
-          ),
-        ),
-      ),
-    );
-
     const store = createStore();
     const unsubClassicStats = store.sub(modeStatsAtomsByMode.classic, () => {});
     const unsubWtpStats = store.sub(modeStatsAtomsByMode.whosthatpokemon, () => {});
