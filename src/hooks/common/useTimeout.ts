@@ -1,6 +1,6 @@
 import { useRef, useEffect, useCallback } from "react";
 
-type useTimeoutOptions = {
+type UseTimeoutOptions = {
   immediate?: boolean;
 };
 
@@ -12,7 +12,7 @@ type UseTimeoutReturn = {
 export function useTimeout(
   callback: () => void,
   delay: number,
-  options: useTimeoutOptions = {},
+  options: UseTimeoutOptions = {},
 ): UseTimeoutReturn {
   const { immediate = true } = options;
 
