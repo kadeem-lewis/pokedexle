@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 
 import { useAtomValue } from "jotai";
@@ -18,6 +17,7 @@ import { DEFAULT_ATTEMPTS } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
 import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { checkGuess, checkTypeGuess } from "@/utils/Guess";
+import { useClipboard } from "@/hooks/common/useClipboard";
 
 const EMOJIS: { [key: string]: string } = {
   unused: "⬜",
@@ -99,7 +99,7 @@ export default function Share() {
   const attemptsByMode = useAtomValue(attemptsAtom);
   const correctAnswerId = mode ? solutionsByMode[mode] : null;
   const guesses = mode ? guessedItemsByMode[mode] : [];
-  const attempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
+  const currentAttempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
   // Puzzle day number for the share text (e.g. "Pokedexle classic 51"), from Dexie.
   const dailyByMode = {
     classic: useAtomValue(classicDailyAtom),
@@ -107,9 +107,9 @@ export default function Share() {
   };
   const dailyDay = isDailyMode(mode) ? dailyByMode[mode]?.puzzle.day : undefined;
   const pathname = useLocation({ select: (l) => l.pathname });
-  const [isCopied, setIsCopied] = useState(false);
   const { isGameOver, hasWon } = useGameState();
 
+  const { copy, copied } = useClipboard();
   // If the game is not over or if correctAnswerId is null, we won't render the Share button.
   if (!isGameOver || correctAnswerId === null) {
     return null;
@@ -133,7 +133,7 @@ export default function Share() {
     }
   }
 
-  const handleShareClick = async (): Promise<void> => {
+  const shareText = () => {
     const gamePath = window.location.origin + pathname;
     const location = isUnlimited ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}` : gamePath;
     const correctAnswer = getPokemon(correctAnswerId)!;
@@ -141,7 +141,7 @@ export default function Share() {
     const grid = createEmojiGrid({
       correct: correctAnswer,
       guessedItems,
-      attempts,
+      attempts: currentAttempts,
     });
     const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
     const headerText = `Pokedexle ${mode}${daySuffix} ${
@@ -149,20 +149,12 @@ export default function Share() {
     }`;
     const textToCopy = [headerText, grid, location].join("\n");
 
-    try {
-      await navigator.clipboard.writeText(textToCopy);
-      setIsCopied(true);
-      setTimeout(() => {
-        setIsCopied(false);
-      }, 2000);
-    } catch (error) {
-      alert("Failed to copy grid: " + error);
-    }
+    return textToCopy;
   };
 
   return (
-    <Button onClick={handleShareClick} variant="flat" className="flex gap-2">
-      {!isCopied ? (
+    <Button onClick={() => copy(shareText())} variant="flat" className="flex gap-2">
+      {!copied ? (
         <>
           <Share2 className="size-5" />
           Share
