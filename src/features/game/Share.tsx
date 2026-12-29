@@ -1,6 +1,5 @@
 "use client";
 import { useLocation } from "@tanstack/react-router";
-
 import { useAtomValue } from "jotai";
 import { Share as ShareIcon, ClipboardCheck, Copy } from "lucide-react";
 
@@ -12,7 +11,7 @@ import {
   attemptsAtom,
 } from "@/atoms/GameAtoms";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "@/atoms/DailyAtoms";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonVariants } from "@/components/ui/Button";
 import type { GameMode } from "@/hooks/useGameMode";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { getPokemon } from "@/constants/pokedex";
@@ -21,6 +20,7 @@ import { checkGuess, checkTypeGuess } from "@/utils/Guess";
 import { useClipboard } from "@/hooks/common/useClipboard";
 import { useWebShare } from "@/hooks/common/useWebShare";
 import { Card, CardHeader, CardTitle, CardContent } from "#/components/ui/Card";
+import { Bluesky, X, Whatsapp } from "@/components/icons";
 
 const EMOJIS: { [key: string]: string } = {
   unused: "⬜",
@@ -172,26 +172,54 @@ export default function Share() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center justify-center gap-4 text-xl">
-          <Button onClick={() => copy(shareText())} variant="flat" className="flex gap-2">
-            {!copied ? (
-              <>
-                <Copy className="size-5" />
-                Copy
-              </>
-            ) : (
-              <>
-                <ClipboardCheck className="size-5" />
-                Copied
-              </>
-            )}
-          </Button>
-          {isSupported ? (
-            <Button onClick={handleShare} variant="flat" className="flex gap-2">
-              <ShareIcon />
-              Share
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-center gap-4 text-xl">
+            <Button onClick={() => copy(shareText())} variant="flat" className="flex gap-2">
+              {!copied ? (
+                <>
+                  <Copy className="size-5" />
+                  Copy
+                </>
+              ) : (
+                <>
+                  <ClipboardCheck className="size-5" />
+                  Copied
+                </>
+              )}
             </Button>
-          ) : null}
+            {isSupported ? (
+              <Button onClick={handleShare} variant="flat" className="flex gap-2">
+                <ShareIcon />
+                Share
+              </Button>
+            ) : null}
+          </div>
+          <div className="flex justify-center gap-2">
+            <a
+              href={`https://bsky.app/intent/compose?text=${encodeURIComponent(shareText())}`}
+              target="_blank"
+              className={buttonVariants({ variant: "flat" })}
+              aria-label="Share to Bluesky"
+            >
+              <Bluesky className="size-6" />
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText())}`}
+              target="_blank"
+              className={buttonVariants({ variant: "flat" })}
+              aria-label="Share to Twitter"
+            >
+              <X className="size-6" />
+            </a>
+            <a
+              href={`whatsapp://send?&text=${encodeURIComponent(shareText())}`}
+              target="_blank"
+              className={buttonVariants({ variant: "flat" })}
+              aria-label="Share to WhatsApp"
+            >
+              <Whatsapp className="size-6" />
+            </a>
+          </div>
         </div>
       </CardContent>
     </Card>

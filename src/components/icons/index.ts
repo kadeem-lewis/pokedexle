@@ -5,3 +5,6 @@ export { PokeballIcon } from "./PokeballIcon";
 export { ChevronDown } from "./ChevronDown";
 export { ChevronLeft } from "./ChevronLeft";
 export { ChevronRight } from "./ChevronRight";
+export { Whatsapp } from "./Whatsapp";
+export { Bluesky } from "./Bluesky";
+export { X } from "./X";
