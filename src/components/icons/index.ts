@@ -13,3 +13,4 @@ export { Chart } from "./Chart";
 export { QuestionCircle } from "./QuestionCircle";
 export { SettingsCog } from "./SettingsCog";
 export { Calendar } from "./Calendar";
+export { Settings } from "./Settings";
