@@ -1,4 +1,4 @@
-import { TYPES } from "@/features/game/PokemonTypes";
+import { TYPES } from "@/components/game/PokemonTypes";
 import { TypeBadge } from "./TypeBadge";
 import type { Pokemon } from "@/atoms/GameAtoms";
 import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";

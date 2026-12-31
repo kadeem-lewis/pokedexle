@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Archive from "@/features/archive/Archive";
+import Archive from "@/components/game/archive/Archive";
 import { archiveSearchSchema } from "@/lib/searchSchemas";
 
 export const Route = createFileRoute("/archive")({

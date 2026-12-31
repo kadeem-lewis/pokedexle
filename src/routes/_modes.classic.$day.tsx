@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import DailyGame from "@/features/classic/DailyGame";
+import DailyGame from "@/components/game/classic/DailyGame";
 
 export const Route = createFileRoute("/_modes/classic/$day")({
   beforeLoad: ({ params }) => {

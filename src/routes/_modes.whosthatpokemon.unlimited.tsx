@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import UnlimitedGame from "@/features/whosthatpokemon/UnlimitedGame";
+import UnlimitedGame from "@/components/game/whosthatpokemon/UnlimitedGame";
 import { unlimitedSearchSchema } from "@/lib/searchSchemas";
 
 export const Route = createFileRoute(

@@ -1,5 +1,5 @@
 import { POKEMON_COLORS, type Pokemon, type PokemonColor } from "@/atoms/GameAtoms";
-import type { PokemonType } from "@/features/game/PokemonTypes";
+import type { PokemonType } from "@/components/game/PokemonTypes";
 
 export type RawPokemon = {
   id: number;

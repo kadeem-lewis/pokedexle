@@ -1,6 +1,6 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
-import type { PokemonType } from "@/features/game/PokemonTypes";
+import type { PokemonType } from "@/components/game/PokemonTypes";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
 import type { GameMode } from "@/hooks/useGameMode";

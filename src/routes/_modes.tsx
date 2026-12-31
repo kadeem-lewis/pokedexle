@@ -1,7 +1,7 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import ModeSwitch from "@/features/game/ModeSwitch";
-import ArchiveNav from "@/features/game/ArchiveNav";
-import OptionsBar from "@/features/game/OptionsBar";
+import ModeSwitch from "@/components/game/ModeSwitch";
+import ArchiveNav from "@/components/game/ArchiveNav";
+import OptionsBar from "@/components/game/OptionsBar";
 import { modesSearchSchema } from "@/lib/searchSchemas";
 
 export const Route = createFileRoute("/_modes")({

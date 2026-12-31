@@ -2,23 +2,23 @@
 import { useEffect } from "react";
 import { useSearch } from "@tanstack/react-router";
 import { useAtomValue, useSetAtom } from "jotai";
-import { useGameState } from "@/hooks/useGameState";
-import { classicUnlimitedAtom, initUnlimitedGameAtom } from "@/atoms/GameAtoms";
+import ImagePanel from "./ImagePanel";
+import { whosthatpokemonUnlimitedAtom, initUnlimitedGameAtom } from "@/atoms/GameAtoms";
 import { pokemonMap } from "@/constants/pokedex";
-import Attempts from "@/features/game/Attempts";
-import PokemonFeedback from "./PokemonFeedback";
-import PokemonSearch from "@/features/game/PokemonSearch";
-import PokemonTypes from "@/features/game/PokemonTypes";
-import { GameOverDetails, GameOverResult } from "@/features/game/GameOver";
+import { useGameState } from "@/hooks/useGameState";
+import Attempts from "@/components/game/Attempts";
+import PokemonSearch from "@/components/game/PokemonSearch";
+import PokemonTypes from "@/components/game/PokemonTypes";
+import { GameOverDetails, GameOverResult } from "@/components/game/GameOver";
 
 export default function UnlimitedGame() {
-  const unlimited = useAtomValue(classicUnlimitedAtom);
+  const unlimited = useAtomValue(whosthatpokemonUnlimitedAtom);
   const { isGameOver } = useGameState();
 
   const initUnlimitedGame = useSetAtom(initUnlimitedGameAtom);
 
   const { x: rawChallenge } = useSearch({
-    from: "/_modes/classic/unlimited",
+    from: "/_modes/whosthatpokemon/unlimited",
   });
 
   useEffect(() => {
@@ -35,14 +35,14 @@ export default function UnlimitedGame() {
       }
     }
 
-    initUnlimitedGame("classicUnlimited", challengeId);
+    initUnlimitedGame("whosthatpokemonUnlimited", challengeId);
   }, [rawChallenge, initUnlimitedGame]);
 
   return unlimited && unlimited.solution !== null ? (
     <div className="flex flex-col gap-4">
       <Attempts attempts={unlimited.attempts} guessedItems={unlimited.guessedIds} />
-      <GameOverResult correctAnswerId={unlimited.solution} />
-      <PokemonFeedback correctAnswerId={unlimited.solution} />
+      <GameOverResult correctAnswerId={unlimited.solution} showReveal={false} />
+      <ImagePanel correctAnswerId={unlimited.solution} />
       {!isGameOver && <PokemonSearch />}
       <PokemonTypes />
       <GameOverDetails />

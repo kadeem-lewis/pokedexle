@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import DailyGame from "@/features/whosthatpokemon/DailyGame";
+import DailyGame from "@/components/game/whosthatpokemon/DailyGame";
 
 export const Route = createFileRoute("/_modes/whosthatpokemon/")({
   head: () => ({

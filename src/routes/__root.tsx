@@ -7,8 +7,8 @@ import Providers from "@/components/Providers";
 import SiteBackground from "@/components/SiteBackground";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import DailySync from "@/components/DailySync";
-import StreakSync from "@/components/StreakSync";
+import DailySync from "@/components/game/DailySync";
+import StreakSync from "@/components/game/StreakSync";
 
 const umamiSrc = import.meta.env.VITE_UMAMI_SCRIPT_SRC;
 const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID;
