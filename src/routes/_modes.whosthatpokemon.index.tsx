@@ -17,9 +17,7 @@ export const Route = createFileRoute("/_modes/whosthatpokemon/")({
       { property: "og:url", content: "https://pokedexle.com/whosthatpokemon" },
       { property: "og:site_name", content: "Pokédexle" },
     ],
-    links: [
-      { rel: "canonical", href: "https://pokedexle.com/whosthatpokemon" },
-    ],
+    links: [{ rel: "canonical", href: "https://pokedexle.com/whosthatpokemon" }],
   }),
-  component: () => <DailyGame />,
+  component: DailyGame,
 });

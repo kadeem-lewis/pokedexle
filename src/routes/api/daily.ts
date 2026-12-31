@@ -98,8 +98,6 @@ export async function GET(request: Request): Promise<Response> {
     console.error("Failed to create daily entries:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
     return Response.json({ error: `Error adding new daily entry: ${message}` }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 

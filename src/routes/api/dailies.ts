@@ -52,8 +52,6 @@ export async function GET(request: Request): Promise<Response> {
     console.error("Failed to fetch daily entries:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
     return Response.json({ error: message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link, getRouteApi } from "@tanstack/react-router";
+import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { CircleExclamationPoint } from "lucide-react";
 import { Heart, QuestionCircle, SettingsCog, Calendar, Chart } from "@/components/icons";
@@ -63,7 +63,7 @@ export default function OptionsBar() {
   const { gameType } = useGameMode();
 
   const { dialog } = routeApi.useSearch();
-  const navigate = routeApi.useNavigate();
+  const navigate = useNavigate();
 
   return (
     <>

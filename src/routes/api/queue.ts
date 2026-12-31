@@ -32,8 +32,6 @@ export async function GET(request: Request): Promise<Response> {
     console.error("Failed to inspect queues:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
     return Response.json({ error: message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
@@ -57,8 +55,6 @@ export async function POST(request: Request): Promise<Response> {
     console.error("Failed to sync queues:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
     return Response.json({ error: message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 

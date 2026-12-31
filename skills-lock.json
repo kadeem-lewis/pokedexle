@@ -35,13 +35,6 @@
       "source": "jotaijs/jotai-skills",
       "sourceType": "github"
     },
-    "nextjs-on-cloudflare": {
-      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "computedHash": "5da56bb44703eb542ee923ddf428a4c12c3d97cbeb50bd34b9d8aa3b68d33836",
-      "skillPath": "skills/nextjs-on-cloudflare/SKILL.md",
-      "source": "cloudflare/skills",
-      "sourceType": "github"
-    },
     "prisma-cli": {
       "commit": "8bc720f16102b3acce16e789c027f19b26492e87",
       "computedHash": "4a318f2d0d8b5d2ab63919a7a3a4fd862a323be979fad8dbf27c6ecfb560654f",

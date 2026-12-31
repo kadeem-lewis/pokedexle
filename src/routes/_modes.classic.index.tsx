@@ -19,5 +19,5 @@ export const Route = createFileRoute("/_modes/classic/")({
     ],
     links: [{ rel: "canonical", href: "https://pokedexle.com/classic" }],
   }),
-  component: () => <DailyGame />,
+  component: DailyGame,
 });

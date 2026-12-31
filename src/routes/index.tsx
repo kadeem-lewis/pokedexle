@@ -19,6 +19,7 @@ const NAV_LINKS = [
 ];
 
 export const Route = createFileRoute("/")({
+  loader: () => getTotalPlays(),
   head: () => ({
     meta: [
       { title: "Pokédexle - Daily Pokémon Puzzles" },
@@ -36,7 +37,6 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: "https://pokedexle.com/" }],
   }),
-  loader: () => getTotalPlays(),
   component: Home,
 });
 
