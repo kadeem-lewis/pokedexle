@@ -19,6 +19,14 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/Combobox";
+import { buildPokemonSearchEntries, normalizePokemonSearch } from "@/utils/Search";
+
+const searchEntries = buildPokemonSearchEntries(pokedex);
+const pokemonFuse = new Fuse(searchEntries, {
+  keys: ["searchName", "reversedName", "types"],
+  threshold: 0.3,
+  ignoreDiacritics: true,
+});
 
 export default function PokemonSearch() {
   const [selected, setSelected] = useState<Pokemon | null>(null);
@@ -28,17 +36,13 @@ export default function PokemonSearch() {
   const guessedItems = mode ? guessedItemsByMode[mode] : [];
   const addNewGuess = useSetAtom(addGuessedItemAtom);
 
-  const fuse = new Fuse(pokedex, {
-    keys: ["name", "types"],
-    threshold: 0.3,
-  });
-
+  const normalizedQuery = normalizePokemonSearch(query);
   const filteredItems =
-    query === ""
+    normalizedQuery === ""
       ? pokedex.slice(0, 6)
-      : fuse
-          .search(query)
-          .map((res) => ({ ...res.item }))
+      : pokemonFuse
+          .search(normalizedQuery)
+          .map((res) => res.item.pokemon)
           .slice(0, 6);
 
   const onInputValueChange = (value: string) => {

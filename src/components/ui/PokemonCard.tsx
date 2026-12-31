@@ -9,9 +9,9 @@ type PokemonCard = {
 
 export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
   return (
-    <div className="block h-24 truncate">
+    <div className="block min-h-24 w-full py-1">
       {/*TODO:Change to a non pixelated font to improve readability or remove the text-border if it has any */}
-      <div className="flex h-full items-center justify-center gap-4">
+      <div className="flex h-full items-center gap-4">
         <img
           src={pokemon.sprite}
           width={80}
@@ -19,11 +19,18 @@ export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
           alt={`${pokemon.name} sprite`}
           decoding="async"
           loading="lazy"
+          className="shrink-0"
         />
-        <div className="grid grid-cols-2 text-xl">
-          <div className="font-pokemon-ds text-xl font-bold capitalize">{pokemon.name}</div>
-          <div className="font-pokemon-ds font-semibold">Gen {pokemon.generation}</div>
-          <div className="col-span-2 flex space-x-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 text-xl">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2">
+            <div className="min-w-0 font-pokemon-ds text-xl leading-tight font-bold wrap-break-word">
+              {pokemon.name}
+            </div>
+            <div className="shrink-0 font-pokemon-ds font-semibold whitespace-nowrap">
+              Gen {pokemon.generation}
+            </div>
+          </div>
+          <div className="flex space-x-2">
             {pokemon.types.map((type) => {
               const typeObj = TYPES.find((element) => element === type);
               return typeObj ? (

@@ -9,6 +9,21 @@ import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
 import { recordStreakCompletionAtom } from "./StatsAtoms";
 
+export const POKEMON_COLORS = [
+  "black",
+  "blue",
+  "brown",
+  "gray",
+  "green",
+  "pink",
+  "purple",
+  "red",
+  "white",
+  "yellow",
+] as const;
+
+export type PokemonColor = (typeof POKEMON_COLORS)[number];
+
 export type Pokemon = {
   id: number;
   name: string;
@@ -17,6 +32,8 @@ export type Pokemon = {
   weight: number;
   generation: number;
   sprite: string;
+  color: PokemonColor;
+  evolutionStage: number;
 };
 
 export type FixedGuessArray = [number, number, number, number, number, number];
