@@ -46,10 +46,12 @@ const REGIONAL_FORM_PATTERN = /-(alola|galar|hisui|paldea)(-|$)/;
 /**
  * Curated allowlist of regional and gameplay-distinct alternate Pokémon IDs:
  * - 57 regional forms (Alola: 18, Galar: 19, Hisui: 16, Paldea: 4)
- * - 37 core gameplay alternate forms
- * - 7 borderline forms (Basculin Blue/White-Striped, gender-distinct forms, Low Key Toxtricity)
+ * - 31 core gameplay alternate forms (Deoxys, Keldeo, Dusk Lycanroc, Therian Enamorus removed: identical Classic clues)
+ * - 3 borderline forms (Basculin White-Striped, Meowstic (F), Oinkologne (F))
  * Excludes Mega, Gigantamax, battle-only, Totem, Cosplay/Cap/Partner Pikachu & Eevee,
- * Minior color variants, Koraidon/Miraidon ride modes, Power Construct duplicates, and Eternamax.
+ * Minior color variants, Koraidon/Miraidon ride modes, Power Construct duplicates, Eternamax,
+ * and forms whose Classic feedback matches their base species (e.g. Indeedee-F, Basculegion-F,
+ * Blue-Striped Basculin, Low Key Toxtricity).
  */
 export const INCLUDED_ALT_FORM_IDS: ReadonlySet<number> = new Set([
   // Alola (18)
@@ -63,18 +65,16 @@ export const INCLUDED_ALT_FORM_IDS: ReadonlySet<number> = new Set([
   10243, 10244,
   // Paldea (4)
   10250, 10251, 10252, 10253,
-  // Core gameplay alternate forms (37)
-  10001, 10002, 10003, // Deoxys Attack / Defense / Speed
+  // Core gameplay alternate forms (31)
   10004, 10005, // Wormadam Sandy / Trash
   10006, // Shaymin Sky
   10007, // Giratina Origin
   10008, 10009, 10010, 10011, 10012, // Rotom Heat / Wash / Frost / Fan / Mow
-  10019, 10020, 10021, 10249, // Therian Forces of Nature
+  10019, 10020, 10021, // Therian Tornadus / Thundurus / Landorus
   10022, 10023, // Kyurem Black / White
-  10024, // Keldeo Resolute
   10086, // Hoopa Unbound
   10123, 10124, 10125, // Oricorio Pom-Pom / Pa'u / Sensu
-  10126, 10152, // Lycanroc Midnight / Dusk
+  10126, // Lycanroc Midnight
   10155, 10156, // Necrozma Dusk / Dawn
   10181, // Zygarde 10%
   10191, // Urshifu Rapid Strike
@@ -82,10 +82,9 @@ export const INCLUDED_ALT_FORM_IDS: ReadonlySet<number> = new Set([
   10245, 10246, // Dialga / Palkia Origin
   10272, // Ursaluna Bloodmoon
   10273, 10274, 10275, // Ogerpon Wellspring / Hearthflame / Cornerstone
-  // Borderline forms (7)
-  10016, 10247, // Basculin Blue-Striped / White-Striped
-  10025, 10186, 10248, 10254, // Female Meowstic / Indeedee / Basculegion / Oinkologne
-  10184, // Toxtricity Low Key
+  // Borderline forms with distinct Classic clues (3)
+  10247, // Basculin White-Striped (Gen 8)
+  10025, 10254, // Meowstic (F) (white) / Oinkologne (F) (brown)
 ]);
 
 const SHOWDOWN_SLUG_ALIASES: Readonly<Record<string, string>> = {
@@ -99,14 +98,18 @@ const SHOWDOWN_SLUG_ALIASES: Readonly<Record<string, string>> = {
   ogerponhearthflamemask: "ogerponhearthflame",
   ogerponcornerstonemask: "ogerponcornerstone",
   meowsticfemale: "meowsticf",
-  indeedeefemale: "indeedeef",
-  basculegionfemale: "basculegionf",
   oinkolognefemale: "oinkolognef",
 };
 
 const FORM_NAME_CLEANUPS: Readonly<Record<number, string>> = {
+  29: "Nidoran (F)",
+  32: "Nidoran (M)",
+  678: "Meowstic (M)",
+  916: "Oinkologne (M)",
+  10025: "Meowstic (F)",
   10123: "Pom-Pom Oricorio",
   10177: "Galarian Darmanitan",
+  10254: "Oinkologne (F)",
 };
 
 function toShowdownKey(name: string): string {
@@ -214,55 +217,86 @@ export function resolvePokemonName(
   return speciesName;
 }
 
+/**
+ * Compute a stable key for every Classic-mode feedback clue so identical forms
+ * of the same species are never included as ambiguous coin-flip answers.
+ */
+export function getClassicFingerprint(
+  pokemon: Pick<Pokemon, "generation" | "types" | "color" | "evolutionStage" | "height" | "weight">,
+): string {
+  return `${pokemon.generation}|${pokemon.types.join(",")}|${pokemon.color}|${pokemon.evolutionStage}|${pokemon.height}|${pokemon.weight}`;
+}
+
 export function updatePokemonData(
   pokemonData: readonly RawPokemon[],
   showdownPokedex?: ShowdownPokedex,
 ): Pokemon[] {
-  const included = pokemonData.filter(
-    (pokemon) => pokemon.id < 10000 || INCLUDED_ALT_FORM_IDS.has(pokemon.id),
-  );
-
-  const disambiguatedSpeciesIds = new Set<number>();
-  for (const pokemon of included) {
-    if (pokemon.id >= 10000 && !REGIONAL_FORM_PATTERN.test(pokemon.name)) {
-      disambiguatedSpeciesIds.add(pokemon.pokemon_species_id);
-    }
-  }
+  const included = pokemonData
+    .filter((pokemon) => pokemon.id < 10000 || INCLUDED_ALT_FORM_IDS.has(pokemon.id))
+    .sort((a, b) => a.id - b.id);
 
   const evolutionStageMap = computeEvolutionStageMap(pokemonData);
 
-  return included
-    .map((pokemon): Pokemon => {
-      const name = resolvePokemonName(pokemon, disambiguatedSpeciesIds);
-      const formGeneration =
-        pokemon.id >= 10000 ? pokemon.pokemonforms[0]?.versiongroup?.generation_id : undefined;
-      const generation = formGeneration ?? pokemon.pokemonspecy.generation_id;
+  // Deduplicate alt forms whose Classic feedback clues match an earlier form of the same species.
+  // Sorting by ascending id ensures base species (< 10000) are always kept over alt forms.
+  const seenFingerprintsBySpecies = new Map<number, Set<string>>();
+  const deduped: Array<{ raw: RawPokemon; data: Omit<Pokemon, "name"> }> = [];
 
-      const types: PokemonType[] = pokemon.pokemontypes.map((entry) => entry.type.name);
-      if (types.length === 1) {
-        types.push("none");
-      }
+  for (const pokemon of included) {
+    const formGeneration =
+      pokemon.id >= 10000 ? pokemon.pokemonforms[0]?.versiongroup?.generation_id : undefined;
+    const generation = formGeneration ?? pokemon.pokemonspecy.generation_id;
 
-      const speciesColor = pokemon.pokemonspecy.pokemoncolor?.name?.toLowerCase();
-      const showdownColor =
-        pokemon.id >= 10000 ? lookupShowdownColor(pokemon.name, showdownPokedex) : undefined;
-      const color: PokemonColor =
-        showdownColor ?? (isPokemonColor(speciesColor) ? speciesColor : "gray");
+    const types: PokemonType[] = pokemon.pokemontypes.map((entry) => entry.type.name);
+    if (types.length === 1) {
+      types.push("none");
+    }
 
-      const evolutionStage = evolutionStageMap.get(pokemon.pokemon_species_id) ?? 1;
-      const sprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+    const speciesColor = pokemon.pokemonspecy.pokemoncolor?.name?.toLowerCase();
+    const showdownColor =
+      pokemon.id >= 10000 ? lookupShowdownColor(pokemon.name, showdownPokedex) : undefined;
+    const color: PokemonColor =
+      showdownColor ?? (isPokemonColor(speciesColor) ? speciesColor : "gray");
 
-      return {
-        id: pokemon.id,
-        name,
-        generation,
-        types,
-        color,
-        evolutionStage,
-        sprite,
-        height: pokemon.height,
-        weight: pokemon.weight,
-      };
-    })
-    .sort((a, b) => a.id - b.id);
+    const evolutionStage = evolutionStageMap.get(pokemon.pokemon_species_id) ?? 1;
+    const sprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+
+    const data: Omit<Pokemon, "name"> = {
+      id: pokemon.id,
+      generation,
+      types,
+      color,
+      evolutionStage,
+      sprite,
+      height: pokemon.height,
+      weight: pokemon.weight,
+    };
+
+    const speciesId = pokemon.pokemon_species_id;
+    let seen = seenFingerprintsBySpecies.get(speciesId);
+    if (!seen) {
+      seen = new Set<string>();
+      seenFingerprintsBySpecies.set(speciesId, seen);
+    }
+
+    const fingerprint = getClassicFingerprint(data);
+    if (pokemon.id >= 10000 && seen.has(fingerprint)) {
+      continue;
+    }
+    seen.add(fingerprint);
+    deduped.push({ raw: pokemon, data });
+  }
+
+  // Only disambiguate base species that still have at least one kept non-regional alt form.
+  const disambiguatedSpeciesIds = new Set<number>();
+  for (const { raw } of deduped) {
+    if (raw.id >= 10000 && !REGIONAL_FORM_PATTERN.test(raw.name)) {
+      disambiguatedSpeciesIds.add(raw.pokemon_species_id);
+    }
+  }
+
+  return deduped.map(({ raw, data }): Pokemon => ({
+    ...data,
+    name: resolvePokemonName(raw, disambiguatedSpeciesIds),
+  }));
 }

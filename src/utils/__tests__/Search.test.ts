@@ -36,8 +36,10 @@ describe("buildPokemonSearchEntries + Fuse search", () => {
     expect(topName("farfetchd")).toBe("Farfetch’d");
     expect(topName("sirfetchd")).toBe("Sirfetch’d");
     expect(topName("pau")).toBe("Pa’u Oricorio");
-    expect(topName("nidoran f")).toBe("Nidoran♀");
-    expect(topName("nidoran m")).toBe("Nidoran♂");
+    expect(topName("nidoran f")).toBe("Nidoran (F)");
+    expect(topName("nidoran (f)")).toBe("Nidoran (F)");
+    expect(topName("nidoran m")).toBe("Nidoran (M)");
+    expect(topName("nidoran (m)")).toBe("Nidoran (M)");
     expect(topName("mr mime")).toBe("Mr. Mime");
     expect(topName("type null")).toBe("Type: Null");
     expect(topName("wo chien")).toBe("Wo-Chien");
@@ -48,10 +50,11 @@ describe("buildPokemonSearchEntries + Fuse search", () => {
   it("matches both normal and reversed word order for regional and alt forms", () => {
     expect(topName("alolan raichu")).toBe("Alolan Raichu");
     expect(topName("raichu alola")).toBe("Alolan Raichu");
-    expect(topName("dusk lycanroc")).toBe("Dusk Lycanroc");
-    expect(topName("lycanroc dusk")).toBe("Dusk Lycanroc");
-    expect(topName("female meowstic")).toBe("Female Meowstic");
-    expect(topName("low key toxtricity")).toBe("Low Key Toxtricity");
+    expect(topName("midnight lycanroc")).toBe("Midnight Lycanroc");
+    expect(topName("lycanroc midnight")).toBe("Midnight Lycanroc");
+    expect(topName("meowstic f")).toBe("Meowstic (F)");
+    expect(topName("meowstic (m)")).toBe("Meowstic (M)");
+    expect(topName("oinkologne f")).toBe("Oinkologne (F)");
     expect(topName("white striped basculin")).toBe("White-Striped Basculin");
     expect(topName("paldean wooper")).toBe("Paldean Wooper");
     expect(topName("wooper paldea")).toBe("Paldean Wooper");
