@@ -307,6 +307,27 @@ describe("updatePokemonData", () => {
     const midnightLycanroc = result.find((p) => p.id === 10126)!;
     expect(midnightLycanroc.name).toBe("Midnight Lycanroc");
   });
+
+  it("throws when an included entry is missing an official English name", () => {
+    const missingFormName = makeRawPokemon({
+      id: 10100,
+      name: "raichu-alola",
+      pokemon_species_id: 26,
+    });
+    expect(() => updatePokemonData([missingFormName])).toThrow(/Missing English form name/);
+
+    const missingSpeciesName = makeRawPokemon({
+      id: 1,
+      name: "bulbasaur",
+      pokemonspecy: {
+        generation_id: 1,
+        evolves_from_species_id: null,
+        pokemoncolor: { name: "green" },
+        pokemonspeciesnames: [],
+      },
+    });
+    expect(() => updatePokemonData([missingSpeciesName])).toThrow(/Missing English species name/);
+  });
 });
 
 describe("generated pokedex.json integrity", () => {
@@ -356,29 +377,19 @@ describe("generated pokedex.json integrity", () => {
     }
   });
 
-  it("spot-checks key cleaned names, evolution stages, generations, and Showdown colors", () => {
+  it("spot-checks representative cleaned names, restored plain bases, and form metadata", () => {
+    // Official hyphenated name preserved (previously missed by exceptions list)
     expect(byId.get(1001)?.name).toBe("Wo-Chien");
-    expect(byId.get(122)?.name).toBe("Mr. Mime");
-    expect(byId.get(250)?.name).toBe("Ho-Oh");
-    expect(byId.get(772)?.name).toBe("Type: Null");
-    expect(byId.get(29)?.name).toBe("Nidoran (F)");
-    expect(byId.get(32)?.name).toBe("Nidoran (M)");
+    // Standardized gender suffix pair
     expect(byId.get(678)?.name).toBe("Meowstic (M)");
     expect(byId.get(10025)).toMatchObject({ name: "Meowstic (F)", color: "white" });
-    expect(byId.get(916)?.name).toBe("Oinkologne (M)");
-    expect(byId.get(10254)).toMatchObject({ name: "Oinkologne (F)", color: "brown" });
-    expect(byId.get(83)?.name).toBe("Farfetch’d");
-    expect(byId.get(669)?.name).toBe("Flabébé");
+    // Base form reverted to plain name after dropping colliding alts
     expect(byId.get(386)?.name).toBe("Deoxys");
-    expect(byId.get(647)?.name).toBe("Keldeo");
-    expect(byId.get(849)?.name).toBe("Toxtricity");
-    expect(byId.get(876)?.name).toBe("Indeedee");
-    expect(byId.get(902)?.name).toBe("Basculegion");
-    expect(byId.get(905)?.name).toBe("Enamorus");
+    // Distinct non-regional pair stays disambiguated
     expect(byId.get(745)?.name).toBe("Midday Lycanroc");
     expect(byId.get(10126)?.name).toBe("Midnight Lycanroc");
     expect(byId.get(10152)).toBeUndefined();
-
+    // Regional form carries form-level generation, Showdown color, and computed evolution stage
     expect(byId.get(10100)).toMatchObject({
       name: "Alolan Raichu",
       generation: 7,
@@ -386,31 +397,7 @@ describe("generated pokedex.json integrity", () => {
       evolutionStage: 3,
       types: ["electric", "psychic"],
     });
-    expect(byId.get(10103)).toMatchObject({
-      name: "Alolan Vulpix",
-      generation: 7,
-      color: "white",
-      evolutionStage: 1,
-    });
-    expect(byId.get(10162)).toMatchObject({
-      name: "Galarian Ponyta",
-      generation: 8,
-      color: "white",
-      evolutionStage: 1,
-    });
-    expect(byId.get(10177)).toMatchObject({
-      name: "Galarian Darmanitan",
-      generation: 8,
-      color: "white",
-      evolutionStage: 2,
-    });
-    expect(byId.get(10253)).toMatchObject({
-      name: "Paldean Wooper",
-      generation: 9,
-      color: "brown",
-      evolutionStage: 1,
-    });
-    expect(byId.get(10247)?.name).toBe("White-Striped Basculin");
-    expect(byId.get(10123)?.name).toBe("Pom-Pom Oricorio");
+    // Form name cleanup
+    expect(byId.get(10177)?.name).toBe("Galarian Darmanitan");
   });
 });

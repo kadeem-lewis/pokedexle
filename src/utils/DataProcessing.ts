@@ -180,19 +180,12 @@ export function computeEvolutionStageMap(pokemonData: readonly RawPokemon[]): Ma
   return stageMap;
 }
 
-function formatFallbackFormName(speciesName: string, formName: string): string {
-  const cleanedForm = formName
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part[0].toUpperCase() + part.slice(1))
-    .join(" ");
-  return cleanedForm ? `${speciesName} (${cleanedForm})` : speciesName;
-}
-
 /**
  * Resolve the official English display name for a Pokémon entry.
+ * Throws if an included entry is missing its official English name so
+ * `pnpm populate` fails loudly instead of inventing a fallback.
  * Base Pokémon with an included non-regional alt form use their form name when available
- * so players can distinguish them from their alternate forms (e.g. Midday Lycanroc vs Dusk Lycanroc).
+ * so players can distinguish them from their alternate forms (e.g. Midday Lycanroc vs Midnight Lycanroc).
  */
 export function resolvePokemonName(
   pokemon: RawPokemon,
@@ -201,13 +194,18 @@ export function resolvePokemonName(
   const cleanup = FORM_NAME_CLEANUPS[pokemon.id];
   if (cleanup) return cleanup;
 
-  const speciesName = pokemon.pokemonspecy.pokemonspeciesnames[0]?.name || pokemon.name;
-  const form = pokemon.pokemonforms[0];
-  const formPokemonName = form?.pokemonformnames[0]?.pokemon_name;
+  const speciesName = pokemon.pokemonspecy.pokemonspeciesnames[0]?.name;
+  if (!speciesName) {
+    throw new Error(`Missing English species name for ${pokemon.id} (${pokemon.name})`);
+  }
+
+  const formPokemonName = pokemon.pokemonforms[0]?.pokemonformnames[0]?.pokemon_name;
 
   if (pokemon.id >= 10000) {
-    if (formPokemonName) return formPokemonName;
-    return formatFallbackFormName(speciesName, form?.form_name ?? "");
+    if (!formPokemonName) {
+      throw new Error(`Missing English form name for ${pokemon.id} (${pokemon.name})`);
+    }
+    return formPokemonName;
   }
 
   if (disambiguatedSpeciesIds.has(pokemon.pokemon_species_id) && formPokemonName) {
