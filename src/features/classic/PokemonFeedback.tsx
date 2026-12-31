@@ -6,6 +6,7 @@ import { HEADINGS } from "@/constants";
 import { useGameMode } from "@/hooks/useGameMode";
 import { Tile } from "@/components/ui/Tile";
 import { DEFAULT_ATTEMPTS } from "@/constants";
+import { ChevronRight, ChevronLeft } from "@/components/icons";
 
 type PokemonFeedbackProps = {
   correctAnswerId: number;
@@ -24,7 +25,7 @@ export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProp
   return (
     <>
       <div className="overflow-x-auto md:overflow-x-visible">
-        <div className="grid w-[200%] grid-cols-8 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[25%] md:w-[150%]">
+        <div className="grid w-[160%] grid-cols-8 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[30%]">
           {HEADINGS.map((heading) => (
             <div
               key={heading}
@@ -42,6 +43,11 @@ export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProp
             : feedbackStatements}
         </div>
       </div>
+      <small className="flex items-center justify-center gap-1 text-sm font-semibold text-muted-foreground md:hidden">
+        <ChevronLeft className="size-5" />
+        Scroll horizontally to see more
+        <ChevronRight className="size-5" />
+      </small>
     </>
   );
 }
