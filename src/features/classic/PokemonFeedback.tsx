@@ -24,11 +24,11 @@ export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProp
   return (
     <>
       <div className="overflow-x-auto md:overflow-x-visible">
-        <div className="grid w-[140%] grid-cols-6 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[15%] md:w-[130%]">
+        <div className="grid w-[200%] grid-cols-8 justify-center gap-x-1 gap-y-2 capitalize md:-ml-[25%] md:w-[150%]">
           {HEADINGS.map((heading) => (
             <div
               key={heading}
-              className="relative basis-1/6 text-center font-pokemon-ds font-medium uppercase before:absolute before:inset-0 before:my-auto before:h-3 before:rounded-md before:border before:border-border before:bg-border"
+              className="relative basis-1/8 text-center font-pokemon-ds font-medium uppercase before:absolute before:inset-0 before:my-auto before:h-3 before:rounded-md before:border before:border-border before:bg-border"
             >
               <span className="text-shadow relative">{heading}</span>
             </div>

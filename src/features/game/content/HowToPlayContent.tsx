@@ -26,46 +26,49 @@ export default function HowToPlayContent() {
       </p>
       <hr />
       <p>Example</p>
-      <section className="grid grid-cols-6 gap-1">
-        {HEADINGS.map((heading) => (
-          <div
-            key={heading}
-            className="basis-1/6 text-center font-pokemon-ds font-medium uppercase"
-          >
-            {heading}
-          </div>
-        ))}
-        <Tile>
-          <img
-            src={pokedex[0].sprite}
-            alt={`${pokedex[0].name} sprite`}
-            width={100}
-            height={100}
-            decoding="async"
-            loading="lazy"
-          />
-        </Tile>
-        <Tile status="correct">Gen {pokedex[0].generation}</Tile>
-        <Tile status="incorrect">{pokedex[0].types[0]}</Tile>
-        <Tile status="incorrect">{pokedex[0].types[1]}</Tile>
-        <Tile status="lower">{decimeterToImperial(pokedex[0].height)}</Tile>
-        <Tile status="lower">{hectogramToImperial(pokedex[0].weight)}</Tile>
-        <Tile status="correct">
-          <img
-            src={pokedex[51].sprite}
-            alt={`${pokedex[51].name} sprite`}
-            width={100}
-            height={100}
-            decoding="async"
-            loading="lazy"
-          />
-        </Tile>
-        <Tile status="correct">Gen {pokedex[51].generation}</Tile>
-        <Tile status="correct">{pokedex[51].types[0]}</Tile>
-        <Tile status="correct">{pokedex[51].types[1]}</Tile>
-        <Tile status="correct">{decimeterToImperial(pokedex[51].height)}</Tile>
-        <Tile status="correct">{hectogramToImperial(pokedex[51].weight)}</Tile>
-      </section>
+      <div className="overflow-x-auto">
+        <section className="grid min-w-160 grid-cols-8 gap-1">
+          {HEADINGS.map((heading) => (
+            <div key={heading} className="text-center font-pokemon-ds font-medium uppercase">
+              {heading}
+            </div>
+          ))}
+          <Tile>
+            <img
+              src={pokedex[0].sprite}
+              alt={`${pokedex[0].name} sprite`}
+              width={100}
+              height={100}
+              decoding="async"
+              loading="lazy"
+            />
+          </Tile>
+          <Tile status="correct">Gen {pokedex[0].generation}</Tile>
+          <Tile status="incorrect">{pokedex[0].types[0]}</Tile>
+          <Tile status="incorrect">{pokedex[0].types[1]}</Tile>
+          <Tile status="incorrect">{pokedex[0].color}</Tile>
+          <Tile status="correct">Stage {pokedex[0].evolutionStage}</Tile>
+          <Tile status="lower">{decimeterToImperial(pokedex[0].height)}</Tile>
+          <Tile status="lower">{hectogramToImperial(pokedex[0].weight)}</Tile>
+          <Tile status="correct">
+            <img
+              src={pokedex[51].sprite}
+              alt={`${pokedex[51].name} sprite`}
+              width={100}
+              height={100}
+              decoding="async"
+              loading="lazy"
+            />
+          </Tile>
+          <Tile status="correct">Gen {pokedex[51].generation}</Tile>
+          <Tile status="correct">{pokedex[51].types[0]}</Tile>
+          <Tile status="correct">{pokedex[51].types[1]}</Tile>
+          <Tile status="correct">{pokedex[51].color}</Tile>
+          <Tile status="correct">Stage {pokedex[51].evolutionStage}</Tile>
+          <Tile status="correct">{decimeterToImperial(pokedex[51].height)}</Tile>
+          <Tile status="correct">{hectogramToImperial(pokedex[51].weight)}</Tile>
+        </section>
+      </div>
     </div>
   );
 }

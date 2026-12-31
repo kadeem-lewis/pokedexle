@@ -54,6 +54,18 @@ function createClassicEmojiGrid({ correct, guessed }: { correct: Pokemon; guesse
     ],
     EMOJIS[
       checkGuess({
+        correct: correct.color,
+        guessed: guessed.color,
+      })
+    ],
+    EMOJIS[
+      checkGuess({
+        correct: correct.evolutionStage,
+        guessed: guessed.evolutionStage,
+      })
+    ],
+    EMOJIS[
+      checkGuess({
         correct: correct.height,
         guessed: guessed.height,
       })

@@ -29,7 +29,7 @@ export default function FeedbackRow({ guessedId, correctId }: FeedbackTileProps)
             />
           </Tile>
         </TooltipTrigger>
-        <TooltipContent>{guessedItem.name}</TooltipContent>
+        <TooltipContent className="normal-case">{guessedItem.name}</TooltipContent>
       </Tooltip>
       <Tile
         status={checkGuess({ correct: correctItem.generation, guessed: guessedItem.generation })}
@@ -44,6 +44,17 @@ export default function FeedbackRow({ guessedId, correctId }: FeedbackTileProps)
           {type}
         </Tile>
       ))}
+      <Tile status={checkGuess({ correct: correctItem.color, guessed: guessedItem.color })}>
+        {guessedItem.color}
+      </Tile>
+      <Tile
+        status={checkGuess({
+          correct: correctItem.evolutionStage,
+          guessed: guessedItem.evolutionStage,
+        })}
+      >
+        {guessedItem.evolutionStage}
+      </Tile>
       <Tile status={checkGuess({ correct: correctItem.height, guessed: guessedItem.height })}>
         {decimeterToImperial(guessedItem.height)}
       </Tile>
