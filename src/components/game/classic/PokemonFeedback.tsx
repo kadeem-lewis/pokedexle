@@ -1,11 +1,10 @@
 "use client";
 import { useAtomValue } from "jotai";
-import { guessedItemsAtom, attemptsAtom } from "@/atoms/GameAtoms";
+import { guessedItemsAtom } from "@/atoms/GameAtoms";
 import FeedbackRow from "./FeedbackRow";
 import { HEADINGS_MAP } from "@/constants";
 import { useGameMode } from "@/hooks/useGameMode";
 import { Tile } from "@/components/ui/Tile";
-import { DEFAULT_ATTEMPTS } from "@/constants";
 import { ChevronRight, ChevronLeft } from "@/components/icons";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
 
@@ -16,9 +15,7 @@ type PokemonFeedbackProps = {
 export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProps) {
   const { mode } = useGameMode();
   const guessedItemsByMode = useAtomValue(guessedItemsAtom);
-  const attemptsByMode = useAtomValue(attemptsAtom);
   const guessedIds = mode ? guessedItemsByMode[mode] : [];
-  const attempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
 
   const feedbackStatements = guessedIds.map((guessedId) => (
     <FeedbackRow guessedId={guessedId} key={guessedId} correctId={correctAnswerId} />
@@ -37,7 +34,7 @@ export default function PokemonFeedback({ correctAnswerId }: PokemonFeedbackProp
               <TooltipContent>{desc}</TooltipContent>
             </Tooltip>
           ))}
-          {attempts === DEFAULT_ATTEMPTS
+          {guessedIds.length === 0
             ? Array.from({ length: Object.keys(HEADINGS_MAP).length }).map((_, index) => (
                 <Tile key={index} status="neutral">
                   <span className="font-semibold">???</span>
