@@ -1,5 +1,5 @@
 "use client";
-import { useLocation } from "@tanstack/react-router";
+import { useHydrated, useLocation } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { Share as ShareIcon, ClipboardCheck, Copy } from "lucide-react";
 
@@ -132,16 +132,17 @@ export default function Share() {
   };
   const dailyDay = isDailyMode(mode) ? dailyByMode[mode]?.puzzle.day : undefined;
   const pathname = useLocation({ select: (l) => l.pathname });
+  const hydrated = useHydrated();
   const { isGameOver, hasWon } = useGameState();
 
   const { copy, copied } = useClipboard();
   const { isSupported, share } = useWebShare();
-  // If the game is not over or if correctAnswerId is null, we won't render the Share button.
   if (!isGameOver || !mode || correctAnswerId === null) {
     return null;
   }
 
-  const gamePath = window.location.origin + pathname;
+  const origin = hydrated ? window.location.origin : "";
+  const gamePath = origin + pathname;
   const location = isUnlimited ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}` : gamePath;
 
   const correctAnswer = getPokemon(correctAnswerId);
