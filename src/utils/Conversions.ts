@@ -18,7 +18,7 @@ function hectogramToKg(weight: number) {
   return `${Number((weight / 10).toFixed(1))}kg`;
 }
 
-export function decimeterToMeter(height: number) {
+function decimeterToMeter(height: number) {
   return `${Number((height / 10).toFixed(1))}m`;
 }
 
