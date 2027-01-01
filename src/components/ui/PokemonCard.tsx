@@ -1,4 +1,3 @@
-import { TYPES } from "@/components/game/PokemonTypes";
 import { TypeBadge } from "./TypeBadge";
 import type { Pokemon } from "@/atoms/GameAtoms";
 import { formatHeight, formatWeight } from "@/utils/Conversions";
@@ -30,14 +29,13 @@ export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
             </div>
           </div>
           <div className="flex space-x-2">
-            {pokemon.types.map((type) => {
-              const typeObj = TYPES.find((element) => element === type);
-              return typeObj ? (
-                <TypeBadge key={type} type={typeObj} className="col-span-1 px-1 py-0.5 text-sm">
+            {pokemon.types
+              .filter((type) => type !== "none")
+              .map((type) => (
+                <TypeBadge key={type} type={type} className="col-span-1 px-1 py-0.5 text-sm">
                   {type}
                 </TypeBadge>
-              ) : null;
-            })}
+              ))}
           </div>
           <div className="space-x-4 text-sm">
             <span className="space-x-1">
