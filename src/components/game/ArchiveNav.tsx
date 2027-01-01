@@ -11,30 +11,26 @@ import { Separator } from "@/components/ui/Separator";
 import { DATE_FORMAT } from "@/utils/Date";
 import { DAILY_MODE_LABELS, isDailyMode, useGameMode } from "@/hooks/useGameMode";
 
+type ArchiveNavLinkTarget =
+  | { to: "/classic" | "/whosthatpokemon" }
+  | { to: "/classic/$day" | "/whosthatpokemon/$day"; params: { day: string } };
+
 type NavArrowButtonProps = {
-  href: string | null;
+  target: ArchiveNavLinkTarget | null;
   label: string;
   icon: ReactNode;
 };
 
-function ArchiveNavLink({ href }: { href: string }) {
-  const parts = href.split("/").filter(Boolean);
-  const mode = parts[0];
-  const day = parts[1];
-
-  if (mode === "classic") {
-    return day ? <Link to="/classic/$day" params={{ day }} /> : <Link to="/classic" />;
+function ArchiveNavLink({ target }: { target: ArchiveNavLinkTarget }) {
+  if ("params" in target) {
+    return <Link to={target.to} params={target.params} />;
   }
 
-  return day ? (
-    <Link to="/whosthatpokemon/$day" params={{ day }} />
-  ) : (
-    <Link to="/whosthatpokemon" />
-  );
+  return <Link to={target.to} />;
 }
 
-function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
-  if (href === null) {
+function NavArrowButton({ target, label, icon }: NavArrowButtonProps) {
+  if (target === null) {
     return (
       <CnButton variant="ghost" size="icon-sm" disabled aria-label={label}>
         {icon}
@@ -48,7 +44,7 @@ function NavArrowButton({ href, label, icon }: NavArrowButtonProps) {
       size="icon-lg"
       nativeButton={false}
       aria-label={label}
-      render={<ArchiveNavLink href={href} />}
+      render={<ArchiveNavLink target={target} />}
     >
       {icon}
     </CnButton>
@@ -61,24 +57,28 @@ type ArchiveNavTarget = {
 };
 
 /**
- * Resolves previous/next archive routes for a daily puzzle, linking the next
+ * Resolves previous/next archive link targets for a daily puzzle, linking the next
  * puzzle to `/${mode}` when it falls on `today`.
  */
 export function getArchiveNavHrefs(
   daily: ArchiveNavTarget,
   mode: DailyMode,
   today: string | null,
-): { prevHref: string | null; nextHref: string | null } {
-  const prevHref = daily.prevDay !== null ? `/${mode}/${daily.prevDay}` : null;
+): { prev: ArchiveNavLinkTarget | null; next: ArchiveNavLinkTarget | null } {
+  const dayRoute = mode === "classic" ? "/classic/$day" : "/whosthatpokemon/$day";
+  const todayRoute = mode === "classic" ? "/classic" : "/whosthatpokemon";
 
-  const nextHref =
+  const prev: ArchiveNavLinkTarget | null =
+    daily.prevDay !== null ? { to: dayRoute, params: { day: String(daily.prevDay) } } : null;
+
+  const next: ArchiveNavLinkTarget | null =
     daily.nextPuzzle === null
       ? null
       : daily.nextPuzzle.date === today
-        ? `/${mode}`
-        : `/${mode}/${daily.nextPuzzle.day}`;
+        ? { to: todayRoute }
+        : { to: dayRoute, params: { day: String(daily.nextPuzzle.day) } };
 
-  return { prevHref, nextHref };
+  return { prev, next };
 }
 
 function DailyArchiveNav({ mode }: { mode: DailyMode }) {
@@ -93,12 +93,12 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
 
   const formattedDate = format(parse(daily.puzzle.date, DATE_FORMAT, new Date()), "MMM. d, yyyy");
 
-  const { prevHref, nextHref } = getArchiveNavHrefs(daily, mode, today);
+  const { prev, next } = getArchiveNavHrefs(daily, mode, today);
 
   return (
     <div className="flex items-center gap-1">
       <NavArrowButton
-        href={prevHref}
+        target={prev}
         label="Previous archive puzzle"
         icon={<ChevronLeft className="size-10 stroke-white text-purple-500" />}
       />
@@ -110,7 +110,7 @@ function DailyArchiveNav({ mode }: { mode: DailyMode }) {
         <span className="text-muted-foreground">{formattedDate}</span>
       </div>
       <NavArrowButton
-        href={nextHref}
+        target={next}
         label="Next archive puzzle"
         icon={<ChevronRight className="size-10 stroke-white text-purple-500" />}
       />
