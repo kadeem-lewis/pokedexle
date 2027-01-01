@@ -9,7 +9,7 @@ import { useGameState } from "@/hooks/useGameState";
 import { getOrderedGuessEntries, type DailyStatsSummary } from "@/lib/dailyStats";
 import { useQuery } from "@tanstack/react-query";
 import { dailyQueryOptions } from "@/utils/dailyStats.functions";
-import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/Card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 
 function DailyGuessDistributionChart({
   stats,

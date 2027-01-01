@@ -19,7 +19,7 @@ import { isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { checkGuess, checkTypeGuess } from "@/utils/Guess";
 import { useClipboard } from "@/hooks/common/useClipboard";
 import { useWebShare } from "@/hooks/common/useWebShare";
-import { Card, CardHeader, CardTitle, CardContent } from "#/components/ui/Card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { Bluesky, X, Whatsapp } from "@/components/icons";
 
 const EMOJIS: { [key: string]: string } = {

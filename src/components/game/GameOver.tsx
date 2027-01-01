@@ -6,7 +6,7 @@ import Countdown from "./Countdown";
 import Share from "./Share";
 import { Button } from "@/components/ui/Button";
 import { useGameMode } from "@/hooks/useGameMode";
-import { Card, CardContent } from "#/components/ui/Card";
+import { Card, CardContent } from "@/components/ui/Card";
 
 type GameOverResultProps = {
   correctAnswerId: number;
