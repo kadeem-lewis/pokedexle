@@ -26,7 +26,7 @@ export default function Attempts({ attempts, guessedItems }: AttemptsProps) {
                 src="/svgs/pokeball.svg"
                 alt="Pokeball Icon"
                 decoding="async"
-                className={attempts && index + 1 > attempts ? "grayscale" : ""}
+                className={attempts !== undefined && index + 1 > attempts ? "grayscale" : ""}
               />
             </HoverCardTrigger>
             {(mode === "whosthatpokemon" || mode === "whosthatpokemonUnlimited") &&
