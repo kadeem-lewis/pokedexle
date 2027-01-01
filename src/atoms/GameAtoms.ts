@@ -78,9 +78,9 @@ guessedItemsAtom.debugLabel = "guessedItemsAtom";
 
 export const attemptsAtom = atom((get) => ({
   classic: get(classicDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
-  classicUnlimited: get(classicUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
+  classicUnlimited: get(classicUnlimitedAtom).attempts,
   whosthatpokemon: get(whosthatpokemonDailyAtom)?.progress?.attempts ?? DEFAULT_ATTEMPTS,
-  whosthatpokemonUnlimited: get(whosthatpokemonUnlimitedAtom).attempts ?? DEFAULT_ATTEMPTS,
+  whosthatpokemonUnlimited: get(whosthatpokemonUnlimitedAtom).attempts,
 }));
 attemptsAtom.debugLabel = "attemptsAtom";
 
@@ -151,7 +151,7 @@ export const addGuessedItemAtom = atom(
       set(unlimitedAtomsByMode[mode], (prev) => ({
         ...prev,
         guessedIds: [...prev.guessedIds, newItemId],
-        attempts: (prev.attempts ?? DEFAULT_ATTEMPTS) - 1,
+        attempts: prev.attempts - 1,
       }));
       return;
     }

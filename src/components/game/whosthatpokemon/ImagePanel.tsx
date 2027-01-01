@@ -34,7 +34,7 @@ const PIXEL_BLOCK_SIZES: Record<number, number> = {
 
 function getPixelBlockSize(attempts: number): number {
   const clamped = Math.max(1, Math.min(DEFAULT_ATTEMPTS, Math.round(attempts)));
-  return PIXEL_BLOCK_SIZES[clamped] ?? 100;
+  return PIXEL_BLOCK_SIZES[clamped];
 }
 
 export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
