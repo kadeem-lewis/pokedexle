@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
-import { z } from "zod";
 import { CircleExclamationPoint } from "lucide-react";
 import { Heart, QuestionCircle, SettingsCog, Calendar, Chart } from "@/components/icons";
 import { DEFAULT_ARCHIVE_MODE } from "@/atoms/ArchiveAtoms";
@@ -13,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/Dialog";
-import { DIALOG_TITLES } from "@/lib/searchSchemas";
+import { dialogTitleSchema } from "@/lib/searchSchemas";
 import AboutContent from "./content/AboutContent";
 import HowToPlayContent from "./content/HowToPlayContent";
 import Settings from "@/components/game/Settings";
@@ -27,7 +26,6 @@ type OptionDialogPayload = {
 };
 
 const optionsDialogHandle = createDialogHandle<OptionDialogPayload>();
-const dialogTitleSchema = z.enum(DIALOG_TITLES);
 
 const DIALOG_ITEMS = [
   {
