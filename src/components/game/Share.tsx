@@ -88,14 +88,8 @@ function createWhosthatpokemonEmojiGrid({
   guessedItems: Pokemon[];
   attempts: number;
 }) {
-  const filledGrid = guessedItems.map(
-    (guessed) =>
-      EMOJIS[
-        checkGuess({
-          correct: String(correct.id),
-          guessed: String(guessed.id),
-        })
-      ],
+  const filledGrid = guessedItems.map((guessed) =>
+    guessed.id === correct.id ? EMOJIS.correct : EMOJIS.incorrect,
   );
 
   const emptyGrid = Array.from({ length: attempts }).fill(EMOJIS["unused"]);
@@ -111,21 +105,17 @@ function createEmojiGrid({
   correct: Pokemon;
   guessedItems: Pokemon[];
   attempts: number;
-  mode: GameMode | null;
+  mode: GameMode;
 }) {
   if (mode === "classic" || mode === "classicUnlimited") {
     return guessedItems
       .map((guessed) => createClassicEmojiGrid({ correct, guessed: guessed }))
       .join("\n");
-  } else if (mode === "whosthatpokemon" || mode === "whosthatpokemonUnlimited") {
-    return createWhosthatpokemonEmojiGrid({ correct, guessedItems, attempts });
   }
+  return createWhosthatpokemonEmojiGrid({ correct, guessedItems, attempts });
 }
 
-const encodeAnswer = (answerId: number | null): string => {
-  if (answerId === null) return "";
-  return encodeURIComponent(btoa(String(answerId)));
-};
+const encodeAnswer = (answerId: number): string => encodeURIComponent(btoa(String(answerId)));
 
 export default function Share() {
   const { mode, isUnlimited } = useGameMode();
@@ -147,33 +137,30 @@ export default function Share() {
   const { copy, copied } = useClipboard();
   const { isSupported, share } = useWebShare();
   // If the game is not over or if correctAnswerId is null, we won't render the Share button.
-  if (!isGameOver || correctAnswerId === null) {
+  if (!isGameOver || !mode || correctAnswerId === null) {
     return null;
   }
 
   const gamePath = window.location.origin + pathname;
   const location = isUnlimited ? `${gamePath}?x=${encodeAnswer(correctAnswerId)}` : gamePath;
 
-  const shareText = () => {
-    const correctAnswer = getPokemon(correctAnswerId)!;
-    const guessedItems = guesses.map((guess) => getPokemon(guess));
-    const grid = createEmojiGrid({
-      correct: correctAnswer,
-      guessedItems,
-      attempts: currentAttempts,
-      mode,
-    });
-    const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
-    const headerText = `Pokedexle ${mode}${daySuffix} ${
-      hasWon ? `${guesses.length}/${DEFAULT_ATTEMPTS}` : `X/${DEFAULT_ATTEMPTS}`
-    }`;
-    const textToCopy = [headerText, grid, location].join("\n");
-
-    return textToCopy;
-  };
+  const correctAnswer = getPokemon(correctAnswerId);
+  const guessedItems = guesses.map((guess) => getPokemon(guess));
+  const grid = createEmojiGrid({
+    correct: correctAnswer,
+    guessedItems,
+    attempts: currentAttempts,
+    mode,
+  });
+  const daySuffix = dailyDay !== undefined ? ` ${dailyDay}` : "";
+  const headerText = `Pokedexle ${mode}${daySuffix} ${
+    hasWon ? `${guesses.length}/${DEFAULT_ATTEMPTS}` : `X/${DEFAULT_ATTEMPTS}`
+  }`;
+  const text = [headerText, grid, location].join("\n");
+  const encodedText = encodeURIComponent(text);
 
   function handleShare() {
-    share({ title: "Pokedexle", text: shareText(), url: location });
+    share({ title: "Pokedexle", text, url: location });
   }
 
   return (
@@ -188,7 +175,7 @@ export default function Share() {
       <CardContent>
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-center gap-4 text-xl">
-            <Button onClick={() => copy(shareText())} variant="flat" className="flex gap-2">
+            <Button onClick={() => copy(text)} variant="flat" className="flex gap-2">
               {!copied ? (
                 <>
                   <Copy className="size-5" />
@@ -210,7 +197,7 @@ export default function Share() {
           </div>
           <div className="flex justify-center gap-2">
             <a
-              href={`https://bsky.app/intent/compose?text=${encodeURIComponent(shareText())}`}
+              href={`https://bsky.app/intent/compose?text=${encodedText}`}
               target="_blank"
               className={buttonVariants({ variant: "flat" })}
               aria-label="Share to Bluesky"
@@ -218,7 +205,7 @@ export default function Share() {
               <Bluesky className="size-6" />
             </a>
             <a
-              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText())}`}
+              href={`https://twitter.com/intent/tweet?text=${encodedText}`}
               target="_blank"
               className={buttonVariants({ variant: "flat" })}
               aria-label="Share to Twitter"
@@ -226,7 +213,7 @@ export default function Share() {
               <X className="size-6" />
             </a>
             <a
-              href={`whatsapp://send?&text=${encodeURIComponent(shareText())}`}
+              href={`whatsapp://send?&text=${encodedText}`}
               target="_blank"
               className={buttonVariants({ variant: "flat" })}
               aria-label="Share to WhatsApp"
