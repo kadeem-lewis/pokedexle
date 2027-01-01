@@ -1,18 +1,14 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import DailyGame from "@/components/game/whosthatpokemon/DailyGame";
+import { parseDayParam } from "@/lib/searchSchemas";
 
 export const Route = createFileRoute("/_modes/whosthatpokemon/$day")({
-  beforeLoad: ({ params }) => {
-    const dayNumber = Number(params.day);
-    if (!/^\d+$/.test(params.day) || dayNumber < 1) {
-      throw notFound();
-    }
-    return { dayNumber };
-  },
+  beforeLoad: ({ params }) => ({
+    dayNumber: parseDayParam(params.day),
+  }),
   head: ({ params }) => {
     const dayNumber = Number(params.day);
-    const description =
-      "Complete past daily Pokédexle Who's That Pokémon puzzles";
+    const description = "Complete past daily Pokédexle Who's That Pokémon puzzles";
     return {
       meta: [
         { title: `Pokédexle | Who's That Pokémon Day #${dayNumber}` },

@@ -1,14 +1,11 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import DailyGame from "@/components/game/classic/DailyGame";
+import { parseDayParam } from "@/lib/searchSchemas";
 
 export const Route = createFileRoute("/_modes/classic/$day")({
-  beforeLoad: ({ params }) => {
-    const dayNumber = Number(params.day);
-    if (!/^\d+$/.test(params.day) || dayNumber < 1) {
-      throw notFound();
-    }
-    return { dayNumber };
-  },
+  beforeLoad: ({ params }) => ({
+    dayNumber: parseDayParam(params.day),
+  }),
   head: ({ params }) => {
     const dayNumber = Number(params.day);
     const description = "Complete past daily Pokédexle Classic puzzles";
