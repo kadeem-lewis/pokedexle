@@ -1,9 +1,4 @@
 import { defineConfig } from "prisma/config";
-import "./envConfig";
-
-const databaseUrl = process.env.DATABASE_URL?.startsWith("file:")
-  ? process.env.DATABASE_URL
-  : "file:./prisma/dev.db";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -11,6 +6,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: databaseUrl,
+    url: "file:./prisma/dev.db", // placeholder value since d1 config is handled by wrangler
   },
 });
