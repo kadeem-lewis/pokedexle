@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useGameState } from "@/hooks/useGameState";
-import { attemptsAtom, guessedItemsAtom } from "@/atoms/GameAtoms";
+import { attemptsAtom, guessedItemsAtom, settingsAtom } from "@/atoms/GameAtoms";
 import { useAtomValue } from "jotai";
 import StatsRange from "./StatsRange";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { getPokemon } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
+import { formatHeight, formatWeight } from "@/utils/Conversions";
 import { useGameMode } from "@/hooks/useGameMode";
 import { DEFAULT_ATTEMPTS } from "@/constants";
 
@@ -42,6 +42,7 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
   const correctAnswer = getPokemon(correctAnswerId);
   const attemptsByMode = useAtomValue(attemptsAtom);
   const guessedItemsByMode = useAtomValue(guessedItemsAtom);
+  const { measurementSystem } = useAtomValue(settingsAtom);
   const attempts = mode ? attemptsByMode[mode] : DEFAULT_ATTEMPTS;
   const guessedIds = mode ? guessedItemsByMode[mode] : [];
   const { isGameOver } = useGameState();
@@ -146,11 +147,11 @@ export default function ImagePanel({ correctAnswerId }: ImagePanelProps) {
             </div>
             <div className="space-x-2">
               <span>HT:</span>
-              <span>{decimeterToImperial(correctAnswer.height)}</span>
+              <span>{formatHeight(correctAnswer.height, measurementSystem)}</span>
             </div>
             <div className="space-x-2">
               <span>WT:</span>
-              <span>{hectogramToImperial(correctAnswer.weight)}</span>
+              <span>{formatWeight(correctAnswer.weight, measurementSystem)}</span>
             </div>
           </div>
         </div>

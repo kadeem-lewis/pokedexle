@@ -8,6 +8,7 @@ import { isUnlimitedMode } from "@/hooks/useGameMode";
 import { recordDailyGuess } from "@/db/dailyService";
 import { classicDailyAtom, whosthatpokemonDailyAtom } from "./DailyAtoms";
 import { recordStreakCompletionAtom } from "./StatsAtoms";
+import type { MeasurementSystem } from "@/utils/Conversions";
 
 export const POKEMON_COLORS = [
   "black",
@@ -174,5 +175,13 @@ export const addGuessedItemAtom = atom(
   },
 );
 addGuessedItemAtom.debugLabel = "addGuessedItemAtom";
+
+type Settings = {
+  measurementSystem: MeasurementSystem;
+};
+
+export const settingsAtom = atomWithStorage<Settings>("settings", {
+  measurementSystem: "metric",
+});
 
 //TODO: Localstorage stat to track if it's the first time the user is playing the game

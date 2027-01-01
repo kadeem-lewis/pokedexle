@@ -1,16 +1,19 @@
 import { TYPES } from "@/components/game/PokemonTypes";
 import { TypeBadge } from "./TypeBadge";
 import type { Pokemon } from "@/atoms/GameAtoms";
-import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
+import { formatHeight, formatWeight } from "@/utils/Conversions";
+import { useAtomValue } from "jotai";
+import { settingsAtom } from "@/atoms/GameAtoms";
 
 type PokemonCard = {
   pokemon: Pokemon;
 };
 
 export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
+  const settings = useAtomValue(settingsAtom);
+  const { measurementSystem } = settings;
   return (
     <div className="block min-h-24 w-full py-1">
-      {/*TODO:Change to a non pixelated font to improve readability or remove the text-border if it has any */}
       <div className="flex h-full items-center gap-4">
         <img
           src={pokemon.sprite}
@@ -43,11 +46,11 @@ export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
           <div className="space-x-4 text-sm">
             <span className="space-x-1">
               <span className="font-semibold">HT:</span>
-              <span>{decimeterToImperial(pokemon.height)}</span>
+              <span>{formatHeight(pokemon.height, measurementSystem)}</span>
             </span>
             <span className="space-x-1">
               <span className="font-semibold">WT:</span>
-              <span className="lowercase">{hectogramToImperial(pokemon.weight)}</span>
+              <span className="lowercase">{formatWeight(pokemon.weight, measurementSystem)}</span>
             </span>
           </div>
         </div>
