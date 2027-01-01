@@ -1,6 +1,5 @@
 import { tv, type VariantProps } from "tailwind-variants";
 import type { ComponentProps } from "react";
-//proposed reusable component that would be responsible for showing the titles in the FeedbackRow?
 
 const incorrectBg = "bg-red-700";
 
@@ -16,7 +15,6 @@ const tile = tv(
         higher: [incorrectBg, "arrow-up"],
         lower: [incorrectBg, "arrow-down"],
       },
-      difference: {},
     },
   },
   { twMerge: false },
@@ -26,11 +24,9 @@ interface TileProps extends ComponentProps<"div">, VariantProps<typeof tile> {
   className?: string;
 }
 
-//TODO: Tailwind variant will probably allow me to have this as one component. I need to make the two divs different slots
-//TODO: I also need to use react-aria to make this focusable or at least the image ones.
-export function Tile({ className, status, difference, children, ...props }: TileProps) {
+export function Tile({ className, status, children, ...props }: TileProps) {
   return (
-    <div className={tile({ status, difference, className })} {...props}>
+    <div className={tile({ status, className })} {...props}>
       <div className="flex h-full items-center justify-center text-center">{children}</div>
     </div>
   );
