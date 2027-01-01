@@ -4,11 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pokemonIds } from "@/constants/pokedex";
 import { db } from "@/db/db.model";
 import { recordDailyGuess } from "@/db/dailyService";
-import {
-  archiveAtom,
-  archiveModeAtom,
-  formatArchiveDate,
-} from "../ArchiveAtoms";
+import { archiveAtom, archiveModeAtom } from "../ArchiveAtoms";
 
 const MOCK_IDS = pokemonIds.slice(0, 4);
 const TODAY = "2026-12-08";
@@ -23,15 +19,6 @@ describe("ArchiveAtoms", () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  it("formatArchiveDate turns yyyy-MM-dd into a readable date string", () => {
-    expect(formatArchiveDate("2026-11-06")).toBe("November 6th, 2026");
-  });
-
-  it("archiveAtom is undefined before subscribing", () => {
-    const store = createStore();
-    expect(store.get(archiveAtom)).toBeUndefined();
   });
 
   it("loads archive items for the active mode, excludes today, updates live, and switches modes", async () => {

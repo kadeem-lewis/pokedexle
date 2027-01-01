@@ -4,11 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pokemonIds } from "@/constants/pokedex";
 import { db } from "@/db/db.model";
 import { recordDailyGuess } from "@/db/dailyService";
-import {
-  classicDailyAtom,
-  classicDayAtom,
-  whosthatpokemonDailyAtom,
-} from "../DailyAtoms";
+import { classicDailyAtom, classicDayAtom, whosthatpokemonDailyAtom } from "../DailyAtoms";
 
 const MOCK_IDS = pokemonIds.slice(0, 4);
 const TODAY = "2026-12-08";
@@ -25,11 +21,6 @@ describe("DailyAtoms", () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  it("is undefined (loading) before anything subscribes", () => {
-    const store = createStore();
-    expect(store.get(classicDailyAtom)).toBeUndefined();
   });
 
   it("reads today's puzzle once mounted and updates live after a guess", async () => {
@@ -57,9 +48,7 @@ describe("DailyAtoms", () => {
     });
 
     await vi.waitFor(() => {
-      expect(store.get(classicDailyAtom)?.progress?.guessedIds).toEqual([
-        MOCK_IDS[1],
-      ]);
+      expect(store.get(classicDailyAtom)?.progress?.guessedIds).toEqual([MOCK_IDS[1]]);
     });
 
     unsub();

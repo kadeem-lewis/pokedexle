@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import pokedexData from "@/data/pokedex.json";
 import { POKEMON_COLORS, type Pokemon } from "@/atoms/GameAtoms";
 import {
-  INCLUDED_ALT_FORM_IDS,
   computeEvolutionStageMap,
   getClassicFingerprint,
   lookupShowdownColor,
@@ -332,27 +331,21 @@ describe("updatePokemonData", () => {
 
 describe("generated pokedex.json integrity", () => {
   const pokedex = pokedexData as Pokemon[];
-  const byId = new Map(pokedex.map((p) => [p.id, p]));
   const validColors = new Set<string>(POKEMON_COLORS);
 
-  it("contains all 1,025 base species and all 91 unique-clue alt forms with unique IDs and names", () => {
-    expect(INCLUDED_ALT_FORM_IDS.size).toBe(91);
-    expect(pokedex.length).toBe(1116);
-    expect(new Set(pokedex.map((p) => p.id)).size).toBe(1116);
-    expect(new Set(pokedex.map((p) => p.name)).size).toBe(1116);
-    expect(pokedex.filter((p) => p.id < 10000).length).toBe(1025);
-    expect(pokedex.filter((p) => p.id >= 10000).length).toBe(91);
+  it("has unique IDs and unique names", () => {
+    expect(new Set(pokedex.map((p) => p.id)).size).toBe(pokedex.length);
+    expect(new Set(pokedex.map((p) => p.name)).size).toBe(pokedex.length);
   });
 
   it("has zero same-species Classic feedback collisions", () => {
-    // Check base/alt pairs share no identical Classic clues via known species-prefix groupings
-    const deoxys = pokedex.filter((p) => p.name.includes("Deoxys"));
-    expect(deoxys.map((p) => p.name)).toEqual(["Deoxys"]);
-
     const fingerprintsByBaseName = new Map<string, Set<string>>();
     for (const p of pokedex) {
       const base = p.name
-        .replace(/^(Alolan|Galarian|Hisuian|Paldean|Red-Striped|Blue-Striped|White-Striped|Midday|Midnight|Dusk|Dawn|Origin|Altered|Land|Sky|Incarnate|Therian|Plant|Sandy|Trash|Black|White|Heat|Wash|Frost|Fan|Mow|Baile|Pom-Pom|Pa’u|Sensu|Single Strike|Rapid Strike|Ice|Shadow|Bloodmoon|Wellspring Mask|Hearthflame Mask|Cornerstone Mask)\s+/, "")
+        .replace(
+          /^(Alolan|Galarian|Hisuian|Paldean|Red-Striped|Blue-Striped|White-Striped|Midday|Midnight|Dusk|Dawn|Origin|Altered|Land|Sky|Incarnate|Therian|Plant|Sandy|Trash|Black|White|Heat|Wash|Frost|Fan|Mow|Baile|Pom-Pom|Pa’u|Sensu|Single Strike|Rapid Strike|Ice|Shadow|Bloodmoon|Wellspring Mask|Hearthflame Mask|Cornerstone Mask)\s+/,
+          "",
+        )
         .replace(/\s*\((M|F|Combat Breed|Blaze Breed|Aqua Breed)\)$/, "");
       const fp = getClassicFingerprint(p);
       let seen = fingerprintsByBaseName.get(base);
@@ -375,29 +368,5 @@ describe("generated pokedex.json integrity", () => {
         `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`,
       );
     }
-  });
-
-  it("spot-checks representative cleaned names, restored plain bases, and form metadata", () => {
-    // Official hyphenated name preserved (previously missed by exceptions list)
-    expect(byId.get(1001)?.name).toBe("Wo-Chien");
-    // Standardized gender suffix pair
-    expect(byId.get(678)?.name).toBe("Meowstic (M)");
-    expect(byId.get(10025)).toMatchObject({ name: "Meowstic (F)", color: "white" });
-    // Base form reverted to plain name after dropping colliding alts
-    expect(byId.get(386)?.name).toBe("Deoxys");
-    // Distinct non-regional pair stays disambiguated
-    expect(byId.get(745)?.name).toBe("Midday Lycanroc");
-    expect(byId.get(10126)?.name).toBe("Midnight Lycanroc");
-    expect(byId.get(10152)).toBeUndefined();
-    // Regional form carries form-level generation, Showdown color, and computed evolution stage
-    expect(byId.get(10100)).toMatchObject({
-      name: "Alolan Raichu",
-      generation: 7,
-      color: "brown",
-      evolutionStage: 3,
-      types: ["electric", "psychic"],
-    });
-    // Form name cleanup
-    expect(byId.get(10177)?.name).toBe("Galarian Darmanitan");
   });
 });

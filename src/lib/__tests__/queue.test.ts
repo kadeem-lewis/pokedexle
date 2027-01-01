@@ -21,10 +21,13 @@ describe("createNewQueue", () => {
   });
 
   it("never places lastUsedId first when length > 1", () => {
-    const sourceIds = [1, 2];
-    for (let i = 0; i < 30; i++) {
-      const queue = createNewQueue(sourceIds, 1);
+    const randomSpy = vi.spyOn(Math, "random").mockReturnValue(0);
+    try {
+      // With Math.random() === 0, Fisher-Yates shifts index 0 to the end, so start with lastUsedId at index 1.
+      const queue = createNewQueue([2, 1], 1);
       expect(queue[0]?.id).not.toBe(1);
+    } finally {
+      randomSpy.mockRestore();
     }
   });
 });

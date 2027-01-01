@@ -194,7 +194,7 @@ describe("dailyService", () => {
     expect(await fetchDailyForMode("classic", "2026-12-08")).toBeNull();
   });
 
-  it("initializes progress on first guess, tracks attempts, and prevents post-game-over writes", async () => {
+  it("initializes progress on first guess and decrements attempts", async () => {
     await db.dailies.put({
       day: 2,
       date: "2026-12-08",
@@ -225,8 +225,23 @@ describe("dailyService", () => {
       state: GameStatus.ACTIVE,
       countsTowardDailyStats: true,
     });
+  });
 
-    // Duplicate guess is ignored
+  it("ignores duplicate guesses without changing attempts", async () => {
+    await db.dailies.put({
+      day: 2,
+      date: "2026-12-08",
+      mode: "classic",
+      pokemonId: MOCK_IDS[0],
+    });
+
+    await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-08",
+      guessedId: MOCK_IDS[1],
+      currentDate: "2026-12-08",
+    });
+
     const duplicateResult = await recordDailyGuess({
       mode: "classic",
       date: "2026-12-08",
@@ -234,11 +249,27 @@ describe("dailyService", () => {
       currentDate: "2026-12-08",
     });
     expect(duplicateResult).toEqual({ recorded: false, completedNow: false });
-    expect((await fetchDailyForMode("classic", "2026-12-08"))?.progress?.guessedIds).toEqual([
-      MOCK_IDS[1],
-    ]);
+    expect((await fetchDailyForMode("classic", "2026-12-08"))?.progress).toMatchObject({
+      guessedIds: [MOCK_IDS[1]],
+      attempts: DEFAULT_ATTEMPTS - 1,
+    });
+  });
 
-    // Winning guess keeps attempts from decrementing further and marks WON
+  it("marks state as WON, decrements attempts, and ignores subsequent guesses", async () => {
+    await db.dailies.put({
+      day: 2,
+      date: "2026-12-08",
+      mode: "classic",
+      pokemonId: MOCK_IDS[0],
+    });
+
+    await recordDailyGuess({
+      mode: "classic",
+      date: "2026-12-08",
+      guessedId: MOCK_IDS[1],
+      currentDate: "2026-12-08",
+    });
+
     const winResult = await recordDailyGuess({
       mode: "classic",
       date: "2026-12-08",
@@ -253,12 +284,11 @@ describe("dailyService", () => {
     const afterWin = (await fetchDailyForMode("classic", "2026-12-08"))?.progress;
     expect(afterWin).toMatchObject({
       guessedIds: [MOCK_IDS[1], MOCK_IDS[0]],
-      attempts: DEFAULT_ATTEMPTS - 1,
+      attempts: DEFAULT_ATTEMPTS - 2,
       state: GameStatus.WON,
     });
     expect(afterWin?.completedAt).toEqual(expect.any(String));
 
-    // Subsequent guesses after WON are ignored
     const postWinResult = await recordDailyGuess({
       mode: "classic",
       date: "2026-12-08",

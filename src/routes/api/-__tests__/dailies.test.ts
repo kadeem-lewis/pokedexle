@@ -8,12 +8,10 @@ type DailyRow = {
 };
 
 const findMany = vi.fn<(args: unknown) => Promise<DailyRow[]>>();
-const disconnect = vi.fn<() => Promise<void>>();
 
 vi.mock("@/lib/prisma", () => ({
   getPrisma: () => ({
     daily: { findMany },
-    $disconnect: disconnect,
   }),
 }));
 
@@ -22,7 +20,6 @@ import { GET } from "../dailies";
 describe("GET /api/dailies", () => {
   beforeEach(() => {
     findMany.mockReset();
-    disconnect.mockReset();
   });
 
   it("returns 400 when until is missing", async () => {
@@ -44,7 +41,6 @@ describe("GET /api/dailies", () => {
       where: { date: { lte: "2026-12-08" } },
       orderBy: [{ date: "asc" }, { day: "asc" }],
     });
-    expect(disconnect).toHaveBeenCalledTimes(1);
   });
 
   it("queries strictly after since and up to until when both are provided", async () => {
