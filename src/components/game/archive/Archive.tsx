@@ -71,8 +71,7 @@ export default function Archive() {
 
   const uncompletedItems = (archive ?? []).filter((item) => !item.completed);
 
-  const isLoading =
-    archive === undefined || (archive.length > 0 && archive[0].mode !== mode);
+  const isLoading = archive === undefined || (archive.length > 0 && archive[0].mode !== mode);
 
   const navigateToDay = (day: number) => {
     if (mode === "classic") {
@@ -87,16 +86,13 @@ export default function Archive() {
 
   const handlePlayRandom = () => {
     if (uncompletedItems.length === 0) return;
-    const randomItem =
-      uncompletedItems[Math.floor(Math.random() * uncompletedItems.length)];
+    const randomItem = uncompletedItems[Math.floor(Math.random() * uncompletedItems.length)];
     navigateToDay(randomItem.day);
   };
 
   return (
     <section className="flex h-full flex-col gap-4">
-      <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">
-        Archive
-      </h2>
+      <h2 className="font-pokemon-ds text-3xl tracking-wide uppercase">Archive</h2>
 
       <Tabs
         value={urlMode}
@@ -162,10 +158,7 @@ export default function Archive() {
               });
             }}
           >
-            <SelectTrigger
-              aria-label="Sort archive"
-              className="w-28 bg-panel capitalize"
-            >
+            <SelectTrigger aria-label="Sort archive" className="w-28 bg-panel capitalize">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">
@@ -215,15 +208,11 @@ export default function Archive() {
                           }
                         }}
                       >
-                        <TableCell className="font-medium">
-                          Pokédexle #{item.day}
-                        </TableCell>
+                        <TableCell className="font-medium">Pokédexle #{item.day}</TableCell>
                         <TableCell>{item.formattedDate}</TableCell>
                         <TableCell className="text-center">
                           <CheckIcon
-                            aria-label={
-                              item.completed ? "Completed" : "Not completed"
-                            }
+                            aria-label={item.completed ? "Completed" : "Not completed"}
                             className={
                               item.completed
                                 ? "mx-auto size-5 text-green-500"

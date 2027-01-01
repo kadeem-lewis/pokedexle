@@ -3,13 +3,7 @@ import { z } from "zod";
 import { DailyMode } from "@/generated/prisma/enums";
 
 export const SORT_LABELS = ["newest", "oldest"] as const;
-export const DIALOG_TITLES = [
-  "rules",
-  "about",
-  "stats",
-  "support",
-  "settings",
-] as const;
+export const DIALOG_TITLES = ["rules", "about", "stats", "support", "settings"] as const;
 
 export const dialogTitleSchema = z.enum(DIALOG_TITLES);
 

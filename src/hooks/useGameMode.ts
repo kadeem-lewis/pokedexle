@@ -30,9 +30,7 @@ export function isDailyMode(mode: string | null): mode is DailyMode {
   return mode !== null && DAILY_MODES.includes(mode as DailyMode);
 }
 
-export function isUnlimitedMode(
-  mode: string | null,
-): mode is Exclude<GameMode, DailyMode> {
+export function isUnlimitedMode(mode: string | null): mode is Exclude<GameMode, DailyMode> {
   return mode === "classicUnlimited" || mode === "whosthatpokemonUnlimited";
 }
 
@@ -88,9 +86,7 @@ const EMPTY_GAME_MODE_INFO: GameModeInfo = {
  * Resolves a committed TanStack Router route ID under `/_modes` to its `GameMode`.
  * Returns `null` for non-mode routes (e.g. during teardown when leaving `/_modes`).
  */
-export function getGameModeForRouteId(
-  routeId: string | undefined,
-): GameMode | null {
+export function getGameModeForRouteId(routeId: string | undefined): GameMode | null {
   if (routeId && Object.hasOwn(ROUTE_GAME_MODES, routeId)) {
     return ROUTE_GAME_MODES[routeId as ModeRouteId];
   }
