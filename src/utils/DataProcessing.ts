@@ -55,36 +55,102 @@ const REGIONAL_FORM_PATTERN = /-(alola|galar|hisui|paldea)(-|$)/;
  */
 export const INCLUDED_ALT_FORM_IDS: ReadonlySet<number> = new Set([
   // Alola (18)
-  10091, 10092, 10100, 10101, 10102, 10103, 10104, 10105, 10106, 10107, 10108, 10109, 10110, 10111,
-  10112, 10113, 10114, 10115,
+  10091,
+  10092,
+  10100,
+  10101,
+  10102,
+  10103,
+  10104,
+  10105,
+  10106,
+  10107,
+  10108,
+  10109,
+  10110,
+  10111,
+  10112,
+  10113,
+  10114,
+  10115,
   // Galar (19) - excludes 10178 Zen Galarian Darmanitan (battle-only)
-  10161, 10162, 10163, 10164, 10165, 10166, 10167, 10168, 10169, 10170, 10171, 10172, 10173, 10174,
-  10175, 10176, 10177, 10179, 10180,
+  10161,
+  10162,
+  10163,
+  10164,
+  10165,
+  10166,
+  10167,
+  10168,
+  10169,
+  10170,
+  10171,
+  10172,
+  10173,
+  10174,
+  10175,
+  10176,
+  10177,
+  10179,
+  10180,
   // Hisui (16)
-  10229, 10230, 10231, 10232, 10233, 10234, 10235, 10236, 10237, 10238, 10239, 10240, 10241, 10242,
-  10243, 10244,
+  10229,
+  10230,
+  10231,
+  10232,
+  10233,
+  10234,
+  10235,
+  10236,
+  10237,
+  10238,
+  10239,
+  10240,
+  10241,
+  10242,
+  10243,
+  10244,
   // Paldea (4)
-  10250, 10251, 10252, 10253,
+  10250,
+  10251,
+  10252,
+  10253,
   // Core gameplay alternate forms (31)
-  10004, 10005, // Wormadam Sandy / Trash
+  10004,
+  10005, // Wormadam Sandy / Trash
   10006, // Shaymin Sky
   10007, // Giratina Origin
-  10008, 10009, 10010, 10011, 10012, // Rotom Heat / Wash / Frost / Fan / Mow
-  10019, 10020, 10021, // Therian Tornadus / Thundurus / Landorus
-  10022, 10023, // Kyurem Black / White
+  10008,
+  10009,
+  10010,
+  10011,
+  10012, // Rotom Heat / Wash / Frost / Fan / Mow
+  10019,
+  10020,
+  10021, // Therian Tornadus / Thundurus / Landorus
+  10022,
+  10023, // Kyurem Black / White
   10086, // Hoopa Unbound
-  10123, 10124, 10125, // Oricorio Pom-Pom / Pa'u / Sensu
+  10123,
+  10124,
+  10125, // Oricorio Pom-Pom / Pa'u / Sensu
   10126, // Lycanroc Midnight
-  10155, 10156, // Necrozma Dusk / Dawn
+  10155,
+  10156, // Necrozma Dusk / Dawn
   10181, // Zygarde 10%
   10191, // Urshifu Rapid Strike
-  10193, 10194, // Calyrex Ice / Shadow
-  10245, 10246, // Dialga / Palkia Origin
+  10193,
+  10194, // Calyrex Ice / Shadow
+  10245,
+  10246, // Dialga / Palkia Origin
   10272, // Ursaluna Bloodmoon
-  10273, 10274, 10275, // Ogerpon Wellspring / Hearthflame / Cornerstone
+  10273,
+  10274,
+  10275, // Ogerpon Wellspring / Hearthflame / Cornerstone
   // Borderline forms with distinct Classic clues (3)
   10247, // Basculin White-Striped (Gen 8)
-  10025, 10254, // Meowstic (F) (white) / Oinkologne (F) (brown)
+  10025,
+  10254, // Meowstic (F) (white) / Oinkologne (F) (brown)
 ]);
 
 const SHOWDOWN_SLUG_ALIASES: Readonly<Record<string, string>> = {
@@ -253,8 +319,14 @@ export function updatePokemonData(
     const speciesColor = pokemon.pokemonspecy.pokemoncolor?.name?.toLowerCase();
     const showdownColor =
       pokemon.id >= 10000 ? lookupShowdownColor(pokemon.name, showdownPokedex) : undefined;
-    const color: PokemonColor =
-      showdownColor ?? (isPokemonColor(speciesColor) ? speciesColor : "gray");
+    let color: PokemonColor;
+    if (showdownColor) {
+      color = showdownColor;
+    } else if (isPokemonColor(speciesColor)) {
+      color = speciesColor;
+    } else {
+      throw new Error(`Invalid or missing species color for ${pokemon.id} (${pokemon.name})`);
+    }
 
     const evolutionStage = evolutionStageMap.get(pokemon.pokemon_species_id) ?? 1;
     const sprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
