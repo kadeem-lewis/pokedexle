@@ -64,6 +64,23 @@ function getLastQueueItem(queue: readonly QueueItem[]): QueueItem | undefined {
   );
 }
 
+function rollOverQueue(
+  existingQueue: DailyQueue,
+  usedItems: readonly QueueItem[],
+  sourceIds: readonly number[],
+): { queue: DailyQueue; changed: true } {
+  const lastUsed = getLastQueueItem(usedItems);
+  const nextCycleItems = createNewQueue(sourceIds, lastUsed?.id);
+  return {
+    queue: {
+      length: nextCycleItems.length,
+      cycleNumber: existingQueue.cycleNumber + 1,
+      queue: nextCycleItems,
+    },
+    changed: true,
+  };
+}
+
 /**
  * Reconcile an existing queue against the current dataset: incorporates any
  * newly added Pokémon into the unused pool and reshuffles only unused entries,
@@ -93,16 +110,7 @@ export function reconcileExistingQueue(
     const upcomingPool = [...validUpcoming, ...newItems];
 
     if (upcomingPool.length === 0) {
-      const lastUsed = getLastQueueItem(usedItems);
-      const nextCycleItems = createNewQueue(sourceIds, lastUsed?.id);
-      return {
-        queue: {
-          length: nextCycleItems.length,
-          cycleNumber: existingQueue.cycleNumber + 1,
-          queue: nextCycleItems,
-        },
-        changed: true,
-      };
+      return rollOverQueue(existingQueue, usedItems, sourceIds);
     }
 
     const shuffledUpcoming = shuffle(upcomingPool);
@@ -119,16 +127,7 @@ export function reconcileExistingQueue(
   }
 
   if (existingQueue.queue.every((item) => item.used)) {
-    const lastUsed = getLastQueueItem(existingQueue.queue);
-    const nextCycleItems = createNewQueue(sourceIds, lastUsed?.id);
-    return {
-      queue: {
-        length: nextCycleItems.length,
-        cycleNumber: existingQueue.cycleNumber + 1,
-        queue: nextCycleItems,
-      },
-      changed: true,
-    };
+    return rollOverQueue(existingQueue, existingQueue.queue, sourceIds);
   }
 
   return { queue: existingQueue, changed: false };
