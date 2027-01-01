@@ -278,8 +278,6 @@
     0 2px 0 currentColor;
 }
 
-/* I need to have colors for red, red arrow, red hover, red arrow hover and save for the greens */
-
 @layer base {
   body {
     @apply text-fg;

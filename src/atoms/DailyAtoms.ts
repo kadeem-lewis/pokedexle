@@ -11,7 +11,7 @@ export const todayAtom = atom<string | null>(null);
 todayAtom.onMount = (setToday) => setToday(getLocalDateString());
 todayAtom.debugLabel = "todayAtom";
 
-// null = today's puzzle; a number = archive puzzle (e.g. /classic/51). Set by archive routes later.
+// null = today's puzzle; a number = archive puzzle (e.g. /classic/51).
 export const classicDayAtom = atom<number | null>(null);
 classicDayAtom.debugLabel = "classicDayAtom";
 

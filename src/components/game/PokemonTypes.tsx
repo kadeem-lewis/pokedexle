@@ -37,8 +37,6 @@ export default function PokemonTypes() {
   const pokemonToGuess = pokemonToGuessId !== null ? getPokemon(pokemonToGuessId) : null;
   const solutionTypes = new Set<PokemonType>(pokemonToGuess?.types);
   const guessedTypes = new Set<PokemonType>(guessedIds.flatMap((id) => getPokemon(id).types));
-  //if the type isnt in the correct answer but it was guess disable it
-  //if the type is in the guessed items array and in the correct answer then highlight it
 
   const getTypeEffect = (type: PokemonType): "highlighted" | "disabled" | "default" => {
     if (!guessedTypes.has(type)) return "default";

@@ -129,11 +129,10 @@ export const initUnlimitedGameAtom = atom(
 );
 initUnlimitedGameAtom.debugLabel = "initUnlimitedGameAtom";
 
-//derived writable atom that is attempting to reset all values back to their defaults
+// Starts a new random unlimited game.
 export const newGameAtom = atom(null, (_get, set, mode: GameMode) => {
   if (!isUnlimitedMode(mode)) return;
 
-  // Create a new Pokemon to guess.
   const newPokemonToGuess = pokemonIds[Math.floor(Math.random() * pokemonIds.length)];
 
   set(unlimitedAtomsByMode[mode], {
@@ -157,7 +156,7 @@ export const addGuessedItemAtom = atom(
     }
 
     // Daily: write to Dexie; the daily atom re-emits via liveQuery, so no `set` is needed.
-    // Using the shown puzzle's date means archive days will work here unchanged.
+    // Using the shown puzzle's date covers both daily and archive puzzles.
     const puzzle = get(dailyAtomsByMode[mode])?.puzzle;
     if (!puzzle) return;
     try {
