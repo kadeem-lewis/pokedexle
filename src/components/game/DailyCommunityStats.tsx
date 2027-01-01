@@ -7,7 +7,7 @@ import { dailyQueryOptions } from "@/utils/dailyStats.functions";
 export default function DailyCommunityStats({ day, mode }: { day: number; mode: DailyMode }) {
   const { data: stats, isPending } = useQuery(dailyQueryOptions({ mode, day }));
 
-  if (!stats && isPending) {
+  if (isPending) {
     return <Skeleton className="mt-2 h-8 w-full rounded-lg" aria-label="Loading community stats" />;
   }
 

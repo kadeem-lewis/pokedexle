@@ -59,7 +59,7 @@ function DailyGuessDistributionChart({
 export default function DailyGuessDistribution({ day, mode }: { day: number; mode: DailyMode }) {
   const { data: stats, isPending } = useQuery(dailyQueryOptions({ mode, day }));
 
-  if (!stats && isPending) {
+  if (isPending) {
     return (
       <Skeleton
         className="my-4 h-72 w-full max-w-sm rounded-lg"
