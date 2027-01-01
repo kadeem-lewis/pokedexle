@@ -16,7 +16,7 @@ import {
 import { DIALOG_TITLES } from "@/lib/searchSchemas";
 import AboutContent from "./content/AboutContent";
 import HowToPlayContent from "./content/HowToPlayContent";
-import SettingsContent from "./content/SettingsContent";
+import Settings from "@/components/game/Settings";
 import StatsContent from "./content/StatsContent";
 import SupportContent from "./content/SupportContent";
 import { useGameMode } from "@/hooks/useGameMode";
@@ -53,7 +53,7 @@ const DIALOG_ITEMS = [
   {
     title: "settings",
     icon: <SettingsCog className="mx-auto size-6 transition-transform hover:-rotate-45" />,
-    content: <SettingsContent />,
+    content: <Settings />,
   },
 ] as const;
 

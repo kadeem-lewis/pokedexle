@@ -11,7 +11,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/RadioGroup";
 import { useAtom } from "jotai";
 import { settingsAtom } from "@/atoms/GameAtoms";
 
-export default function SettingsContent() {
+export default function Settings() {
   const [settings, setSettings] = useAtom(settingsAtom);
   return (
     <div>
