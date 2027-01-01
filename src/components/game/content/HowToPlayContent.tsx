@@ -1,9 +1,13 @@
 import { Tile } from "@/components/ui/Tile";
 import { HEADINGS, DEFAULT_ATTEMPTS } from "@/constants";
 import { pokedex } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
+import { formatHeight, formatWeight } from "@/utils/Conversions";
+import { useAtomValue } from "jotai";
+import { settingsAtom } from "@/atoms/GameAtoms";
 
 export default function HowToPlayContent() {
+  const { measurementSystem } = useAtomValue(settingsAtom);
+
   return (
     <div className="space-y-2 text-2xl">
       <p>Guess the pokemon in {DEFAULT_ATTEMPTS} tries</p>
@@ -48,8 +52,8 @@ export default function HowToPlayContent() {
           <Tile status="incorrect">{pokedex[0].types[1]}</Tile>
           <Tile status="incorrect">{pokedex[0].color}</Tile>
           <Tile status="correct">Stage {pokedex[0].evolutionStage}</Tile>
-          <Tile status="lower">{decimeterToImperial(pokedex[0].height)}</Tile>
-          <Tile status="lower">{hectogramToImperial(pokedex[0].weight)}</Tile>
+          <Tile status="lower">{formatHeight(pokedex[0].height, measurementSystem)}</Tile>
+          <Tile status="lower">{formatWeight(pokedex[0].weight, measurementSystem)}</Tile>
           <Tile status="correct">
             <img
               src={pokedex[51].sprite}
@@ -65,8 +69,8 @@ export default function HowToPlayContent() {
           <Tile status="correct">{pokedex[51].types[1]}</Tile>
           <Tile status="correct">{pokedex[51].color}</Tile>
           <Tile status="correct">Stage {pokedex[51].evolutionStage}</Tile>
-          <Tile status="correct">{decimeterToImperial(pokedex[51].height)}</Tile>
-          <Tile status="correct">{hectogramToImperial(pokedex[51].weight)}</Tile>
+          <Tile status="correct">{formatHeight(pokedex[51].height, measurementSystem)}</Tile>
+          <Tile status="correct">{formatWeight(pokedex[51].weight, measurementSystem)}</Tile>
         </section>
       </div>
     </div>

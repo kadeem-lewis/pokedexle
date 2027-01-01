@@ -1,6 +1,9 @@
 "use client";
+import { useAtomValue } from "jotai";
+import { settingsAtom } from "@/atoms/GameAtoms";
 import { getPokemon } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
+import { formatHeight, formatWeight } from "@/utils/Conversions";
+import type { MeasurementSystem } from "@/utils/Conversions";
 
 type StatRange = {
   min: number;
@@ -36,7 +39,8 @@ export function computeStatRange(guessedValues: number[], targetValue: number): 
  */
 export function formatStatRange(
   range: StatRange,
-  formatValue: (value: number) => string = String,
+  formatValue: (value: number, measurementSystem?: MeasurementSystem) => string = String,
+  measurementSystem?: MeasurementSystem,
 ): string {
   const { min, max } = range;
 
@@ -44,15 +48,15 @@ export function formatStatRange(
     return "???";
   }
   if (min === -Infinity) {
-    return `??? - ${formatValue(max)}`;
+    return `??? - ${formatValue(max, measurementSystem)}`;
   }
   if (max === Infinity) {
-    return `${formatValue(min)} - ???`;
+    return `${formatValue(min, measurementSystem)} - ???`;
   }
   if (min === max) {
-    return formatValue(min);
+    return formatValue(min, measurementSystem);
   }
-  return `${formatValue(min)} - ${formatValue(max)}`;
+  return `${formatValue(min, measurementSystem)} - ${formatValue(max, measurementSystem)}`;
 }
 
 export default function StatsRange({
@@ -78,6 +82,8 @@ export default function StatsRange({
     correctAnswer.weight,
   );
 
+  const { measurementSystem } = useAtomValue(settingsAtom);
+
   return (
     <div className="my-4 flex flex-wrap justify-between gap-3 text-center font-pokemon-ds text-2xl">
       <div className="grow space-x-2">
@@ -86,11 +92,11 @@ export default function StatsRange({
       </div>
       <div className="grow space-x-2">
         <span className="font-semibold">HT:</span>
-        <span>{formatStatRange(heightRange, decimeterToImperial)}</span>
+        <span>{formatStatRange(heightRange, formatHeight, measurementSystem)}</span>
       </div>
       <div className="grow space-x-2">
         <span className="font-semibold">WT:</span>
-        <span>{formatStatRange(weightRange, hectogramToImperial)}</span>
+        <span>{formatStatRange(weightRange, formatWeight, measurementSystem)}</span>
       </div>
     </div>
   );

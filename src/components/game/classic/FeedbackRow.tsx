@@ -1,9 +1,11 @@
 "use client";
 import { Tile } from "@/components/ui/Tile";
 import { getPokemon } from "@/constants/pokedex";
-import { decimeterToImperial, hectogramToImperial } from "@/utils/Conversions";
+import { formatHeight, formatWeight } from "@/utils/Conversions";
+import { useAtomValue } from "jotai";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
 import { checkTypeGuess, checkGuess } from "@/utils/Guess";
+import { settingsAtom } from "@/atoms/GameAtoms";
 
 type FeedbackTileProps = {
   guessedId: number;
@@ -13,6 +15,8 @@ export default function FeedbackRow({ guessedId, correctId }: FeedbackTileProps)
   //TODO: find a way to have the pokemon images scale to the size of the container so smaller characters arent barely visible
   const guessedItem = getPokemon(guessedId);
   const correctItem = getPokemon(correctId);
+
+  const { measurementSystem } = useAtomValue(settingsAtom);
 
   return (
     <>
@@ -56,10 +60,10 @@ export default function FeedbackRow({ guessedId, correctId }: FeedbackTileProps)
         {guessedItem.evolutionStage}
       </Tile>
       <Tile status={checkGuess({ correct: correctItem.height, guessed: guessedItem.height })}>
-        {decimeterToImperial(guessedItem.height)}
+        {formatHeight(guessedItem.height, measurementSystem)}
       </Tile>
       <Tile status={checkGuess({ correct: correctItem.weight, guessed: guessedItem.weight })}>
-        {hectogramToImperial(guessedItem.weight)}
+        {formatWeight(guessedItem.weight, measurementSystem)}
       </Tile>
     </>
   );
