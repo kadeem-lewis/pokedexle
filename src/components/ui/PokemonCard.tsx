@@ -5,10 +5,6 @@ import { formatHeight, formatWeight } from "@/utils/Conversions";
 import { useAtomValue } from "jotai";
 import { settingsAtom } from "@/atoms/GameAtoms";
 
-type PokemonCard = {
-  pokemon: Pokemon;
-};
-
 export default function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
   const settings = useAtomValue(settingsAtom);
   const { measurementSystem } = settings;
