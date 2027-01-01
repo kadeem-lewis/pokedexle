@@ -4,7 +4,7 @@ import { useSearch } from "@tanstack/react-router";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useGameState } from "@/hooks/useGameState";
 import { classicUnlimitedAtom, initUnlimitedGameAtom } from "@/atoms/GameAtoms";
-import { pokemonMap } from "@/constants/pokedex";
+import { decodeChallengeId } from "@/utils/game";
 import Attempts from "@/components/game/Attempts";
 import PokemonFeedback from "./PokemonFeedback";
 import PokemonSearch from "@/components/game/PokemonSearch";
@@ -22,20 +22,7 @@ export default function UnlimitedGame() {
   });
 
   useEffect(() => {
-    let challengeId: number | null = null;
-    if (rawChallenge) {
-      try {
-        const decoded = decodeURIComponent(atob(rawChallenge));
-        const id = Number(decoded);
-        if (Number.isInteger(id) && pokemonMap.has(id)) {
-          challengeId = id;
-        }
-      } catch {
-        // Ignore malformed challenge query parameters
-      }
-    }
-
-    initUnlimitedGame("classicUnlimited", challengeId);
+    initUnlimitedGame("classicUnlimited", decodeChallengeId(rawChallenge));
   }, [rawChallenge, initUnlimitedGame]);
 
   return unlimited && unlimited.solution !== null ? (
