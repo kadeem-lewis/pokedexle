@@ -1,3 +1,7 @@
+import { DailyMode } from "@/generated/prisma/enums";
+
+export const DAILY_MODES: readonly DailyMode[] = Object.values(DailyMode);
+
 export const DEFAULT_ATTEMPTS = 8;
 export const hectogramConversion = 0.22046; //hectograms to pounds
 export const decimeterConversion = 3.937; //decimeters to inches

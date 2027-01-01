@@ -5,8 +5,6 @@ import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { getUtcTodayDateString } from "@/utils/Date";
 import { shuffle } from "./shuffle";
 
-export const DAILY_MODES: readonly DailyMode[] = Object.values(DailyMode);
-
 const queueItemSchema = z.object({
   id: z.number().int(),
   queuePosition: z.number().int(),

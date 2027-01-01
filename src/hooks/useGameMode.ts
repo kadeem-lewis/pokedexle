@@ -1,5 +1,6 @@
 import { useMatches } from "@tanstack/react-router";
-import { DailyMode } from "@/generated/prisma/enums";
+import { DAILY_MODES } from "@/constants";
+import type { DailyMode } from "@/generated/prisma/enums";
 import type { FileRoutesById } from "@/routeTree.gen";
 
 export type GameMode =
@@ -20,15 +21,13 @@ export type GameModeInfo = {
 
 type ModeRouteId = Extract<keyof FileRoutesById, `/_modes/${string}`>;
 
-export const DAILY_MODE_VALUES: readonly string[] = Object.values(DailyMode);
-
 export const DAILY_MODE_LABELS: Record<DailyMode, string> = {
   classic: "Classic",
   whosthatpokemon: "Who's That Pokémon?",
 };
 
 export function isDailyMode(mode: string | null): mode is DailyMode {
-  return mode !== null && DAILY_MODE_VALUES.includes(mode);
+  return mode !== null && DAILY_MODES.includes(mode as DailyMode);
 }
 
 export function isUnlimitedMode(

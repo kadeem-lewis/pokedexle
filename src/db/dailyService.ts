@@ -1,7 +1,7 @@
 import { Dexie } from "dexie";
 import { z } from "zod";
 import { DailyMode } from "@/generated/prisma/enums";
-import { DEFAULT_ATTEMPTS } from "@/constants";
+import { DAILY_MODES, DEFAULT_ATTEMPTS } from "@/constants";
 import { pokemonMap } from "@/constants/pokedex";
 import { getLocalDateString } from "@/utils/Date";
 import { computeModeStats, type ModeStats } from "@/lib/playerStats";
@@ -12,8 +12,6 @@ import {
   type PersistedGameStatus,
   type ProgressEntry,
 } from "./db.model";
-
-export const DAILY_MODES: readonly DailyMode[] = Object.values(DailyMode);
 
 export type SyncDailiesResult = {
   synced: boolean;
@@ -38,10 +36,6 @@ export async function syncDailies(
   currentDate: string = getLocalDateString(),
   signal?: AbortSignal,
 ): Promise<SyncDailiesResult> {
-  if (typeof indexedDB === "undefined") {
-    return { synced: false, added: 0 };
-  }
-
   const latestByMode = await Promise.all(
     DAILY_MODES.map((mode) =>
       db.dailies.where("[mode+date]").between([mode, Dexie.minKey], [mode, Dexie.maxKey]).last(),

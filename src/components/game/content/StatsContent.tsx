@@ -9,7 +9,7 @@ import { todayAtom } from "@/atoms/DailyAtoms";
 import { DEFAULT_STATS_MODE, globalStreakAtom, modeStatsAtomsByMode } from "@/atoms/StatsAtoms";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
-import { DAILY_MODES } from "@/db/dailyService";
+import { DAILY_MODES } from "@/constants";
 import { DAILY_MODE_LABELS, isDailyMode, useGameMode } from "@/hooks/useGameMode";
 import { getOrderedGuessEntries } from "@/lib/dailyStats";
 import { FREEZE_AWARD_INTERVAL_DAYS, MAX_STREAK_FREEZES } from "@/lib/playerStats";

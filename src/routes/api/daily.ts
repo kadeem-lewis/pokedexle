@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Prisma, type Daily } from "@/generated/prisma/client";
+import { DAILY_MODES } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
 import { getUtcTodayDateString, getUtcTomorrowDateString } from "@/utils/Date";
+import { isUniqueConstraintError } from "@/utils/prisma";
 import { isAuthorizedCronRequest } from "@/lib/cronAuth";
 import { getPrisma } from "@/lib/prisma";
-import { DAILY_MODES, prepareNextFromQueue, syncQueue } from "@/lib/queue";
+import { prepareNextFromQueue, syncQueue } from "@/lib/queue";
 
 export async function GET(request: Request): Promise<Response> {
   if (!isAuthorizedCronRequest(request)) {
@@ -77,7 +79,7 @@ export async function GET(request: Request): Promise<Response> {
         created.push(newDaily);
         console.log("New daily entry added:", newDaily);
       } catch (error) {
-        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        if (isUniqueConstraintError(error)) {
           console.log(`Daily entry for ${targetDate} (${mode}) already exists; skipping.`);
           continue;
         }

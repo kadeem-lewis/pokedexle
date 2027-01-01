@@ -29,7 +29,7 @@ import {
   TableRow,
 } from "@/components/ui/Table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
-import { DAILY_MODES } from "@/db/dailyService";
+import { DAILY_MODES } from "@/constants";
 import { DAILY_MODE_LABELS } from "@/hooks/useGameMode";
 import { SORT_LABELS } from "@/lib/searchSchemas";
 
