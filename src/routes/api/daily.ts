@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Prisma, type Daily } from "@/generated/prisma/client";
+import type { Prisma, Daily } from "@/generated/prisma/client";
 import { DAILY_MODES } from "@/constants";
 import { pokemonIds } from "@/constants/pokedex";
 import { getUtcTodayDateString, getUtcTomorrowDateString } from "@/utils/Date";
