@@ -1,5 +1,6 @@
 import { DailyMode } from "@/generated/prisma/enums";
 
+export const SITE_URL = "https://pokedexle.com";
 export const DAILY_MODES: readonly DailyMode[] = Object.values(DailyMode);
 
 export const DEFAULT_ATTEMPTS = 8;

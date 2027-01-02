@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "@/constants";
 
-const SITE_URL = "https://pokedexle.com";
 const ROUTES = [
   "",
   "/classic",
