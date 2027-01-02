@@ -9,7 +9,7 @@ export default function HowToPlayContent() {
   const { measurementSystem } = useAtomValue(settingsAtom);
 
   return (
-    <div className="space-y-2 text-2xl">
+    <div className="min-w-0 space-y-2 text-2xl">
       <p>Guess the pokemon in {DEFAULT_ATTEMPTS} tries</p>
       <hr />
       <p>Simply type in the name of a pokemon and it will reveal its properties</p>
