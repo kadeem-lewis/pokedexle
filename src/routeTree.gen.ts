@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ModesRouteImport } from './routes/_modes'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArchiveRouteImport } from './routes/archive'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiDailiesRouteImport } from './routes/api/dailies'
 import { Route as ApiDailyRouteImport } from './routes/api/daily'
@@ -42,11 +41,6 @@ const AboutRoute = AboutRouteImport.update({
 const ArchiveRoute = ArchiveRouteImport.update({
   id: '/archive',
   path: '/archive',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -106,7 +100,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archive': typeof ArchiveRoute
-  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
@@ -122,7 +115,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archive': typeof ArchiveRoute
-  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
@@ -140,7 +132,6 @@ export interface FileRoutesById {
   '/_modes': typeof ModesRouteWithChildren
   '/about': typeof AboutRoute
   '/archive': typeof ArchiveRoute
-  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/dailies': typeof ApiDailiesRoute
   '/api/daily': typeof ApiDailyRoute
@@ -158,7 +149,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archive'
-    | '/robots.txt'
     | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
@@ -174,7 +164,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archive'
-    | '/robots.txt'
     | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
@@ -191,7 +180,6 @@ export interface FileRouteTypes {
     | '/_modes'
     | '/about'
     | '/archive'
-    | '/robots.txt'
     | '/sitemap.xml'
     | '/api/dailies'
     | '/api/daily'
@@ -209,7 +197,6 @@ export interface RootRouteChildren {
   ModesRoute: typeof ModesRouteWithChildren
   AboutRoute: typeof AboutRoute
   ArchiveRoute: typeof ArchiveRoute
-  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiDailiesRoute: typeof ApiDailiesRoute
   ApiDailyRoute: typeof ApiDailyRoute
@@ -244,13 +231,6 @@ declare module '@tanstack/react-router' {
       path: '/archive'
       fullPath: '/archive'
       preLoaderRoute: typeof ArchiveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -351,7 +331,6 @@ const rootRouteChildren: RootRouteChildren = {
   ModesRoute: ModesRouteWithChildren,
   AboutRoute: AboutRoute,
   ArchiveRoute: ArchiveRoute,
-  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiDailiesRoute: ApiDailiesRoute,
   ApiDailyRoute: ApiDailyRoute,
