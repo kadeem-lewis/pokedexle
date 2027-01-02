@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import DailyGame from "@/components/game/whosthatpokemon/DailyGame";
 import { parseDayParam } from "@/lib/searchSchemas";
+import { seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_modes/whosthatpokemon/$day")({
   beforeLoad: ({ params }) => ({
@@ -8,24 +9,12 @@ export const Route = createFileRoute("/_modes/whosthatpokemon/$day")({
   }),
   head: ({ params }) => {
     const dayNumber = Number(params.day);
-    const description = "Complete past daily Pokédexle Who's That Pokémon puzzles";
-    return {
-      meta: [
-        { title: `Pokédexle | Who's That Pokémon Day #${dayNumber}` },
-        { name: "description", content: description },
-        {
-          property: "og:title",
-          content: `Pokédexle Who's That Pokémon — Day #${dayNumber}`,
-        },
-        { property: "og:description", content: description },
-        {
-          property: "og:url",
-          content: `https://pokedexle.com/whosthatpokemon/${dayNumber}`,
-        },
-        { property: "og:site_name", content: "Pokédexle" },
-        { name: "robots", content: "noindex, follow" },
-      ],
-    };
+    return seo({
+      title: `Pokédexle | Who's That Pokémon Day #${dayNumber}`,
+      description: "Complete past daily Pokédexle Who's That Pokémon puzzles",
+      path: `/whosthatpokemon/${dayNumber}`,
+      noIndex: true,
+    });
   },
   component: WhosThatPokemonArchive,
 });

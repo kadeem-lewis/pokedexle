@@ -1,30 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import UnlimitedGame from "@/components/game/classic/UnlimitedGame";
 import { unlimitedSearchSchema } from "@/lib/searchSchemas";
+import { seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_modes/classic/unlimited")({
   validateSearch: unlimitedSearchSchema,
-  head: () => ({
-    meta: [
-      { title: "Pokédexle | Classic Unlimited" },
-      {
-        name: "description",
-        content: "Guess the Pokémon based on hints from previous guesses",
-      },
-      { property: "og:title", content: "Pokédexle Classic Unlimited" },
-      {
-        property: "og:description",
-        content: "Guess the Pokémon based on hints from previous guesses",
-      },
-      {
-        property: "og:url",
-        content: "https://pokedexle.com/classic/unlimited",
-      },
-      { property: "og:site_name", content: "Pokédexle" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://pokedexle.com/classic/unlimited" },
-    ],
-  }),
+  head: () =>
+    seo({
+      title: "Pokédexle | Classic Unlimited",
+      description: "Guess the Pokémon based on hints from previous guesses",
+      path: "/classic/unlimited",
+    }),
   component: UnlimitedGame,
 });

@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import DailyGame from "@/components/game/whosthatpokemon/DailyGame";
+import { seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_modes/whosthatpokemon/")({
-  head: () => ({
-    meta: [
-      { title: "Pokédexle | Who's That Pokémon" },
-      {
-        name: "description",
-        content: "Guess the Pokémon based on the image",
-      },
-      { property: "og:title", content: "Pokédexle Who's That Pokémon" },
-      {
-        property: "og:description",
-        content: "Guess the Pokémon based on the image",
-      },
-      { property: "og:url", content: "https://pokedexle.com/whosthatpokemon" },
-      { property: "og:site_name", content: "Pokédexle" },
-    ],
-    links: [{ rel: "canonical", href: "https://pokedexle.com/whosthatpokemon" }],
-  }),
+  head: () =>
+    seo({
+      title: "Pokédexle | Who's That Pokémon",
+      description: "Guess the Pokémon based on the image",
+      path: "/whosthatpokemon",
+    }),
   component: DailyGame,
 });

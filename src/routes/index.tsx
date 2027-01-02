@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import LinkCard from "@/components/ui/LinkCard";
 import TotalPlaysItem from "@/components/game/TotalPlaysItem";
 import { getTotalPlays } from "@/utils/dailyStats.functions";
+import { seo } from "@/utils/seo";
 
 const NAV_LINKS = [
   {
@@ -20,23 +21,12 @@ const NAV_LINKS = [
 
 export const Route = createFileRoute("/")({
   loader: () => getTotalPlays(),
-  head: () => ({
-    meta: [
-      { title: "Pokédexle - Daily Pokémon Puzzles" },
-      {
-        name: "description",
-        content: "A variety of different game modes themed around guessing all things pokemon",
-      },
-      { property: "og:title", content: "Pokédexle - Daily Pokémon Puzzles" },
-      {
-        property: "og:description",
-        content: "A variety of different game modes themed around guessing all things pokemon",
-      },
-      { property: "og:url", content: "https://pokedexle.com/" },
-      { property: "og:site_name", content: "Pokédexle" },
-    ],
-    links: [{ rel: "canonical", href: "https://pokedexle.com/" }],
-  }),
+  head: () =>
+    seo({
+      title: "Pokédexle - Daily Pokémon Puzzles",
+      description: "A variety of different game modes themed around guessing all things pokemon",
+      path: "/",
+    }),
   component: Home,
 });
 
