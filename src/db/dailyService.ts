@@ -1,3 +1,4 @@
+import "@tanstack/react-start/client-only";
 import { Dexie } from "dexie";
 import { z } from "zod";
 import { DailyMode } from "@/generated/prisma/enums";
